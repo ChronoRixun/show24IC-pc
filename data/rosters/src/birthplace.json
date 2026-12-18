@@ -1,0 +1,380 @@
+{
+ "Andrew Gross (baseball)": {
+  "team": "ISR",
+  "first": "Andrew",
+  "last": "Gross",
+  "birth_place": null
+ },
+ "Brandon Gold": {
+  "team": "ISR",
+  "first": "Brandon",
+  "last": "Gold",
+  "birth_place": null
+ },
+ "Daniel Federman (baseball)": {
+  "team": "ISR",
+  "first": "Daniel",
+  "last": "Federman",
+  "birth_place": null
+ },
+ "Jake Miednik": {
+  "team": "ISR",
+  "first": "Jake",
+  "last": "Miednik",
+  "birth_place": null
+ },
+ "Jakub Goldfarb": {
+  "team": "ISR",
+  "first": "Jakub",
+  "last": "Goldfarb",
+  "birth_place": null
+ },
+ "Michael Wielansky": {
+  "team": "ISR",
+  "first": "Michael",
+  "last": "Wielansky",
+  "birth_place": null
+ },
+ "Aaron Loup": {
+  "team": "USA",
+  "first": "Aaron",
+  "last": "Loup",
+  "birth_place": "Raceland, Louisiana, U.S."
+ },
+ "Adam Kolarek": {
+  "team": "ISR",
+  "first": "Adam",
+  "last": "Kolarek",
+  "birth_place": "Baltimore, Maryland, U.S."
+ },
+ "Adam Ottavino": {
+  "team": "USA",
+  "first": "Adam",
+  "last": "Ottavino",
+  "birth_place": "Manhattan, New York, U.S."
+ },
+ "Adam Wainwright": {
+  "team": "USA",
+  "first": "Adam",
+  "last": "Wainwright",
+  "birth_place": "Brunswick, Georgia, U.S."
+ },
+ "Alex Dickerson": {
+  "team": "ISR",
+  "first": "Alex",
+  "last": "Dickerson",
+  "birth_place": "Poway, California, U.S."
+ },
+ "Alex Katz (baseball)": {
+  "team": "ISR",
+  "first": "Alex",
+  "last": "Katz",
+  "birth_place": "Manhasset, New York, U.S."
+ },
+ "Bobby Witt Jr.": {
+  "team": "USA",
+  "first": "Bobby",
+  "last": "Witt Jr.",
+  "birth_place": "Colleyville, Texas, U.S."
+ },
+ "Brady Singer": {
+  "team": "USA",
+  "first": "Brady",
+  "last": "Singer",
+  "birth_place": "Leesburg, Florida, U.S."
+ },
+ "Bubby Rossman": {
+  "team": "ISR",
+  "first": "Bubby",
+  "last": "Rossman",
+  "birth_place": "La Habra, California, U.S."
+ },
+ "Cedric Mullins": {
+  "team": "USA",
+  "first": "Cedric",
+  "last": "Mullins",
+  "birth_place": "Greensboro, North Carolina, U.S."
+ },
+ "Colton Gordon": {
+  "team": "ISR",
+  "first": "Colton",
+  "last": "Gordon",
+  "birth_place": "Saint Petersburg, Florida, U.S."
+ },
+ "Daniel Bard": {
+  "team": "USA",
+  "first": "Daniel",
+  "last": "Bard",
+  "birth_place": "Houston, Texas, U.S."
+ },
+ "Danny Valencia": {
+  "team": "ISR",
+  "first": "Danny",
+  "last": "Valencia",
+  "birth_place": "Miami, Florida, U.S."
+ },
+ "David Bednar (baseball)": {
+  "team": "USA",
+  "first": "David",
+  "last": "Bednar",
+  "birth_place": "Pittsburgh, Pennsylvania, U.S."
+ },
+ "Dean Kremer": {
+  "team": "ISR",
+  "first": "Dean",
+  "last": "Kremer",
+  "birth_place": "Stockton, California, U.S."
+ },
+ "Devin Williams (baseball)": {
+  "team": "USA",
+  "first": "Devin",
+  "last": "Williams",
+  "birth_place": "Florissant, Missouri, U.S."
+ },
+ "Evan Kravetz": {
+  "team": "ISR",
+  "first": "Evan",
+  "last": "Kravetz",
+  "birth_place": "Miami, Florida, U.S."
+ },
+ "Garrett Stubbs": {
+  "team": "ISR",
+  "first": "Garrett",
+  "last": "Stubbs",
+  "birth_place": "San Diego, California, U.S."
+ },
+ "J. T. Realmuto": {
+  "team": "USA",
+  "first": "J. T.",
+  "last": "Realmuto",
+  "birth_place": "Del City, Oklahoma, U.S."
+ },
+ "Jacob Steinmetz": {
+  "team": "ISR",
+  "first": "Jacob",
+  "last": "Steinmetz",
+  "birth_place": "Queens, New York, U.S."
+ },
+ "Jake Fishman": {
+  "team": "ISR",
+  "first": "Jake",
+  "last": "Fishman",
+  "birth_place": "Newton, Massachusetts, U.S."
+ },
+ "Jake Kalish": {
+  "team": "ISR",
+  "first": "Jake",
+  "last": "Kalish",
+  "birth_place": "Red Bank, New Jersey, U.S."
+ },
+ "Jason Adam": {
+  "team": "USA",
+  "first": "Jason",
+  "last": "Adam",
+  "birth_place": "Omaha, Nebraska, U.S."
+ },
+ "Jeff McNeil": {
+  "team": "USA",
+  "first": "Jeff",
+  "last": "McNeil",
+  "birth_place": "Santa Barbara, California, U.S."
+ },
+ "Joc Pederson": {
+  "team": "ISR",
+  "first": "Joc",
+  "last": "Pederson",
+  "birth_place": "Palo Alto, California, U.S."
+ },
+ "Joey Wagman": {
+  "team": "ISR",
+  "first": "Joey",
+  "last": "Wagman",
+  "birth_place": "Walnut Creek, California, U.S."
+ },
+ "Josh Wolf (baseball)": {
+  "team": "ISR",
+  "first": "Josh",
+  "last": "Wolf",
+  "birth_place": "Bellaire, Texas, U.S."
+ },
+ "Kendall Graveman": {
+  "team": "USA",
+  "first": "Kendall",
+  "last": "Graveman",
+  "birth_place": "Alexander City, Alabama, U.S."
+ },
+ "Kyle Freeland": {
+  "team": "USA",
+  "first": "Kyle",
+  "last": "Freeland",
+  "birth_place": "Denver, Colorado, U.S."
+ },
+ "Kyle Higashioka": {
+  "team": "USA",
+  "first": "Kyle",
+  "last": "Higashioka",
+  "birth_place": "Huntington Beach, California, U.S."
+ },
+ "Kyle Molnar": {
+  "team": "ISR",
+  "first": "Kyle",
+  "last": "Molnar",
+  "birth_place": "Upland, California, U.S."
+ },
+ "Kyle Schwarber": {
+  "team": "USA",
+  "first": "Kyle",
+  "last": "Schwarber",
+  "birth_place": "Middletown, Ohio, U.S."
+ },
+ "Kyle Tucker": {
+  "team": "USA",
+  "first": "Kyle",
+  "last": "Tucker",
+  "birth_place": "Tampa, Florida, U.S."
+ },
+ "Lance Lynn": {
+  "team": "USA",
+  "first": "Lance",
+  "last": "Lynn",
+  "birth_place": "Indianapolis, Indiana, U.S."
+ },
+ "Matt Mervis": {
+  "team": "ISR",
+  "first": "Matt",
+  "last": "Mervis",
+  "birth_place": "Washington, D.C., U.S."
+ },
+ "Merrill Kelly": {
+  "team": "USA",
+  "first": "Merrill",
+  "last": "Kelly",
+  "birth_place": "Houston, Texas, U.S."
+ },
+ "Mike Trout": {
+  "team": "USA",
+  "first": "Mike",
+  "last": "Trout",
+  "birth_place": "Vineland, New Jersey, U.S."
+ },
+ "Miles Mikolas": {
+  "team": "USA",
+  "first": "Miles",
+  "last": "Mikolas",
+  "birth_place": "Jupiter, Florida, U.S."
+ },
+ "Mookie Betts": {
+  "team": "USA",
+  "first": "Mookie",
+  "last": "Betts",
+  "birth_place": "Nashville, Tennessee, U.S."
+ },
+ "Nick Martinez (baseball)": {
+  "team": "USA",
+  "first": "Nick",
+  "last": "Martinez",
+  "birth_place": "Miami, Florida, U.S."
+ },
+ "Nolan Arenado": {
+  "team": "USA",
+  "first": "Nolan",
+  "last": "Arenado",
+  "birth_place": "Newport Beach, California, U.S."
+ },
+ "Paul Goldschmidt": {
+  "team": "USA",
+  "first": "Paul",
+  "last": "Goldschmidt",
+  "birth_place": "Wilmington, Delaware, U.S."
+ },
+ "Pete Alonso": {
+  "team": "USA",
+  "first": "Pete",
+  "last": "Alonso",
+  "birth_place": "Tampa, Florida, U.S."
+ },
+ "Noah Mendlinger": {
+  "team": "ISR",
+  "first": "Noah",
+  "last": "Mendlinger",
+  "birth_place": "Santo Domingo, Dominican Republic"
+ },
+ "Richard Bleier": {
+  "team": "ISR",
+  "first": "Richard",
+  "last": "Bleier",
+  "birth_place": "Davie, Florida, U.S."
+ },
+ "Rob Kaminsky": {
+  "team": "ISR",
+  "first": "Rob",
+  "last": "Kaminsky",
+  "birth_place": "Englewood Cliffs, New Jersey, U.S.[https://www.milb.com/player/rob-kaminsky-641739 \"Rob Kaminsky Stats, Highlights, Bio,\"] MiLB.com."
+ },
+ "Ryan Lavarnway": {
+  "team": "ISR",
+  "first": "Ryan",
+  "last": "Lavarnway",
+  "birth_place": "Burbank, California, U.S."
+ },
+ "Ryan Pressly": {
+  "team": "USA",
+  "first": "Ryan",
+  "last": "Pressly",
+  "birth_place": "Dallas, Texas, U.S."
+ },
+ "Shlomo Lipetz": {
+  "team": "ISR",
+  "first": "Shlomo",
+  "last": "Lipetz",
+  "birth_place": "Tel Aviv, Israel"
+ },
+ "Spencer Horwitz": {
+  "team": "ISR",
+  "first": "Spencer",
+  "last": "Horwitz",
+  "birth_place": "Timonium, Maryland, U.S."
+ },
+ "Tim Anderson (baseball)": {
+  "team": "USA",
+  "first": "Tim",
+  "last": "Anderson",
+  "birth_place": "Tuscaloosa, Alabama, U.S."
+ },
+ "Trea Turner": {
+  "team": "USA",
+  "first": "Trea",
+  "last": "Turner",
+  "birth_place": "Boynton Beach, Florida, U.S."
+ },
+ "Ty Kelly": {
+  "team": "ISR",
+  "first": "Ty",
+  "last": "Kelly",
+  "birth_place": "Dallas, Texas, U.S."
+ },
+ "Will Smith (catcher)": {
+  "team": "USA",
+  "first": "Will",
+  "last": "Smith",
+  "birth_place": "Louisville, Kentucky, U.S."
+ },
+ "Zack Gelof": {
+  "team": "ISR",
+  "first": "Zack",
+  "last": "Gelof",
+  "birth_place": "Rehoboth Beach, Delaware, U.S."
+ },
+ "Zack Weiss": {
+  "team": "ISR",
+  "first": "Zack",
+  "last": "Weiss",
+  "birth_place": "Irvine, California, U.S."
+ },
+ "Robert Stock (baseball)": {
+  "team": "ISR",
+  "first": "Robert",
+  "last": "Stock",
+  "birth_place": "Bellevue, Washington, U.S."
+ }
+}

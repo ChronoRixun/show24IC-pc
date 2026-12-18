@@ -1,0 +1,375 @@
+From 45eccd88590766632a548a990f1cfe80e3926d18 Mon Sep 17 00:00:00 2001
+From: ChronoRixun <174843372+ChronoRixun@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 16:58:20 -0600
+Subject: [PATCH 3/5] Limit International Classic menu actions to Exhibition
+ and Practice
+
+---
+ src/runtime_edition.c    | 64 +++++++++++++++++++++++++++++++++++++---
+ src/runtime_edition.h    |  6 ++++
+ src/runtime_file.c       | 24 +++++++++++++--
+ src/runtime_rtts_guard.c |  7 +++++
+ src/runtime_rtts_guard.h |  1 +
+ tests/test_edition.c     | 52 +++++++++++++++++++++++++++++---
+ tests/test_file_mods.c   | 16 ++++++++++
+ 7 files changed, 160 insertions(+), 10 deletions(-)
+
+diff --git a/src/runtime_edition.c b/src/runtime_edition.c
+index 81c31fe..4663bec 100644
+--- a/src/runtime_edition.c
++++ b/src/runtime_edition.c
+@@ -5,6 +5,29 @@
+ #include <stdlib.h>
+ #include <string.h>
+ 
++const unsigned char *runtime_edition_frontend;
++
++/* GameModesMain at 0x52c160. Each 24-byte event record contains the script pointer,
++ * widget, event and a 16-bit instruction count at +18. Empty events already exist in
++ * this screen. Disable activation, including secondary actions, before any transition,
++ * leaving focus and directional navigation intact. Classic (widget 0x2af0) and
++ * Custom Practice (0x19f8) keep their original actions. */
++static const struct { uint32_t offset; unsigned char count; } menu[]={
++    /* Setup, online, instant action and alternate Exhibition tiles */
++    {0x5433ea,2},{0x543492,3},{0x54353a,2},{0x5435fa,2},{0x5436ba,2},
++    {0x54383a,2},{0x5438fa,2},{0x5439ba,2},{0x543a7a,3},{0x543b3a,2},{0x543bfa,2},
++    /* Storylines, Franchise, March to October, Diamond Dynasty, Road to the Show.
++     * Franchise, March and Road also have More Options (event 9). */
++    {0x543d7a,2},{0x543e3a,2},{0x543efa,2},{0x543f12,2},{0x543fd2,2},
++    {0x543fea,2},{0x5440aa,2},{0x54416a,2},
++    /* Dynamic tiles and top-row shortcuts, including secondary popups */
++    {0x5441e2,2},{0x5441fa,3},{0x5442a2,2},{0x544332,3},{0x544362,2},
++    {0x54440a,7},{0x5444b2,3},
++    /* Hotbar is reachable from TeamSelect even with the main profile tile disabled.
++     * Keep tab changes and retreat, suppress activation on each of its lists. */
++    {0x4be3ca,1},{0x4be4a2,1},{0x4be57a,1},{0x4be8da,4},{0x4be9fa,3},{0x4bebda,2}
++};
++
+ static int enabled(void) {
+     const char *edition=getenv("BB_EDITION");
+     return edition && !strcmp(edition,"intl-classic");
+@@ -25,6 +48,7 @@ static int relative(unsigned char *operand, const unsigned char *target) {
+ 
+ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *serial,
+                           const char *version, const char *sha256, EditionAlloc alloc,
++                          unsigned char *frontend, size_t frontend_size, const char *frontend_hash,
+                           char *why, size_t capacity) {
+     if (!enabled()) return 0;
+     if (!serial || strcmp(serial,"CUSA43942") || !version || strcmp(version,"01.00") ||
+@@ -32,6 +56,18 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+         snprintf(why,capacity,"requires CUSA43942 01.00 and its exact eboot.bin SHA-256");
+         return -1;
+     }
++    if (!frontend || frontend_size!=EDITION_FRONTEND_SIZE || !frontend_hash ||
++        strcmp(frontend_hash,"f2f04a861c8e51028f85351ef629ad00ed8db2a003e97c6cf67c002c83c2d0ad")) {
++        snprintf(why,capacity,"requires the original 01.00 FRONTEND.PS4");
++        return -1;
++    }
++    for (size_t i=0;i<sizeof(menu)/sizeof(*menu);++i) {
++        const unsigned char *p=frontend+menu[i].offset;
++        if (p[0]!=menu[i].count || p[1]) {
++            snprintf(why,capacity,"menu action differs at 0x%x",menu[i].offset);
++            return -1;
++        }
++    }
+     const char *teams=getenv("BB_EDITION_TEAMS");
+     const unsigned char n=teams && !strcmp(teams,"2") ? 2 : 16;
+     Edit edits[]={
+@@ -130,6 +166,7 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+         memcpy(image+edits[i].offset,edits[i].replacement,edits[i].length);
+     for (size_t i=0;i<sizeof(calls)/sizeof(*calls);++i)
+         memcpy(image+calls[i].site+1,&rel[i],4);
++    for (size_t i=0;i<sizeof(menu)/sizeof(*menu);++i) frontend[menu[i].offset]=0;
+     return n;
+ }
+ 
+@@ -139,9 +176,28 @@ void runtime_edition(unsigned char *image, uint64_t size, const char *serial,
+     char path[4096], hash[65]="", why[128];
+     int length=snprintf(path,sizeof(path),"%s/eboot.bin",app0 ? app0 : ".");
+     if (enabled() && length>0 && (size_t)length<sizeof(path)) runtime_sha256_file(path,hash);
+-    int n=runtime_edition_apply(image,size,serial,version,hash,alloc,why,sizeof(why));
+-    if (n>0) printf("Edition: intl-classic applied to 01.00 TeamSelect (%d teams)\n",n);
+-    else if (n<0) printf("Edition: skipped, %s\n",why);
+-    else puts("Edition: disabled, stock TeamSelect");
++    unsigned char *frontend=NULL;
++    char frontend_hash[65]="";
++    if (enabled()) {
++        length=snprintf(path,sizeof(path),"%s/" EDITION_FRONTEND,app0 ? app0 : ".");
++        FILE *file=length>0 && (size_t)length<sizeof(path) ? fopen(path,"rb") : NULL;
++        if (file) {
++            frontend=malloc(EDITION_FRONTEND_SIZE);
++            if (frontend && fread(frontend,1,EDITION_FRONTEND_SIZE,file)==EDITION_FRONTEND_SIZE &&
++                fgetc(file)==EOF && !ferror(file))
++                runtime_sha256_bytes(frontend,EDITION_FRONTEND_SIZE,frontend_hash);
++            fclose(file);
++        }
++    }
++    int n=runtime_edition_apply(image,size,serial,version,hash,alloc,frontend,EDITION_FRONTEND_SIZE,
++                                frontend_hash,why,sizeof(why));
++    if (n>0) {
++        runtime_edition_frontend=frontend;
++        printf("Edition: intl-classic applied to 01.00 TeamSelect (%d teams), restricted main menu\n",n);
++    } else {
++        free(frontend);
++        if (n<0) printf("Edition: skipped, %s\n",why);
++        else puts("Edition: disabled, stock TeamSelect");
++    }
+     fflush(stdout);
+ }
+diff --git a/src/runtime_edition.h b/src/runtime_edition.h
+index 1ca2d20..e60574a 100644
+--- a/src/runtime_edition.h
++++ b/src/runtime_edition.h
+@@ -3,11 +3,17 @@
+ #include <stddef.h>
+ #include <stdint.h>
+ 
++#define EDITION_FRONTEND "PS4/UI/FRONTEND/FRONTEND.PS4"
++enum { EDITION_FRONTEND_SIZE=8731168 };
++/* Private, verified copy for guest reads. NULL on stock or refusal. */
++extern const unsigned char *runtime_edition_frontend;
++
+ typedef unsigned char *(*EditionAlloc)(size_t);
+ /* Returns the applied team count, zero when disabled or -1 on refusal.
+  * The allocator supplies fresh executable memory within rel32 range. */
+ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *serial,
+                           const char *version, const char *sha256, EditionAlloc alloc,
++                          unsigned char *frontend, size_t frontend_size, const char *frontend_hash,
+                           char *why, size_t capacity);
+ void runtime_edition(unsigned char *image, uint64_t size, const char *serial,
+                      const char *version, const char *app0, EditionAlloc alloc);
+diff --git a/src/runtime_file.c b/src/runtime_file.c
+index e4f64eb..499644c 100644
+--- a/src/runtime_file.c
++++ b/src/runtime_file.c
+@@ -5,6 +5,7 @@
+  * Paths containing ".." components are rejected rather than normalized. */
+ #define _GNU_SOURCE
+ #include "runtime.h"
++#include "runtime_edition.h"
+ #include "runtime_commentary.h"
+ #include <stdio.h>
+ #include <stdlib.h>
+@@ -56,7 +57,7 @@ typedef struct {
+     int has_redirect_stat;
+     GuestStat redirect_stat;
+ } Listing;
+-typedef struct { int used, host; Listing *dir; size_t position; char path[512]; int commentary, trace_shard; } File;
++typedef struct { int used, host; Listing *dir; size_t position; char path[512]; int commentary, trace_shard, edition_menu; } File;
+ typedef struct { char guest[64]; char host[512]; } Mount;
+ static File files[MAX_FILES];
+ static Mount mounts[MAX_MOUNTS];
+@@ -729,6 +730,8 @@ static int lookup_read_path(const char *guest,char *out,size_t size,ModView *vie
+     if (!mod_count || !game_path(guest)) return translate(guest,out,size);
+     int e=mod_guest_relative(guest,view->relative,sizeof(view->relative));
+     if (e) return e;
++    if (runtime_edition_frontend && !strcasecmp(view->relative,EDITION_FRONTEND))
++        return translate(guest,out,size);
+     if (commentary_attempted) {
+         for (unsigned i=0;i<COMMENTARY_FILES;++i) {
+             if (strcasecmp(view->relative,commentary_names[i])) continue;
+@@ -997,6 +1000,12 @@ static int64_t do_open(const char *guest,int flags,int mode) {
+     if (fd<0) { pthread_mutex_unlock(&lock); if (host>=0) close(host); free_listing(dir); return -EMFILE; }
+     files[fd]=(File){.used=1,.host=host,.dir=dir,.commentary=view.commentary,.trace_shard=trace_shard};
+     snprintf(files[fd].path,sizeof(files[fd].path),"%s",guest);
++    if (runtime_edition_frontend && game_path(guest) &&
++        !mod_guest_relative(guest,view.relative,sizeof(view.relative)) &&
++        !strcasecmp(view.relative,EDITION_FRONTEND)) {
++        files[fd].edition_menu=1;
++        printf("Edition: using verified menu for %s\n",guest);
++    }
+     ++opens;
+     pthread_mutex_unlock(&lock);
+     if (audio_trace() && strstr(guest,"sound")) printf("Audio trace: open(%s) -> fd %d, %lld bytes\n",guest,fd,(long long)s.st_size);
+@@ -1095,14 +1104,24 @@ static ssize_t read_full(int h,void *buffer,uint64_t size,int64_t offset) {
+     return (ssize_t)done;
+ }
+ #endif
++/* Preserve host positioning and short reads. The edition owns the verified frontend
++ * for the life of the process, even if a content pack also names that guest path. */
++static void edition_read(const File *file,void *buffer,int64_t offset,ssize_t n) {
++    if (file && file->edition_menu && offset>=0 && offset<EDITION_FRONTEND_SIZE && n>0) {
++        size_t available=(size_t)(EDITION_FRONTEND_SIZE-offset);
++        memcpy(buffer,runtime_edition_frontend+offset,(size_t)n<available ? (size_t)n : available);
++    }
++}
++
+ static int64_t do_read(int fd,void *buffer,uint64_t size) {
+     int h=host_fd(fd);
+     if (h<0) return -EBADF;
+     File *file=get(fd);
+     const int trace_shard=file ? file->trace_shard : 0;
+-    const int64_t offset=trace_shard ? host_lseek(h,0,SEEK_CUR) : -1;
++    const int64_t offset=trace_shard || (file && file->edition_menu) ? host_lseek(h,0,SEEK_CUR) : -1;
+     ssize_t n=read_full(h,buffer,size,-1);
+     if (n<0) { if (audio_trace()) printf("Audio trace: read(fd %d, %llu) failed, errno %d\n",fd,(unsigned long long)size,errno); return -errno; }
++    edition_read(file,buffer,offset,n);
+     trace_bank_read(fd,size,-1,n);
+     if (trace_shard && offset>=0 && n>0) commentary_trace_read((unsigned)trace_shard-1,(uint64_t)offset,(uint64_t)n);
+     __atomic_add_fetch(&reads,1,__ATOMIC_RELAXED); __atomic_add_fetch(&bytes_read,(uint64_t)n,__ATOMIC_RELAXED);
+@@ -1115,6 +1134,7 @@ static int64_t do_pread(int fd,void *buffer,uint64_t size,int64_t offset) {
+     if (n<0) { if (audio_trace()) printf("Audio trace: pread(fd %d, %llu @%lld) failed, errno %d\n",fd,(unsigned long long)size,(long long)offset,errno); return -errno; }
+     trace_bank_read(fd,size,offset,n);
+     File *file=get(fd);
++    edition_read(file,buffer,offset,n);
+     if (file && file->trace_shard && offset>=0 && n>0)
+         commentary_trace_read((unsigned)file->trace_shard-1,(uint64_t)offset,(uint64_t)n);
+     __atomic_add_fetch(&reads,1,__ATOMIC_RELAXED); __atomic_add_fetch(&bytes_read,(uint64_t)n,__ATOMIC_RELAXED);
+diff --git a/src/runtime_rtts_guard.c b/src/runtime_rtts_guard.c
+index 585e074..d276fc2 100644
+--- a/src/runtime_rtts_guard.c
++++ b/src/runtime_rtts_guard.c
+@@ -86,6 +86,13 @@ static void sha256_hex(Sha256 *s, char hex[65]) {
+     hex[64]=0;
+ }
+ 
++void runtime_sha256_bytes(const unsigned char *data, size_t length, char hex[65]) {
++    Sha256 s;
++    sha256_init(&s);
++    sha256_update(&s,data,length);
++    sha256_hex(&s,hex);
++}
++
+ int runtime_sha256_file(const char *path, char hex[65]) {
+     FILE *f=fopen(path,"rb");
+     if (!f) return -1;
+diff --git a/src/runtime_rtts_guard.h b/src/runtime_rtts_guard.h
+index d78aaa3..cedc88a 100644
+--- a/src/runtime_rtts_guard.h
++++ b/src/runtime_rtts_guard.h
+@@ -3,6 +3,7 @@
+ #include <stddef.h>
+ #include <stdint.h>
+ 
++void runtime_sha256_bytes(const unsigned char *data, size_t length, char hex[65]);
+ /* SHA-256 of a whole file as 64 lowercase hex digits; 0 on success, -1 if it cannot be read. */
+ int runtime_sha256_file(const char *path, char hex[65]);
+ /* The RTTS_PLAYER null guard for MLB The Show 24 (runtime_rtts_guard.c) on a relocated image whose
+diff --git a/tests/test_edition.c b/tests/test_edition.c
+index a8216e2..c1b7c9e 100644
+--- a/tests/test_edition.c
++++ b/tests/test_edition.c
+@@ -12,7 +12,14 @@
+ #endif
+ 
+ enum { IMAGE_BYTES=0x3464000 };
+-static unsigned char *image;
++static unsigned char *image, *menu, *original;
++static const char menu_hash[]="f2f04a861c8e51028f85351ef629ad00ed8db2a003e97c6cf67c002c83c2d0ad";
++static const unsigned counts[]={
++    0x5433ea,0x543492,0x54353a,0x5435fa,0x5436ba,0x54383a,0x5438fa,0x5439ba,
++    0x543a7a,0x543b3a,0x543bfa,0x543d7a,0x543e3a,0x543efa,0x543f12,0x543fd2,
++    0x543fea,0x5440aa,0x54416a,0x5441e2,0x5441fa,0x5442a2,0x544332,0x544362,
++    0x54440a,0x5444b2,0x4be3ca,0x4be4a2,0x4be57a,0x4be8da,0x4be9fa,0x4bebda
++};
+ static const char hash[]="7f3bc0f8368e86a6bc2625639df60119f7e5442bd3859630693a362f3ea067d4";
+ static const struct { unsigned at; const char *bytes; size_t len; } sites[]={
+ #define SITE(a,b) {a,b,sizeof(b)-1}
+@@ -39,7 +46,8 @@ static unsigned char *space(size_t bytes) {
+ }
+ static int apply(const char *digest) {
+     char why[128];
+-    return runtime_edition_apply(image,IMAGE_BYTES,"CUSA43942","01.00",digest,space,why,sizeof(why));
++    return runtime_edition_apply(image,IMAGE_BYTES,"CUSA43942","01.00",digest,space,
++                                 menu,EDITION_FRONTEND_SIZE,menu_hash,why,sizeof(why));
+ }
+ typedef int (__attribute__((sysv_abi)) *Guest)(int,int,int);
+ static Guest target(unsigned at) {
+@@ -49,6 +57,11 @@ static Guest target(unsigned at) {
+ }
+ static void exercise(int n) {
+     assert(apply(hash)==n);
++    for (size_t i=0;i<sizeof(counts)/sizeof(*counts);++i) {
++        assert(menu[counts[i]]==0);
++        menu[counts[i]]=original[counts[i]];
++    }
++    assert(!memcmp(menu,original,EDITION_FRONTEND_SIZE));
+     assert(image[0xb83b21]==n && image[0xb83bc5]==n-1);
+     assert(image[0xb84b0d]==n && image[0xb84b22]==0xeb && image[0xb8468d]==n);
+     assert(image[0xb81328]==1 && image[0xb81332]==0);
+@@ -123,6 +136,27 @@ int main(int argc,char **argv) {
+     }
+     if (file) fclose(file);
+     memcpy(image,stock,IMAGE_BYTES);
++    original=calloc(1,EDITION_FRONTEND_SIZE);
++    menu=malloc(EDITION_FRONTEND_SIZE);
++    assert(original && menu);
++    if (argc>2) {
++        FILE *ui=fopen(argv[2],"rb");
++        char actual[65];
++        assert(ui && fread(original,1,EDITION_FRONTEND_SIZE,ui)==EDITION_FRONTEND_SIZE);
++        assert(fgetc(ui)==EOF && !ferror(ui));
++        fclose(ui);
++        runtime_sha256_bytes(original,EDITION_FRONTEND_SIZE,actual);
++        assert(!strcmp(actual,menu_hash));
++    } else {
++        for (size_t i=0;i<sizeof(counts)/sizeof(*counts);++i) original[counts[i]]=2;
++        original[0x543492]=original[0x543a7a]=original[0x5441fa]=3;
++        original[0x544332]=original[0x5444b2]=3;
++        original[0x54440a]=7;
++        original[0x4be3ca]=original[0x4be4a2]=original[0x4be57a]=1;
++        original[0x4be8da]=4; original[0x4be9fa]=3;
++        original[0x54377a]=original[0x543cba]=3; /* Practice, Classic */
++    }
++    memcpy(menu,original,EDITION_FRONTEND_SIZE);
+     setting("BB_EDITION","");
+     assert(apply(hash)==0 && !memcmp(image,stock,IMAGE_BYTES));
+     setting("BB_EDITION","unknown");
+@@ -136,12 +170,22 @@ int main(int argc,char **argv) {
+         image[at]^=1;
+         assert(!memcmp(image,stock,IMAGE_BYTES));
+     }
++    char why[128];
++    assert(runtime_edition_apply(image,IMAGE_BYTES,"CUSA43942","01.00",hash,space,
++                                 menu,EDITION_FRONTEND_SIZE,"bad",why,sizeof(why))==-1);
++    assert(!memcmp(menu,original,EDITION_FRONTEND_SIZE) && !memcmp(image,stock,IMAGE_BYTES));
++    for (size_t i=0;i<sizeof(counts)/sizeof(*counts);++i) {
++        menu[counts[i]]^=1;
++        assert(apply(hash)==-1);
++        menu[counts[i]]^=1;
++        assert(!memcmp(menu,original,EDITION_FRONTEND_SIZE) && !memcmp(image,stock,IMAGE_BYTES));
++    }
+     setting("BB_EDITION_TEAMS","2"); exercise(2);
+     memcpy(image,stock,IMAGE_BYTES);
+     setting("BB_EDITION_TEAMS",""); exercise(16);
+     memcpy(image,stock,IMAGE_BYTES);
+     setting("BB_EDITION_TEAMS","3"); exercise(16);
+-    free(stock);
+-    printf("Edition: 16 sites, refusal, defaults and guest thunks passed (%s)\n",argc>1?"1.00":"synthetic");
++    free(original); free(menu); free(stock);
++    printf("Edition: 16 code sites, 32 menu events, refusal, defaults and guest thunks passed (%s)\n",argc>1?"1.00":"synthetic");
+     return 0;
+ }
+diff --git a/tests/test_file_mods.c b/tests/test_file_mods.c
+index 658ebce..99cc2c9 100644
+--- a/tests/test_file_mods.c
++++ b/tests/test_file_mods.c
+@@ -1,6 +1,7 @@
+ /* Exercise the manifest through actual guest file operations. */
+ #include "../src/runtime_file.c"
+ #include <assert.h>
++const unsigned char *runtime_edition_frontend;
+ static int32_t guest_errno;
+ int32_t *runtime_errno(void) { return &guest_errno; }
+ int32_t runtime_guest_errno(int e) { return e; }
+@@ -671,5 +672,20 @@ int main(int argc,char **argv) {
+ #endif
+     commentary_pack_tests();
+     folder_source_tests();
++    stock_filesystem();
++    assert(!mkdir("game/PS4",0755) || errno==EEXIST);
++    assert(!mkdir("game/PS4/UI",0755) || errno==EEXIST);
++    assert(!mkdir("game/PS4/UI/FRONTEND",0755) || errno==EEXIST);
++    write_file("game/" EDITION_FRONTEND,"original");
++    expect_file("/app0/" EDITION_FRONTEND,"original");
++    runtime_edition_frontend=(const unsigned char *)"changed!";
++    int menu_fd=(int)do_open("/app0/" EDITION_FRONTEND,0,0);
++    char segment[4];
++    assert(menu_fd>=3 && do_read(menu_fd,segment,3)==3 && !memcmp(segment,"cha",3));
++    assert(do_pread(menu_fd,segment,2,6)==2 && !memcmp(segment,"d!",2));
++    assert(do_read(menu_fd,segment,4)==4 && !memcmp(segment,"nged",4));
++    assert(!do_close(menu_fd));
++    runtime_edition_frontend=NULL;
++    expect_file("/app0/" EDITION_FRONTEND,"original");
+     puts("Guest mod files: replacement, file and folder redirects, order, case, merged and virtual directories, read-only assets, writable saves, escape refusal PASS");
+ }

@@ -1,0 +1,197 @@
+"""Disc-backed checks for all authored rows and bundles."""
+import json
+import os
+from pathlib import Path
+import re
+import struct
+import unittest
+
+import edition_paths  # Make the sibling runtime modules importable.
+import build_overlay as overlay
+import ovr
+import players
+import rosterpack as rp
+import sync_birthplaces
+
+
+GAME = Path(os.environ.get("SHOW24_BASE", "CUSA43942"))
+RECIPE = json.loads(Path(overlay.HERE, "recipe.json").read_bytes())
+TEAMS = overlay.load_players(RECIPE)
+WIKI = Path(os.environ.get("ROSTER_SOURCE",
+            "rosters.wikitext"))
+
+
+class PlayerTests(unittest.TestCase):
+    @unittest.skipUnless(WIKI.is_file() and (GAME / "eboot.bin").is_file()
+                         and (sync_birthplaces.SOURCE / "birthplace.json").is_file(),
+                         "requires local research snapshots")
+    def test_generated_places(self):
+        expected = sync_birthplaces.generate(GAME, WIKI)
+        self.assertEqual(expected, {t["code"]: [p["birthplace"] for p in t["players"]]
+                                    for t in TEAMS})
+        # US-born players map to the 50 states + DC; one Israel player was born in the Dominican Republic.
+        self.assertTrue(all(x in range(51) for x in expected["USA"]))
+        self.assertTrue(all(x in range(51) or x == 71 for x in expected["ISR"]))
+        self.assertFalse(any(54 in codes for codes in expected.values()))
+        self.assertEqual(expected["JPN"][15:17], [84, 2])  # Yoshida, Nootbaar
+
+    def test_bundled_roster(self):
+        here = Path(overlay.HERE)
+        source = here.parents[2] / "data/rosters/rosters-r2.json"
+        self.assertEqual((here / source.name).read_bytes(), source.read_bytes())
+
+    def test_calibrated_ratings(self):
+        count = 0
+        for team in TEAMS:
+            for p in team["players"]:
+                result = players.ratings(p)
+                pos = players.profile_position(p)
+                model = p["role"] if pos == "P" else pos
+                score = ovr.estimate(model, result)
+                self.assertLessEqual(abs(score-p["ovr"]), 0.5, (p["last"], model))
+                # The estimate must not read back the target as a predictor.
+                result["attributes"]["overall"] = 0
+                self.assertEqual(ovr.estimate(model, result), score)
+                for group in (result["attributes"], result["pitching"], *result["pitches"]):
+                    self.assertTrue(all(type(v) is int and 0 <= v <= 99 for v in group.values()))
+                count += 1
+        self.assertEqual(count, 416)
+
+    def test_assignment(self):
+        # The best catcher is also the only 1B. Greedy assignment would fail.
+        hitters = [dict(pos=p, secondary=[], ovr=60) for p in rp.POSITIONS[1:]]
+        hitters[0].update(secondary=["1B"], ovr=90)
+        hitters[1].update(pos="C", ovr=80)
+        hitters.append(dict(pos="DH", secondary=[], ovr=85))
+        field, order = players.lineup(hitters, True)
+        self.assertEqual(field[1:3], [31, 30])
+        self.assertEqual(field[9], 39)
+        self.assertEqual(order[:3], [2, 9, 1])
+        hitters[0]["secondary"] = []
+        with self.assertRaises(ValueError):
+            players.lineup(hitters, False)
+
+    def test_rating_roles(self):
+        for team in TEAMS:
+            for p in team["players"]:
+                result = players.ratings(p)
+                self.assertEqual(result, players.ratings(p))
+                self.assertEqual(result["attributes"]["overall"], p["ovr"])
+                if p["pos"] == "P":
+                    self.assertEqual(result["pitching"]["stamina"] > 60, p["role"] == "SP")
+                    self.assertEqual(tuple(q["code"] for q in result["pitches"]),
+                                     players.ARSENALS[p["role"], p["throws"]])
+
+    @unittest.skipUnless((GAME / overlay.ROSTERS).exists(), "set SHOW24_BASE for disc tests")
+    def test_all_variants(self):
+        sources = {k: (GAME / k).read_bytes() for k in RECIPE["base"] if ".TEX" not in k}
+        outputs = players.build(sources, TEAMS, lambda data: overlay.edit_rosters(data, RECIPE["teams"]))
+        self.assertEqual(sources.keys(), outputs.keys())
+        base = players.STATS
+        self.assertEqual(outputs[base+"ROSTER.DAT"][12:], b"".join(
+            outputs[base+k] for k in ("PLAYERS.BIN", "ROSTERS.BIN", "STATS.BIN")))
+        all_ids = set()
+        for path, bundle in outputs.items():
+            if not path.endswith(".DAT"):
+                continue
+            self.assertEqual(len(bundle), len(sources[path]))
+            self.assertEqual(bundle[:12], sources[path][:12])
+            # Parse the emitted sections with the same layout checks as the writer.
+            roster = rp.Roster()
+            roster._players = bundle[12:0x271b2a]
+            roster._teams = bundle[0x271b2a:0x290bd5]
+            roster._index()
+            roster.validate()
+            stats = bundle[0x290bd5:]
+            old = sources[path]
+            ids = set()
+            for team in TEAMS:
+                slots = roster.slots(team["id"])
+                self.assertEqual(len(slots), 26)
+                for row, p in zip(slots.values(), team["players"]):
+                    got = roster.player(row)
+                    ids.add(got["player_id"])
+                    for key in ("first", "last", "age", "bats", "throws"):
+                        self.assertEqual(got[key], p[key])
+                    pos = p["pos"] if p["pos"] != "DH" else (p["secondary"] or ["1B"])[0]
+                    self.assertEqual(got["position"], pos)
+                    self.assertCountEqual(got["secondary"], p["secondary"])
+                    self.assertEqual(got["jersey"], int(p["no"]))
+                    self.assertEqual(got["role"], p["role"] if p["pos"] == "P" else None)
+                    model = got["role"] or got["position"]
+                    self.assertLessEqual(abs(ovr.estimate(model, got) - p["ovr"]), 0.5)
+                    self.assertTrue(got["generic_face"])
+                    for key, value in players.ratings(p).items():
+                        self.assertEqual(got[key], value)
+                    prof = 12+0x1168+299*row
+                    self.assertEqual(bundle[prof+32:prof+34], old[prof+32:prof+34])
+                    self.assertEqual(bundle[prof+80:prof+84], bytes(4))
+                    self.assertFalse(bundle[prof+8] & 128)
+                    self.assertEqual((bundle[prof+5] >> 2, bundle[prof+11] >> 2), (0, 0))
+                    self.assertEqual(bundle[prof+74:prof+76], bytes(2))
+                    self.assertEqual(bundle[prof+34:prof+36], bytes(2))
+                    self.assertEqual(bundle[prof+165:prof+219], bytes(16)+b"\xff"*38)
+                    bio = int.from_bytes(bundle[prof+24:prof+28], "little")
+                    self.assertEqual((bio >> 14) & 127, p["birthplace"])
+                    self.assertEqual((bio >> 2) & 4095, 0)
+                    self.assertEqual((int.from_bytes(bundle[prof+16:prof+20], "little") >> 14) & 127, 0)
+                    for start, size in ((9224, 103), (352749, 102), (7989239, 86)):
+                        offset = start + row*size
+                        self.assertEqual(stats[offset:offset+size], bytes(size))
+                    for year in range(28):
+                        at = 692939+(28*row+year)*78
+                        self.assertEqual(stats[at:at+54], bytes(20)+struct.pack("<HBB", 2024, 0, 31)+bytes(30))
+                        self.assertEqual(stats[at+74:at+78], bytes(4))
+            self.assertEqual(len(ids), 416)
+            all_ids.update(ids)
+            aliases = outputs[players.ASSETS].splitlines()
+            jerseys = outputs[players.JERSEYS].splitlines()
+            for pid in ids:
+                self.assertIn(f"{pid},IC_{pid},-1".encode(), aliases)
+                self.assertFalse(any(line.startswith(f"{pid},".encode()) for line in jerseys))
+            for row in set(range(3335)) - roster._owners.keys():
+                for start, size in ((12+0x1168, 299), (12+0x1fab9f, 37), (12+0x218db6, 31),
+                                    (0x290bd5+9224, 103), (0x290bd5+352749, 102),
+                                    (0x290bd5+692939, 28*78), (0x290bd5+7989239, 86)):
+                    at = start + row*size
+                    self.assertEqual(bundle[at:at+size], old[at:at+size])
+
+        self.assertEqual(len(all_ids), 428)
+        original = sources[players.PLAYER_AUDIO]
+        expected = bytearray(original)
+        hits = set()
+        for i, (pid, _, _) in enumerate(struct.iter_unpack("<HBB", original)):
+            if pid in all_ids:
+                hits.add(pid)
+                expected[4*i+2:4*i+4] = bytes(2)
+        self.assertEqual(hits, all_ids)
+        self.assertEqual(outputs[players.PLAYER_AUDIO], expected)
+
+        # Check the original targets against the disc's own sample catalogue.
+        key = (GAME / "PS4/AUDIO/PA.KEY").read_bytes()
+        clips = {int(i): name for i, name in re.findall(
+            rb'<SAMPLEFILE value="(\d+)"[^>]*>([^<]*)</SAMPLEFILE>', key)}
+        self.assertTrue(clips[2].startswith(b"[TIMER DELAY]"))
+        expected = bytearray(sources[players.PA])
+        for start, count, offsets, prefix, total in (
+                (0xe15c, 115, [8], b"Winning Pitcher", 19),
+                (0x174ac, 115, [2], b"Losing Pitcher", 19),
+                (0x270f0, 53, [2], b"Saving Pitcher", 4),
+                (0x3eb88, 5248, [10, 16], b"Player Names", 427)):
+            seen = 0
+            for i in range(count):
+                pos = start+38+4*i
+                pid, delta = struct.unpack_from("<HH", expected, pos)
+                if pid in all_ids:
+                    seen += 1
+                    for offset in offsets:
+                        where = pos+delta*2+offset
+                        sample, = struct.unpack_from("<H", expected, where)
+                        self.assertTrue(clips[sample].startswith(prefix))
+                        struct.pack_into("<H", expected, where, 2)
+            self.assertEqual(seen, total)
+        self.assertEqual(outputs[players.PA], expected)
+
+
+if __name__ == "__main__":
+    unittest.main()

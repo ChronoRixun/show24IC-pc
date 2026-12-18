@@ -1,0 +1,2 @@
+# The builder checks these files by SHA-256: keep their bytes exact (LF) on every checkout.
+*.json -text

@@ -1,0 +1,46 @@
+From 2a10480b8efb6b5ffdd8617753f2ea371f37db9b Mon Sep 17 00:00:00 2001
+From: ChronoRixun <174843372+ChronoRixun@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 18:05:26 -0600
+Subject: [PATCH 4/5] International Classic: stop instead of running stock when
+ the edition can't apply
+
+---
+ src/runtime_edition.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/src/runtime_edition.c b/src/runtime_edition.c
+index 4663bec..75a8f5b 100644
+--- a/src/runtime_edition.c
++++ b/src/runtime_edition.c
+@@ -172,7 +172,13 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+ 
+ void runtime_edition(unsigned char *image, uint64_t size, const char *serial,
+                      const char *version, const char *app0, EditionAlloc alloc) {
+-    if (!serial || strcmp(serial,"CUSA43942")) return;
++    if (!serial || strcmp(serial,"CUSA43942")) {
++        if (enabled()) {
++            fprintf(stderr,"ERROR: International Classic needs MLB The Show 24 (CUSA43942)\n");
++            exit(1);
++        }
++        return;
++    }
+     char path[4096], hash[65]="", why[128];
+     int length=snprintf(path,sizeof(path),"%s/eboot.bin",app0 ? app0 : ".");
+     if (enabled() && length>0 && (size_t)length<sizeof(path)) runtime_sha256_file(path,hash);
+@@ -196,8 +202,14 @@ void runtime_edition(unsigned char *image, uint64_t size, const char *serial,
+         printf("Edition: intl-classic applied to 01.00 TeamSelect (%d teams), restricted main menu\n",n);
+     } else {
+         free(frontend);
+-        if (n<0) printf("Edition: skipped, %s\n",why);
+-        else puts("Edition: disabled, stock TeamSelect");
++        if (enabled()) {
++            /* The edition never runs as stock Show 24: stop with the reason instead. */
++            printf("Edition: refused, %s\n",n<0 ? why : "not applied");
++            fflush(stdout);
++            fprintf(stderr,"ERROR: International Classic needs MLB The Show 24 version 1.00 (%s)\n",n<0 ? why : "not applied");
++            exit(1);
++        }
++        puts("Edition: disabled, stock TeamSelect");
+     }
+     fflush(stdout);
+ }

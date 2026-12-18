@@ -1,0 +1,232 @@
+# RULE SHA256 exact/path # reason
+# Existing reviewed files only. Hashes cover exact Git blob bytes.
+MEDIA 2e87c56273702992e1f07fd45fd44658fc283c6fdad10c4a35ecb5ccf0cca194 art/emblems/0-CUB-128.png # original shield artwork
+MEDIA f93ecec0472830999977e39818647c2050992bc0a1e4dafca09e4967a3225461 art/emblems/0-CUB-256.png # original shield artwork
+MEDIA 1063447080fa53cbcf8a007482954d814707a69f097afe75dfba7e9290f32bf8 art/emblems/0-CUB-32.png # original shield artwork
+MEDIA eaaae493fb47eac9f7e2a12f7d0bd4048755c777a5ef489dae638fa90ed7f703 art/emblems/0-CUB-512.png # original shield artwork
+MEDIA fd86f4a426ef8483ff4f01808ac1a512069c45a329a1e07a10cf7623ff6d6e1e art/emblems/0-CUB-64.png # original shield artwork
+MEDIA 7422abe590680d4dd63e82a5f738c81395e8ca8274d5c6f8913da3b5fcc476b4 art/emblems/1-JPN-128.png # original shield artwork
+MEDIA d4401acd1148c284a24fc708ad4bcb7b7f86fae7c0484891ff382636c8178d3c art/emblems/1-JPN-256.png # original shield artwork
+MEDIA 8715a8c4d1e9808803e55cd88159350638517d0f08378a01b8b2c70ece21b881 art/emblems/1-JPN-32.png # original shield artwork
+MEDIA 16bf211fc1f0ce56c27eb7e970af633047cfcada97a474e53657199e1408b14c art/emblems/1-JPN-512.png # original shield artwork
+MEDIA 67a3e40e1dafe3d7e59781781a55be4a8b51aee98e5d32c534f054be0f7d19bd art/emblems/1-JPN-64.png # original shield artwork
+MEDIA 1407b0224869b8f90229d3ee48c0085be31f769fc14d5014c59074c33c9a2f9c art/emblems/10-ITA-128.png # original shield artwork
+MEDIA a76e77813fbc34223aae219659cd37544d81bb9a3f725a119d6b460414cce28d art/emblems/10-ITA-256.png # original shield artwork
+MEDIA 528a03caa752cb20506adcd08423bad6c8ac04abef72939fb065a2270cc95fc6 art/emblems/10-ITA-32.png # original shield artwork
+MEDIA 6c9b6e73aa0d7500790cff33c45dd827d4b9d93b350661d03ce29c3732776a0c art/emblems/10-ITA-512.png # original shield artwork
+MEDIA 289ce00969816b986d9f41c2464bff241f126f1724f1473af4007fbe4b653d80 art/emblems/10-ITA-64.png # original shield artwork
+MEDIA ede2acdd7df6b345d165f6cb944fd2c2de3279547b61c8640ac9d718a84b5b6e art/emblems/11-CAN-128.png # original shield artwork
+MEDIA 2f18da6528aa0299e72604b46334bc702f6af52f56cabf0aba17eafc7514dd06 art/emblems/11-CAN-256.png # original shield artwork
+MEDIA 806db603ae8c2f8b00f5f8dbc7ba9f1dff99dcda8be5613ba36bd144c3c537e2 art/emblems/11-CAN-32.png # original shield artwork
+MEDIA 288f96826888baf3d5a4962529d410dea155ef54373c36b39f28e38b671833f5 art/emblems/11-CAN-512.png # original shield artwork
+MEDIA c5fed4d7d123ad1b50aa691e9c6f2c3313a9866a5c3daac490d5b59e7bb65876 art/emblems/11-CAN-64.png # original shield artwork
+MEDIA 8b36a953e4e03a311b8786f6b96ab624c138ec98b0f6cf247acce8e11b7930c8 art/emblems/12-AUS-128.png # original shield artwork
+MEDIA 7f8d5188f47d9a15c7a29bbbe982e91a9a9ee371ecb3641daa0ed0703120924f art/emblems/12-AUS-256.png # original shield artwork
+MEDIA 50e7567dba5b2ac8b340d076dfbbee8d5e6e42502ec00c4b32bb97f802cf965f art/emblems/12-AUS-32.png # original shield artwork
+MEDIA 481832437880def9dc6916afbf64cea3ef5aa39593bf8fb629a98a83c7246d99 art/emblems/12-AUS-512.png # original shield artwork
+MEDIA 9737227f88d8c39191ac18e4958b775e6ce3e90491666ee30caa9bd72f311111 art/emblems/12-AUS-64.png # original shield artwork
+MEDIA 726f37739b851d178c264e5bcbcc044d84f3fa57fb6e9884d4c7aee098376550 art/emblems/13-PAN-128.png # original shield artwork
+MEDIA 217a32e3a153b44298d4276d6dd32a26018f673e63a6290e2aaff03cd79aed01 art/emblems/13-PAN-256.png # original shield artwork
+MEDIA 5d5bdc7230448de1fba02b05013794f5645fe33e7b96ddd61512b7c205749438 art/emblems/13-PAN-32.png # original shield artwork
+MEDIA 45838a7aae91abe993193b26160df5cfdf5e9e6a2d14e958fd06c2dcfc12aa6f art/emblems/13-PAN-512.png # original shield artwork
+MEDIA 645da9b917f2dcb2a07583bfdc6f081b7cc8ec5968c7eee13bce7e90ffbe0737 art/emblems/13-PAN-64.png # original shield artwork
+MEDIA ec6401100d61de7f60dcbc8821a465081c0dc0c5eed54042ceb648fe4e1c8096 art/emblems/14-COL-128.png # original shield artwork
+MEDIA 4b42e259fe719d36f37745d3059d0aab932b4dd6fea347e95947c374525b0922 art/emblems/14-COL-256.png # original shield artwork
+MEDIA 3ac2c138e77659a7ab9ac4839f02869429176b065c837f44574cb766d840493a art/emblems/14-COL-32.png # original shield artwork
+MEDIA f18a8dd0883de3364264bdf62d9047de19ac20dd751b58517820b23abcb9d27e art/emblems/14-COL-512.png # original shield artwork
+MEDIA aed125b20e8cb76e4c829bc7d4f93421c159934b697192bfe2f853c4b057716f art/emblems/14-COL-64.png # original shield artwork
+MEDIA 2814b565471866d45b32f9ca574514895fc193b30cf927690b402264c53643a0 art/emblems/15-ISR-128.png # original shield artwork
+MEDIA f33bb56f9e1d7488bd3cd877777ee1ef8fc15ae06966dc045348c5de2b31f32c art/emblems/15-ISR-256.png # original shield artwork
+MEDIA db4f45df6475025cb868d9f0614c4f14a42902c60af6323802321b5ccafdba60 art/emblems/15-ISR-32.png # original shield artwork
+MEDIA fa5bfbb3f99c67501be5b9105e785f244245baa673e57f128c10ccc4d26307cf art/emblems/15-ISR-512.png # original shield artwork
+MEDIA 9e64a561ee5c90ccc2cc04e835eb7286b7212d61f0e942a34117fef06a7051d8 art/emblems/15-ISR-64.png # original shield artwork
+MEDIA 4ea3b3a33fef2a18ff2596d98171ca667519d689d86edfde525cc4eb107b1042 art/emblems/2-MEX-128.png # original shield artwork
+MEDIA 4910f787668da2e34e1040fc8ad21e6d665a140c2957fbde8bd6a7cd0456e7e1 art/emblems/2-MEX-256.png # original shield artwork
+MEDIA 7c02538059e8a4f21085e073962450648e4bdec77aaba75d012d56041ee500c6 art/emblems/2-MEX-32.png # original shield artwork
+MEDIA 7d5f25e4e601dec22e1987994d821034136b4ace6655c547e39d5c64d44bfe1b art/emblems/2-MEX-512.png # original shield artwork
+MEDIA dbbf78dcf6338d2d87545e22117b9845ce61cdccf3520eeef69fb3ed70e4e273 art/emblems/2-MEX-64.png # original shield artwork
+MEDIA 2a962758ff3c2f4b995a7d05ea12f840944d9b9ee030096d7e0b1fd0b1729a2a art/emblems/3-VEN-128.png # original shield artwork
+MEDIA 3384401da91e5c32ba2bf9b16af3f3160384784385d43d2bff3941725e46d1f1 art/emblems/3-VEN-256.png # original shield artwork
+MEDIA 698a03737a6592211612100ecdca7ca0d57e60cc3dad9d2fffbb2cc896cbba5f art/emblems/3-VEN-32.png # original shield artwork
+MEDIA 3ef66657f4c2af356aa6ed1df4e5793232cb27f167ae37e1f2ed0fd52fe61469 art/emblems/3-VEN-512.png # original shield artwork
+MEDIA 815b9b95e98b2137fb2d46f6fcbab85c3e76dfaddcdedf30d3ea26e92aac8bc8 art/emblems/3-VEN-64.png # original shield artwork
+MEDIA c186b3bed1cac2cea6734951ad299f40ff0ab423f5bd45146087c6ffcea6bb97 art/emblems/4-DOM-128.png # original shield artwork
+MEDIA 5e0fae6b5d44bd9a7c1897df0e9f254890cb36c638e47d7f65e997995b9b1cb4 art/emblems/4-DOM-256.png # original shield artwork
+MEDIA 1e0eaa69db579656dd15d1da16f4bb6a890d583c4ba2d58ffa28075986260ae1 art/emblems/4-DOM-32.png # original shield artwork
+MEDIA a55c8d3e6fd19a4f3e17028ca0d0f75e905cf139ff32aec748d8559bcafc3cfe art/emblems/4-DOM-512.png # original shield artwork
+MEDIA 7a733554f18cb0acc35d2378e999ac13ea66524f72f9830d9db78f91f1d10711 art/emblems/4-DOM-64.png # original shield artwork
+MEDIA 8a9c44cdb478761e5d0f53c9f09cbc311e7dea65dd15295ccf05dc52b76126b3 art/emblems/5-PUR-128.png # original shield artwork
+MEDIA 59ca4ad02b49471b4c1862421ed80fe498ffd03f18e1347ac40cc64e71520601 art/emblems/5-PUR-256.png # original shield artwork
+MEDIA 0941e2c79b73708b2b400a8874bf0d8165ef95b153226c21c9df0ad55488a434 art/emblems/5-PUR-32.png # original shield artwork
+MEDIA 419fa4228bb57558161702ab90707058bc01bc162c045b59c0ff63b34382773e art/emblems/5-PUR-512.png # original shield artwork
+MEDIA e7a026ebe5550ac619a0109671076bf875ce1714b8decfa0a146b60869e510f2 art/emblems/5-PUR-64.png # original shield artwork
+MEDIA b9ee1ca826eba9482c8780ca8dfdc9dfabc546cf51efbc50bf8599a0a9010f84 art/emblems/6-USA-128.png # original shield artwork
+MEDIA 98ee93c884b1f4999e77d32bc48aea6a437eb6aba6479f8f7e5a0ffce52b6a6e art/emblems/6-USA-256.png # original shield artwork
+MEDIA 9e2906a24590a81f6325aa4668241e3a49b43abbf2ebc1c5e72defd65361b207 art/emblems/6-USA-32.png # original shield artwork
+MEDIA 015d815ca61b57f9db50bf7769cbfcc5cf5b28bf8adb856cb8bfe3d88615f072 art/emblems/6-USA-512.png # original shield artwork
+MEDIA 9903f40a931a4be7146754e510682c7bf1b958ffc6699e313f7be07fc813913c art/emblems/6-USA-64.png # original shield artwork
+MEDIA 4f547ca4ba00639385bfc24b9edcedc7ed21b258f067118573540ef927312dc9 art/emblems/7-KOR-128.png # original shield artwork
+MEDIA 3e47d9a98d80a518d13fc3a6f3cb83d9d60ae23a0e8532797869147e122a8501 art/emblems/7-KOR-256.png # original shield artwork
+MEDIA 04fdb5754e31688168d5ff394e326e40ac4147430866af79b2b47681a4893a94 art/emblems/7-KOR-32.png # original shield artwork
+MEDIA 146830f44b951c1ca1a37ea15e8dd7bf1fcd543ecbe2dd9ac40792104dba06c1 art/emblems/7-KOR-512.png # original shield artwork
+MEDIA 14f575ae67d40ad42099b9d10daf0f6327fc65d68b65024404d7a93e7f044a51 art/emblems/7-KOR-64.png # original shield artwork
+MEDIA ebcc56521b106dda9449f11946d33944f02063ba3b7d2398697a1614f100760f art/emblems/8-TPE-128.png # original shield artwork
+MEDIA 9a9e42a7a46f071fedd82f2cedc7193d450f089d43dc7c0f7fc0233eb0ae2204 art/emblems/8-TPE-256.png # original shield artwork
+MEDIA b6d1176c0dd7bd53f2fd1829bb9316275fcda1e77df077bc30a4681a5423edd3 art/emblems/8-TPE-32.png # original shield artwork
+MEDIA bdfa2ae93bdd6d8bb56d05b02ecde6c64cb3c45b3a2d0f1aa892cb27d56ccad4 art/emblems/8-TPE-512.png # original shield artwork
+MEDIA 7f6efcd11bd47de2aa6bad1f1cd4b97d21cda54205ac45429f3f163b45abceb6 art/emblems/8-TPE-64.png # original shield artwork
+MEDIA 73dafdeb465f94c0bca63037412df05e0eddb2127d6521a7fa581f6766950a6c art/emblems/9-NED-128.png # original shield artwork
+MEDIA bb2099e538b9d393cd0479d2deb2c63875923aa6d23ae684cf5dfe36b7ee47f6 art/emblems/9-NED-256.png # original shield artwork
+MEDIA d4fb3993f2828584f2e72b18352757a15abdfd98fe32d18237c42210f2245810 art/emblems/9-NED-32.png # original shield artwork
+MEDIA 19f0ebc517b7d6f655fcc681f8c503e3cb1b3aeb08b32b41bbe6367c819c2a8c art/emblems/9-NED-512.png # original shield artwork
+MEDIA 0cf36739911c4e835861f4dd1f571b2260be87fd19f00ddb99cf856661558559 art/emblems/9-NED-64.png # original shield artwork
+MEDIA ccff6ea6bba294177cf98694437067e81d4df365ae39350bbd3ecdd47dd25e70 art/emblems/contact-sheet.png # original shield artwork
+BINARY e85d6664b8274756944f82587fa00c53a5f3b54988159f22b9158d159e920a6b tools/profile/edition/art/badge_atl_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 194c507ba8f0f9aefba9ab9be52c41c3fb4f8b6aa6896d781d34ffe42a1ee9d8 tools/profile/edition/art/badge_atl_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 34883c3a32bf50024e6e241e4d5ffb5f40b77cd28879d3ffacdd07f0df5b81f8 tools/profile/edition/art/badge_bal_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 072e389ef5a3d3a5f57b9a20853b4cc0e3d252aa3328eea99879b2d6bb3ba510 tools/profile/edition/art/badge_bal_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 8546249522c4a235fef5270799d2c37e710741aab1b33af0b89e871252e14d94 tools/profile/edition/art/badge_bos_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 53494ee4c6690b0641d46ad9a88ebfc4ad3b70b60638b030f26fbe0e5c9f3620 tools/profile/edition/art/badge_bos_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 247e548c8bda323949658655c4d6e68750aa7dd92820dc76d9e0ec9d089b5c2a tools/profile/edition/art/badge_cle_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 401e048f676982440edb723ba97b216297435a63d0e05a1b1c7a09de1d7d1b28 tools/profile/edition/art/badge_cle_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY b86f2ae6515303cbe4a70f248e5cd2709ba33c243124175d9bb5ad43c6defbb4 tools/profile/edition/art/badge_cws_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 7f472d029317ed4a4ebcad15aaaa20a999a53e0006073220bd977d36ce4be90a tools/profile/edition/art/badge_cws_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 2de81be5b494b0670d772b1a4cdc695cb887c82e49cde0b517c36521ae2a3526 tools/profile/edition/art/badge_det_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 1d6d467100d2cbefc606ee9484ed4a0aa8bd4a6a9f7e25508067e64fbed23269 tools/profile/edition/art/badge_det_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 408d4c5a6bd2e6f8c304c5ca946c2f4efe9a22dcdda4b1c3f139a61503193930 tools/profile/edition/art/badge_hou_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 9dd8dc2779c4080bd8cfa7c45f8063eef130cdc141a8932dacec50a87940faa7 tools/profile/edition/art/badge_hou_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY ce851b5dcefe1934844d31d32937108391aa332a73209cba315e4fbf84b3022f tools/profile/edition/art/badge_kc_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 3801bdd2689cd5fe5b77c1516829a590382701389ebd6484371e8e1f44b848e5 tools/profile/edition/art/badge_kc_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY d1e011395de64ba144cd7cb8bf20b48889efe0a19c9ff2b886e75fee7aa2c04f tools/profile/edition/art/badge_laa_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 1e644cda849264015508760aaf635b8b1268e4967231bc46e55d06f04bc28e6e tools/profile/edition/art/badge_laa_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY ee4e2355383dbec558345fc61b3097a4f7d126fe31faf2802ddd00df06c845a2 tools/profile/edition/art/badge_min_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY b6228b5fa185bd55f53abb55d9e21e07f1901fd8a4c1babcff7b2d8b08505a62 tools/profile/edition/art/badge_min_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY fb46c4b54c66d810cdf75a0c24517981e890f8b3738751300816faabd2ff50c6 tools/profile/edition/art/badge_nyy_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 6198225004c6ffd6a29ae3f369cadfcb11ba92e37a4a4d9c199e71802a376352 tools/profile/edition/art/badge_nyy_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY fe63f49d1aa164e78934f82bb98641d99a9af6bc7d65b31c41a38e905807066c tools/profile/edition/art/badge_oak_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 5aa459578b2bf44969d4830cc8fe4a79bfdc867d222811803f70b74fae116d29 tools/profile/edition/art/badge_oak_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY da0108d5863aef99871c723cdf133e977e4e1c0868ef7081def3f0ec2dec7c68 tools/profile/edition/art/badge_sea_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 79f33e6e4b1359c619754fb7670754ec64753544d154a0241dd56056ed5d0a67 tools/profile/edition/art/badge_sea_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 77094d892e99057cd31def5ea3b1d0baa548713b8ae91704adaee84795a9998e tools/profile/edition/art/badge_tb_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY a6502fa313d47a397a32704e38771d2f21f28b5c9eac69cc96a22589ddac9b6c tools/profile/edition/art/badge_tb_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY fef758fa515797ef8553d7917acf2dd07dd6a4999793fbf10bd9cdea89233274 tools/profile/edition/art/badge_tex_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 1d22fb5b2dc2b8d08893c6f701c02b1594c52676e09dcc7f3566247eca094958 tools/profile/edition/art/badge_tex_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY fa5a39a0f2027f3f4cb9eadbfe466d82824a02e1515e82b13f769b6914e05cea tools/profile/edition/art/badge_tor_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY fbfcaeba8854eaa900e90d99bd084a05995850d05e9b97f4da5e4f1d2dbd312a tools/profile/edition/art/badge_tor_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 9cd90f1f0a92d5fbc3b583d5ee51c61109d6683207a0ea6f97ee6d08f5e30c90 tools/profile/edition/art/flat_1024.bc1 # original shield artwork, encoded by edition-dev/texart.py
+BINARY dc55787333406515e429d94e7b7c5d0012dfd4de1bedd2f043b3337937a5c643 tools/profile/edition/art/flat_32.bc1 # original shield artwork, encoded by edition-dev/texart.py
+BINARY af74be9600c8d36048e488915caec84fadbdfd01901ea5545bd9a8dcd628756d tools/profile/edition/art/flat_512.bc1 # original shield artwork, encoded by edition-dev/texart.py
+BINARY bacbc813969fb1914c10cdd1239a02e9aa85483f8b93784b341119d7dc705f86 tools/profile/edition/art/logo1_atl.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 93ccc787515c6d12dcac0a5591f823f1b4eff789a7087774d87ef3814f10d1cc tools/profile/edition/art/logo1_atl_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 86651772a4213e038b982fe32e30c1fd11390ac23a5ad03676c6d34bab7744ab tools/profile/edition/art/logo1_bal.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY ae2b60c5655ecadb9c9f984ff00ac1627ec9d7debe8028f96412568e91b35106 tools/profile/edition/art/logo1_bal_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 38d7d665f6f56203a8fb8d28bb1b9446c7217b7c4fa197a45c9dac467d94b352 tools/profile/edition/art/logo1_bos.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 5ec9d0ac15118a7e08040b0f40a08a8b07787fa73dc40520018821bd38b22414 tools/profile/edition/art/logo1_bos_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY f2b5ec50051890f47241ca167180493512a64e2f37757b0dcb81e81f3fdaf94d tools/profile/edition/art/logo1_cle.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 2e0ba12c396cdc39e6d06fde2e535b3049e301f7833cc0a590265f77088def19 tools/profile/edition/art/logo1_cle_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY d4d754cebbe9d9d32b55463aaab4d272becab3e03e50ad3ddc85db4018107098 tools/profile/edition/art/logo1_cws.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 766646a4d153f7563f89c132c0a9db70ae08c6893847c263dc9d7dda02054b85 tools/profile/edition/art/logo1_cws_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 42fd63f2aa76297311cce67c8b919508ca1d4961f39ee921cfbcd2cc5847e8ea tools/profile/edition/art/logo1_det.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY fa27dc4424f8a7afbc21752a8b1071c1145182aed58b46b1d7a76f061d923eca tools/profile/edition/art/logo1_det_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY d9b4c48bc448494e0936f8ebacc89b6ae138219fae33b15a84577124f7ce0e62 tools/profile/edition/art/logo1_hou.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 61918226be8a2956651317c4a829b1b32ba6a65191dd7aee3920ee7b3d8a1375 tools/profile/edition/art/logo1_hou_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY a7ae0671a7f4273356484eef2848d4a4d6bc4d8ae7605b6ebe5f496c89ba1305 tools/profile/edition/art/logo1_kc.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 9006b634d98ee5caf035d327546c17f3cefbbbbdb1a6de186ecc224bd4f0368b tools/profile/edition/art/logo1_kc_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 9ae254cc2d70515720bf1c26da04844d44766bfbd49199961cf4fdc57ee38989 tools/profile/edition/art/logo1_laa.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY b9bd0550835cf07be58bba51858c111d2548066e9257dd9de41c683d0ec1dbe7 tools/profile/edition/art/logo1_laa_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 09a7c14a5cdd82f1ca906b71abd7ab0c86cc1e662a7940e04ed03b9ea375a258 tools/profile/edition/art/logo1_min.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 31ba6234e990cc85f37a1633435231527359ccd192d8ff14bf1477d281a5e295 tools/profile/edition/art/logo1_min_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 66bccc97c60551ca15dfcd8086105940bd6631c3d652c9c98abd81a44758507d tools/profile/edition/art/logo1_nyy.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 61c22528c4faebe235fac4f478559bda7eabff0fecaec40ac661f54d2d21fd61 tools/profile/edition/art/logo1_nyy_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY f9b7a50a17751e16c557ac30cbd4e41703cd2f83d8f02becb4e0b5cae5d273a3 tools/profile/edition/art/logo1_oak.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY e9db9ca27b81d2b4e65d63d50290f38abfa8536bc1e65d239c61e626c39f868a tools/profile/edition/art/logo1_oak_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 335bc84934ac18f8b808598c0233c1c3d776b08af0309136e0fe9c1fc8a2040e tools/profile/edition/art/logo1_sea.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY af15c46f9d2605634aaae4fad902c2189647edccc50a70e9112305258e58ec7d tools/profile/edition/art/logo1_sea_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 2c106da1ee1b564b5e057d0c63b86f2d658330fcf2661e8b1dfe5832bc4a1222 tools/profile/edition/art/logo1_tb.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 4eacb87be513df6f9d3213d5d495bd03944d5b80c948ae82cecea156f9758ed7 tools/profile/edition/art/logo1_tb_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 933304457dd4f5914f13f72d9e70e747e8c8eb68b37a9b347c7b4fb75203aa92 tools/profile/edition/art/logo1_tex.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY ae7d58cb66c882ad8d28ad420a297f8d5008c998988a9966f47839369b11fb99 tools/profile/edition/art/logo1_tex_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY ed5646f02bd08ca2486f486fa43c053d831253d1dc360584d1e3209b3360b289 tools/profile/edition/art/logo1_tor.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 62aa04fef3c5d2e46ece2c86419276f68611e03ec9b55b0f15bce3ce1a0b18b5 tools/profile/edition/art/logo1_tor_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 40f1733f51943e2901decd444a90f072f2f3163c01e65037b761e11411ad85a0 tools/profile/edition/art/logo4_atl.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 5181b8779593f12466384c25f2211fee877bbe6c01405de875100c7467fdad4b tools/profile/edition/art/logo4_bal.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 49832bb351f27847763f10369411df501fd2e5b088d6b779d844864981ef6241 tools/profile/edition/art/logo4_bos.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 1a64177f47051d2f74a0e325f1724d66873c7debd35fe531603201c79beb4054 tools/profile/edition/art/logo4_cle.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 0f872ea7ebfad8ad9624ce7ba7110a9afcab62f85300dbb0b94b7a7080a3d483 tools/profile/edition/art/logo4_cws.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 1b4e2c3c86094f4dc15f7bf907a5640435f8f570da6df1f57859c7848cdf8b4e tools/profile/edition/art/logo4_det.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 130abc6a06fedce7d3eadabac9dd52bbc986cc69c74b7f7d684f7f2c483ad4e4 tools/profile/edition/art/logo4_hou.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY a92ae6bba887c376bc7040f41d53a1d0545961f8aa9b7a7c69ee59fbe63375dc tools/profile/edition/art/logo4_kc.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 4447a1eaaab085601cec54e7a80bf99940395d1f89f56ad60a6c79143ff24e67 tools/profile/edition/art/logo4_laa.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 5d9278fb6cc6977ba7e6d4c0f248fe271854ed3b8d22196a70d220b8e7285eda tools/profile/edition/art/logo4_min.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 7cc93d4b551858b0a99d659b92063356dba55c2253192dd6ebebae19bd3a97d0 tools/profile/edition/art/logo4_nyy.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 6787f114dc6d69059d5740e25702a5eb018ccde1379c7b6b067d27cae1e6b5a2 tools/profile/edition/art/logo4_oak.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 50783aa1ff78b62ee0a018eb1e7edc45ea591d006fcd79d1f1b48f42f35af8e5 tools/profile/edition/art/logo4_sea.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 3f7a2d6d69af8e91cf35887714c8f86004b48ab0e37b426ec521312969c68dc5 tools/profile/edition/art/logo4_tb.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 325526280633731f48604e3ac5fd363f8494782a65aa6b862d61a14803a492d2 tools/profile/edition/art/logo4_tex.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY af888cf4da47f1274b142b072634824f36b81a7f58b778a5cd71e1c239298a4c tools/profile/edition/art/logo4_tor.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 34d3decb64e3b58d820f5a6d28eaf9026b59cf03a53b07afe42a768212204f88 tools/profile/edition/art/shield_atl_1024.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY c4bcf1b5ad82827859f469a671c0db269cf96f76a37df3a63209039346dddc40 tools/profile/edition/art/shield_atl_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 278cbe853b1f3ee2348a6d0c8d032ec7145224c20dbfe44bbf4ebf1002840e15 tools/profile/edition/art/shield_atl_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 82c5d2819bdfb3bbb2038e7915d4704c32a0cd44b0bc01d8471756f40c047628 tools/profile/edition/art/shield_atl_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY b3fcf6e20321e0e4c7b0d4ec6029e4b850aef949aa353021ade2915b794d17a8 tools/profile/edition/art/shield_atl_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 47cc9723c4c834cb9f64431296d2421ed80b0ba348c42f28d04d6881ab07c935 tools/profile/edition/art/shield_bal_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 2841a4a48a3a02af4d83f5c09c1ec5e666e1a51b3077452071fee84855fd6d68 tools/profile/edition/art/shield_bal_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 8526bd944a2efb4899832a8264a1bc489942ac92714e608a08c22f0bba4a8ff5 tools/profile/edition/art/shield_bal_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY fddcdc8e17fd926f4fa3690b31222c0ff47d91c77227a969c1b6481afebfe2a8 tools/profile/edition/art/shield_bal_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY d3adcd0ca899101ab8f6785db193a9f8d36c75cd3bdee6984696e01dde1d165c tools/profile/edition/art/shield_bos_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 2167a56ebcc09f343d053b29174e9649f1e5215ef4c209b9f53e75b2c61ad089 tools/profile/edition/art/shield_bos_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY aa5bcb18156f8402f69ad2463ff36f0aeb042c82a6fa8a2310fd6cf194819938 tools/profile/edition/art/shield_bos_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 5d12610cc8fea165cd5d32c06ea2a64f79ccc0e5df213b54c33d882939f57841 tools/profile/edition/art/shield_bos_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY a43952ba457fc12000b08ee2dbdc40147ae0b83450af6fa94af0388b70cfef74 tools/profile/edition/art/shield_cle_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 0dc5baec3a98485ce7f0ba4f69bdef90bc96c5b0c383009455627c934954dd3f tools/profile/edition/art/shield_cle_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY c2b3be381f4569090a32ee77895f44ab0996b59243aae43c170598687b8e6dc5 tools/profile/edition/art/shield_cle_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 4970a051f4bc314c262e1c81fd7f26c4193f63ab62b2ca8d6a145fce6952dbe3 tools/profile/edition/art/shield_cle_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY b368ffedfd163dbc5eb1e878e5cd368133a932a7387a1698cc764a629c71f08c tools/profile/edition/art/shield_cws_1024.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY c1dc7addf8a25ef94c48b65457ba47044b5babeb2c18a10dd6177ecee5fff563 tools/profile/edition/art/shield_cws_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 4ad37b0e0dff7c544ca8e737c52469a4dd7792d5ea09d91392d4d91badc1b81c tools/profile/edition/art/shield_cws_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 6043c01480ab0da0f21615a81de7ab728a3d1601034e87a7b9e74b833d749706 tools/profile/edition/art/shield_cws_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY b760ea358f26b530f5bb478fa8948836575d67f9c0dc6ba68182124dd7df4926 tools/profile/edition/art/shield_cws_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 652bbeff8eab2bd922a6f9826c87ee58144584b26187977c2071fd4537d88837 tools/profile/edition/art/shield_det_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 1c34728cb72a2358b5cda74d1534d28f3f7a73828868fa145aa958c98e230535 tools/profile/edition/art/shield_det_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 740e0de9530b097c40115e3c636cf591b8a4e420b355f9f8991a8e7ea1e34e92 tools/profile/edition/art/shield_det_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 1d26cba858c4c4ea6b2dd5435dc6162e1e043da25aab2b1746b14198904106ce tools/profile/edition/art/shield_det_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 2e71d47d7a71064176916a95fbb48fedaa6d69113018498fe6eb1db6eb35cdf5 tools/profile/edition/art/shield_hou_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 53089a6e5c130eac0ddb46f7b6d0ef72b285076f54b303534bbd6b66a15c4aed tools/profile/edition/art/shield_hou_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 823cd8f1eecc90cdaeaad2cd9b3a6dd44801417e70e1b10dd59e2390abe90f8e tools/profile/edition/art/shield_hou_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 907b6752b00fb6a26f7b33b01bc27c4c8a8310bf551ff1fb351bf6ead168e671 tools/profile/edition/art/shield_hou_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 3067d585348f3aae1f8545f0c9edb37e07598c74fcf41f5d056764b9ea438719 tools/profile/edition/art/shield_kc_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 75c273335916f2b1dd5dbec6a3e1d56ad6db973f9c4c7c59f8fd4059bfc3aa39 tools/profile/edition/art/shield_kc_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY c9d79d36a50549b99942b8eea7e641934550c19cb605002e15c5b0ae38da2676 tools/profile/edition/art/shield_kc_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 164cf1b9692eafdc0ab364bdb27efc88dc9fb90a6359b0da5be4a26f0db8ee47 tools/profile/edition/art/shield_kc_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 81864cfba8a58a4dda775c552c5c41ff72639331b4f8f8a5126f2104b3f3d5e4 tools/profile/edition/art/shield_laa_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 4871bced64dd154f439cbb557ad6ce61a5ad192e7ea0687f9a6c6c5b7428b2a6 tools/profile/edition/art/shield_laa_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY acad003653036d01a9eadb5c56fabdf0f0a4da2e6b43cb19d1366573bfaf01e9 tools/profile/edition/art/shield_laa_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 04b7cc2af992fcab3ac2efe3e48dbc96a1b5042a9778e80ab0ee112442cf314d tools/profile/edition/art/shield_min_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 59414a71ef3274bb44d129e4e8b8774f12b6ac9fd3f9e82d76e4cec6ecd3fcb6 tools/profile/edition/art/shield_min_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 977c08ee1b70ff01a755929ee05f09b7a0c64ff2b04c557acb3c4e1169dc334f tools/profile/edition/art/shield_min_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 362e1802a8a52ea6795e8950b64df689b012516b3c5d455d00ed7dd78e8f408a tools/profile/edition/art/shield_min_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY bd9e22303a2ad7f8bf22a1b6752666944bf256e7592457e7ba4023a103ce11ba tools/profile/edition/art/shield_nyy_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 8701518349641651732b08b07450b997c8d7532e985c96ca9f4f1cb077a2f6ee tools/profile/edition/art/shield_nyy_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY aea639c7810e4c3087341ba65a29a5d227271e21771e5e952a447cefb0196c33 tools/profile/edition/art/shield_nyy_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 207f4e15c447328356bea1c1575028a442e1f22aee896b7df310d80a16463c58 tools/profile/edition/art/shield_nyy_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 76649073d8df896b1fedeba27ace7069eff82594bd7c0cccedbe3c3714d6c20b tools/profile/edition/art/shield_oak_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 222c89ed2f9f55d5e6c9367eef4db84ab179ff6f8d063ddc41b6ebc1192fcfd5 tools/profile/edition/art/shield_oak_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY cdb1d4d69decf7384e49626d9f9b39aa3f4300e781e69b8a2e8ee6de8665c5c2 tools/profile/edition/art/shield_oak_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 26ff8f18dc6cc1861c1595a88b85439b4c95a84dba6ff4e8b62cc06f571834a7 tools/profile/edition/art/shield_oak_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 87c1d4adbe308f90de127d703f795198a7ce4d891c8820f754286d5a4a46b63d tools/profile/edition/art/shield_sea_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 2d0220c0d4e1d4982c88c7807e17047646d429776b17fdc91223fcfb85ea1d2d tools/profile/edition/art/shield_sea_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY a3ba5d146e151c83de05ee914e38b51e0247d50eac727ffeb15a43f53d26df1d tools/profile/edition/art/shield_sea_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 2b7143743b12908c83fbc781c2ff1efbe83db2c01be70195f7d824085da8bfc8 tools/profile/edition/art/shield_sea_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY d046c2360ad99e740b8fc3449eef598e781e44900a5d85c1566eb8c083d4f9a8 tools/profile/edition/art/shield_tb_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 73e58a943c36f8ba974fa9de76e328f846db906561a0ee33406410727339815a tools/profile/edition/art/shield_tb_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY e03b7b22af14f1964dc02903a7bc29c94fb4e4754fa7eb669629badce61d9128 tools/profile/edition/art/shield_tb_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY ae1c53339415477c85122c234d2a7562cc62beb69b331981cee3b40774d8a407 tools/profile/edition/art/shield_tb_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 8146c5625cde5a630369fb843f52450a172319a0a040a7b585fc87631eb5d4a0 tools/profile/edition/art/shield_tex_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY e0a56e5d7020ea8b74f1af48bb68d24177ae469bf90abd596949d7d27900bce6 tools/profile/edition/art/shield_tex_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY a84c11913653ead3bffeded189bb6ce4e59b7778b65901dd9b817241b54b353f tools/profile/edition/art/shield_tex_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY c0c524a256f484a571b969a821eb6a3f3832c8daca88a0481947f3b868c18e7c tools/profile/edition/art/shield_tex_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 44d5150488c2dd36b0e87a54ca08ca318594027387623d9cc842f77659820083 tools/profile/edition/art/shield_tor_1024.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY 45a88d437df1a7ce246e1938b5b97df801ed6b09ed6f0bd007b01a2ef91a0cd2 tools/profile/edition/art/shield_tor_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY a623c6d334aa8e95eb3d356053d83cc8047fe4d541fdc3f9574cf33abde18770 tools/profile/edition/art/shield_tor_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY f599b24e8a477629bd50b4c40ee3416e38c8c588a5a2056a046a08bf0366aec2 tools/profile/edition/art/shield_tor_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY ec35f587e6ea9234f003182e86db22a15134d23609d5a29e55e7339fd340a46d tools/profile/edition/art/shield_tor_512.bc7 # original shield artwork, encoded by edition-dev/texart.py

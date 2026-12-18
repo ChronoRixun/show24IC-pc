@@ -1,0 +1,431 @@
+From 732c9be73032d6b31983cafd29026ebf411765f6 Mon Sep 17 00:00:00 2001
+From: ChronoRixun <174843372+ChronoRixun@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 19:06:03 -0600
+Subject: [PATCH 5/5] Show International Classic subtitles and hide club stats
+ and unused team controls
+
+---
+ src/runtime_edition.c  | 77 +++++++++++++++++++++++++--------
+ src/runtime_edition.h  | 14 ++++--
+ src/runtime_file.c     | 29 ++++++++-----
+ tests/test_edition.c   | 98 +++++++++++++++++++++++++++++++++++++++---
+ tests/test_file_mods.c | 18 ++++++--
+ 5 files changed, 194 insertions(+), 42 deletions(-)
+
+diff --git a/src/runtime_edition.c b/src/runtime_edition.c
+index 75a8f5b..f2a1e77 100644
+--- a/src/runtime_edition.c
++++ b/src/runtime_edition.c
+@@ -5,7 +5,36 @@
+ #include <stdlib.h>
+ #include <string.h>
+ 
+-const unsigned char *runtime_edition_frontend;
++const EditionAsset *runtime_edition_ui;
++
++static const struct { const char *path; size_t size; const char *hash; } assets[UI_COUNT]={
++    {EDITION_FRONTEND,EDITION_FRONTEND_SIZE,"f2f04a861c8e51028f85351ef629ad00ed8db2a003e97c6cf67c002c83c2d0ad"},
++    {EDITION_LANGUAGE,EDITION_LANGUAGE_SIZE,"4cb7a5051e7d103253c5d9c4266c01f1ba24e9c4fa990acf7146f7e60d9fe219"},
++    {EDITION_HELP,EDITION_HELP_SIZE,"85a09efa43b180894bb7498fd499222b0f5dfb276e75cbdacdce3a3d7a4e0d28"}
++};
++
++/* TeamSelect only. Do not alter the shared team or league query handlers. */
++static const struct {
++    unsigned asset, offset, length;
++    const char *before, *after;
++} presentation[]={
++    /* Record, Finish, AVG, ERA: alpha of the two parent groups at y=853. */
++    {UI_FRONTEND,0x20d15b,1,"\xff","\0"}, {UI_FRONTEND,0x20f313,1,"\xff","\0"},
++    /* Category tabs: starting alpha and the four keys that reveal them on side changes. */
++    {UI_FRONTEND,0x20ce33,1,"\xff","\0"}, {UI_FRONTEND,0x20efeb,1,"\xff","\0"},
++    {UI_FRONTEND,0x213bd2,1,"\xff","\0"}, {UI_FRONTEND,0x213c72,1,"\xff","\0"},
++    {UI_FRONTEND,0x213d42,1,"\xff","\0"}, {UI_FRONTEND,0x213d72,1,"\xff","\0"},
++    /* Reuse a 22-byte slot. Keep the old key pointing at identical text already
++     * present as a suffix at 0xe3649. Only the two LEAGUEDIV2 templates change. */
++    {UI_LANGUAGE,0xfd8,8,"\xf1\xf3\x0b\0\0\0\0\0","\x49\x36\x0e\0\0\0\0\0"},
++    {UI_LANGUAGE,0xbf3f1,22,"CHALLENGE OF THE WEEK","International Classic"},
++    {UI_LANGUAGE,0x23fb0,8,"\xfa\x36\x0e\0\0\0\0\0","\xf1\xf3\x0b\0\0\0\0\0"},
++    {UI_LANGUAGE,0x3af18,8,"\xfa\x36\x0e\0\0\0\0\0","\xf1\xf3\x0b\0\0\0\0\0"},
++    /* Footer offsets are relative to 0x50. Use the empty string for the normal
++     * footer and keep only Change Grip/Order in the alternate version. */
++    {UI_HELP,0x3ff8,8,"\x82\x00\x01\0\0\0\0\0","\xf8\x3f\0\0\0\0\0\0"},
++    {UI_HELP,0x4000,8,"\x37\x02\x01\0\0\0\0\0","\x78\x02\x01\0\0\0\0\0"},
++};
+ 
+ /* GameModesMain at 0x52c160. Each 24-byte event record contains the script pointer,
+  * widget, event and a 16-bit instruction count at +18. Empty events already exist in
+@@ -48,7 +77,7 @@ static int relative(unsigned char *operand, const unsigned char *target) {
+ 
+ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *serial,
+                           const char *version, const char *sha256, EditionAlloc alloc,
+-                          unsigned char *frontend, size_t frontend_size, const char *frontend_hash,
++                          EditionAsset ui[UI_COUNT],
+                           char *why, size_t capacity) {
+     if (!enabled()) return 0;
+     if (!serial || strcmp(serial,"CUSA43942") || !version || strcmp(version,"01.00") ||
+@@ -56,11 +85,20 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+         snprintf(why,capacity,"requires CUSA43942 01.00 and its exact eboot.bin SHA-256");
+         return -1;
+     }
+-    if (!frontend || frontend_size!=EDITION_FRONTEND_SIZE || !frontend_hash ||
+-        strcmp(frontend_hash,"f2f04a861c8e51028f85351ef629ad00ed8db2a003e97c6cf67c002c83c2d0ad")) {
+-        snprintf(why,capacity,"requires the original 01.00 FRONTEND.PS4");
+-        return -1;
++    for (unsigned i=0;i<UI_COUNT;++i) {
++        if (!ui || !ui[i].data || ui[i].size!=assets[i].size || strcmp(ui[i].hash,assets[i].hash)) {
++            snprintf(why,capacity,"requires the original 01.00 %s",assets[i].path);
++            return -1;
++        }
++    }
++    for (size_t i=0;i<sizeof(presentation)/sizeof(*presentation);++i) {
++        const unsigned id=presentation[i].asset, at=presentation[i].offset;
++        if (memcmp(ui[id].data+at,presentation[i].before,presentation[i].length)) {
++            snprintf(why,capacity,"%s differs at 0x%x",assets[id].path,at);
++            return -1;
++        }
+     }
++    unsigned char *frontend=ui[UI_FRONTEND].data;
+     for (size_t i=0;i<sizeof(menu)/sizeof(*menu);++i) {
+         const unsigned char *p=frontend+menu[i].offset;
+         if (p[0]!=menu[i].count || p[1]) {
+@@ -167,6 +205,9 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+     for (size_t i=0;i<sizeof(calls)/sizeof(*calls);++i)
+         memcpy(image+calls[i].site+1,&rel[i],4);
+     for (size_t i=0;i<sizeof(menu)/sizeof(*menu);++i) frontend[menu[i].offset]=0;
++    for (size_t i=0;i<sizeof(presentation)/sizeof(*presentation);++i)
++        memcpy(ui[presentation[i].asset].data+presentation[i].offset,
++               presentation[i].after,presentation[i].length);
+     return n;
+ }
+ 
+@@ -182,26 +223,26 @@ void runtime_edition(unsigned char *image, uint64_t size, const char *serial,
+     char path[4096], hash[65]="", why[128];
+     int length=snprintf(path,sizeof(path),"%s/eboot.bin",app0 ? app0 : ".");
+     if (enabled() && length>0 && (size_t)length<sizeof(path)) runtime_sha256_file(path,hash);
+-    unsigned char *frontend=NULL;
+-    char frontend_hash[65]="";
++    static EditionAsset ui[UI_COUNT];
+     if (enabled()) {
+-        length=snprintf(path,sizeof(path),"%s/" EDITION_FRONTEND,app0 ? app0 : ".");
+-        FILE *file=length>0 && (size_t)length<sizeof(path) ? fopen(path,"rb") : NULL;
+-        if (file) {
+-            frontend=malloc(EDITION_FRONTEND_SIZE);
+-            if (frontend && fread(frontend,1,EDITION_FRONTEND_SIZE,file)==EDITION_FRONTEND_SIZE &&
++        for (unsigned i=0;i<UI_COUNT;++i) {
++            length=snprintf(path,sizeof(path),"%s/%s",app0 ? app0 : ".",assets[i].path);
++            FILE *file=length>0 && (size_t)length<sizeof(path) ? fopen(path,"rb") : NULL;
++            if (!file) break;
++            ui[i].size=assets[i].size;
++            ui[i].data=malloc(ui[i].size);
++            if (ui[i].data && fread(ui[i].data,1,ui[i].size,file)==ui[i].size &&
+                 fgetc(file)==EOF && !ferror(file))
+-                runtime_sha256_bytes(frontend,EDITION_FRONTEND_SIZE,frontend_hash);
++                runtime_sha256_bytes(ui[i].data,ui[i].size,ui[i].hash);
+             fclose(file);
+         }
+     }
+-    int n=runtime_edition_apply(image,size,serial,version,hash,alloc,frontend,EDITION_FRONTEND_SIZE,
+-                                frontend_hash,why,sizeof(why));
++    int n=runtime_edition_apply(image,size,serial,version,hash,alloc,ui,why,sizeof(why));
+     if (n>0) {
+-        runtime_edition_frontend=frontend;
++        runtime_edition_ui=ui;
+         printf("Edition: intl-classic applied to 01.00 TeamSelect (%d teams), restricted main menu\n",n);
+     } else {
+-        free(frontend);
++        for (unsigned i=0;i<UI_COUNT;++i) free(ui[i].data);
+         if (enabled()) {
+             /* The edition never runs as stock Show 24: stop with the reason instead. */
+             printf("Edition: refused, %s\n",n<0 ? why : "not applied");
+diff --git a/src/runtime_edition.h b/src/runtime_edition.h
+index e60574a..df6763f 100644
+--- a/src/runtime_edition.h
++++ b/src/runtime_edition.h
+@@ -4,16 +4,24 @@
+ #include <stdint.h>
+ 
+ #define EDITION_FRONTEND "PS4/UI/FRONTEND/FRONTEND.PS4"
+-enum { EDITION_FRONTEND_SIZE=8731168 };
++#define EDITION_LANGUAGE "PS4/UI/FRONTEND/FRONTEND.LANG_EN"
++#define EDITION_HELP "PS4/UI/HELP/HELP-FE.PS4_EN"
++enum { EDITION_FRONTEND_SIZE=8731168, EDITION_LANGUAGE_SIZE=956490, EDITION_HELP_SIZE=69488 };
++enum { UI_FRONTEND, UI_LANGUAGE, UI_HELP, UI_COUNT };
++typedef struct {
++    unsigned char *data;
++    size_t size;
++    char hash[65];
++} EditionAsset;
+ /* Private, verified copy for guest reads. NULL on stock or refusal. */
+-extern const unsigned char *runtime_edition_frontend;
++extern const EditionAsset *runtime_edition_ui;
+ 
+ typedef unsigned char *(*EditionAlloc)(size_t);
+ /* Returns the applied team count, zero when disabled or -1 on refusal.
+  * The allocator supplies fresh executable memory within rel32 range. */
+ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *serial,
+                           const char *version, const char *sha256, EditionAlloc alloc,
+-                          unsigned char *frontend, size_t frontend_size, const char *frontend_hash,
++                          EditionAsset ui[UI_COUNT],
+                           char *why, size_t capacity);
+ void runtime_edition(unsigned char *image, uint64_t size, const char *serial,
+                      const char *version, const char *app0, EditionAlloc alloc);
+diff --git a/src/runtime_file.c b/src/runtime_file.c
+index 499644c..9378e34 100644
+--- a/src/runtime_file.c
++++ b/src/runtime_file.c
+@@ -57,7 +57,7 @@ typedef struct {
+     int has_redirect_stat;
+     GuestStat redirect_stat;
+ } Listing;
+-typedef struct { int used, host; Listing *dir; size_t position; char path[512]; int commentary, trace_shard, edition_menu; } File;
++typedef struct { int used, host; Listing *dir; size_t position; char path[512]; int commentary, trace_shard; const EditionAsset *edition; } File;
+ typedef struct { char guest[64]; char host[512]; } Mount;
+ static File files[MAX_FILES];
+ static Mount mounts[MAX_MOUNTS];
+@@ -722,6 +722,14 @@ static int readable_mod_descendant(const char *relative,size_t length,size_t fir
+     return 0;
+ }
+ 
++static const EditionAsset *edition_asset(const char *relative) {
++    if (!runtime_edition_ui) return NULL;
++    if (!strcasecmp(relative,EDITION_FRONTEND)) return &runtime_edition_ui[UI_FRONTEND];
++    if (!strcasecmp(relative,EDITION_LANGUAGE)) return &runtime_edition_ui[UI_LANGUAGE];
++    if (!strcasecmp(relative,EDITION_HELP)) return &runtime_edition_ui[UI_HELP];
++    return NULL;
++}
++
+ /* Highest priority ancestor supplies the backing subtree. A more recent
+  * descendant can create a virtual directory over a missing path or file. */
+ static int lookup_read_path(const char *guest,char *out,size_t size,ModView *view,int virtual_dirs) {
+@@ -730,7 +738,7 @@ static int lookup_read_path(const char *guest,char *out,size_t size,ModView *vie
+     if (!mod_count || !game_path(guest)) return translate(guest,out,size);
+     int e=mod_guest_relative(guest,view->relative,sizeof(view->relative));
+     if (e) return e;
+-    if (runtime_edition_frontend && !strcasecmp(view->relative,EDITION_FRONTEND))
++    if (edition_asset(view->relative))
+         return translate(guest,out,size);
+     if (commentary_attempted) {
+         for (unsigned i=0;i<COMMENTARY_FILES;++i) {
+@@ -1000,11 +1008,10 @@ static int64_t do_open(const char *guest,int flags,int mode) {
+     if (fd<0) { pthread_mutex_unlock(&lock); if (host>=0) close(host); free_listing(dir); return -EMFILE; }
+     files[fd]=(File){.used=1,.host=host,.dir=dir,.commentary=view.commentary,.trace_shard=trace_shard};
+     snprintf(files[fd].path,sizeof(files[fd].path),"%s",guest);
+-    if (runtime_edition_frontend && game_path(guest) &&
+-        !mod_guest_relative(guest,view.relative,sizeof(view.relative)) &&
+-        !strcasecmp(view.relative,EDITION_FRONTEND)) {
+-        files[fd].edition_menu=1;
+-        printf("Edition: using verified menu for %s\n",guest);
++    if (runtime_edition_ui && game_path(guest) &&
++        !mod_guest_relative(guest,view.relative,sizeof(view.relative))) {
++        files[fd].edition=edition_asset(view.relative);
++        if (files[fd].edition) printf("Edition: using verified UI for %s\n",guest);
+     }
+     ++opens;
+     pthread_mutex_unlock(&lock);
+@@ -1107,9 +1114,9 @@ static ssize_t read_full(int h,void *buffer,uint64_t size,int64_t offset) {
+ /* Preserve host positioning and short reads. The edition owns the verified frontend
+  * for the life of the process, even if a content pack also names that guest path. */
+ static void edition_read(const File *file,void *buffer,int64_t offset,ssize_t n) {
+-    if (file && file->edition_menu && offset>=0 && offset<EDITION_FRONTEND_SIZE && n>0) {
+-        size_t available=(size_t)(EDITION_FRONTEND_SIZE-offset);
+-        memcpy(buffer,runtime_edition_frontend+offset,(size_t)n<available ? (size_t)n : available);
++    if (file && file->edition && offset>=0 && (uint64_t)offset<file->edition->size && n>0) {
++        size_t available=file->edition->size-(size_t)offset;
++        memcpy(buffer,file->edition->data+offset,(size_t)n<available ? (size_t)n : available);
+     }
+ }
+ 
+@@ -1118,7 +1125,7 @@ static int64_t do_read(int fd,void *buffer,uint64_t size) {
+     if (h<0) return -EBADF;
+     File *file=get(fd);
+     const int trace_shard=file ? file->trace_shard : 0;
+-    const int64_t offset=trace_shard || (file && file->edition_menu) ? host_lseek(h,0,SEEK_CUR) : -1;
++    const int64_t offset=trace_shard || (file && file->edition) ? host_lseek(h,0,SEEK_CUR) : -1;
+     ssize_t n=read_full(h,buffer,size,-1);
+     if (n<0) { if (audio_trace()) printf("Audio trace: read(fd %d, %llu) failed, errno %d\n",fd,(unsigned long long)size,errno); return -errno; }
+     edition_read(file,buffer,offset,n);
+diff --git a/tests/test_edition.c b/tests/test_edition.c
+index c1b7c9e..39c7d07 100644
+--- a/tests/test_edition.c
++++ b/tests/test_edition.c
+@@ -13,6 +13,31 @@
+ 
+ enum { IMAGE_BYTES=0x3464000 };
+ static unsigned char *image, *menu, *original;
++static unsigned char language[EDITION_LANGUAGE_SIZE], help[EDITION_HELP_SIZE];
++static unsigned char saved_language[EDITION_LANGUAGE_SIZE], saved_help[EDITION_HELP_SIZE];
++static EditionAsset ui[UI_COUNT];
++static const unsigned opacity[]={0x20d15b,0x20f313,0x20ce33,0x20efeb,0x213bd2,0x213c72,0x213d42,0x213d72};
++static const struct { unsigned file, offset; uint64_t before, after; } pointers[]={
++    {UI_LANGUAGE,0xfd8,0xbf3f1,0xe3649},
++    {UI_LANGUAGE,0x23fb0,0xe36fa,0xbf3f1},
++    {UI_LANGUAGE,0x3af18,0xe36fa,0xbf3f1},
++    {UI_HELP,0x3ff8,0x10082,0x3ff8},
++    {UI_HELP,0x4000,0x10237,0x10278}
++};
++static void load_asset(unsigned id,const char *path) {
++    FILE *file=fopen(path,"rb");
++    char actual[65];
++    assert(file && fread(ui[id].data,1,ui[id].size,file)==ui[id].size);
++    assert(fgetc(file)==EOF && !ferror(file));
++    fclose(file);
++    runtime_sha256_bytes(ui[id].data,ui[id].size,actual);
++    assert(!strcmp(actual,ui[id].hash));
++}
++static void check_ui(void) {
++    assert(!memcmp(menu,original,EDITION_FRONTEND_SIZE));
++    assert(!memcmp(language,saved_language,sizeof(language)));
++    assert(!memcmp(help,saved_help,sizeof(help)));
++}
+ static const char menu_hash[]="f2f04a861c8e51028f85351ef629ad00ed8db2a003e97c6cf67c002c83c2d0ad";
+ static const unsigned counts[]={
+     0x5433ea,0x543492,0x54353a,0x5435fa,0x5436ba,0x54383a,0x5438fa,0x5439ba,
+@@ -47,7 +72,7 @@ static unsigned char *space(size_t bytes) {
+ static int apply(const char *digest) {
+     char why[128];
+     return runtime_edition_apply(image,IMAGE_BYTES,"CUSA43942","01.00",digest,space,
+-                                 menu,EDITION_FRONTEND_SIZE,menu_hash,why,sizeof(why));
++                                 ui,why,sizeof(why));
+ }
+ typedef int (__attribute__((sysv_abi)) *Guest)(int,int,int);
+ static Guest target(unsigned at) {
+@@ -61,7 +86,18 @@ static void exercise(int n) {
+         assert(menu[counts[i]]==0);
+         menu[counts[i]]=original[counts[i]];
+     }
+-    assert(!memcmp(menu,original,EDITION_FRONTEND_SIZE));
++    for (size_t i=0;i<sizeof(opacity)/sizeof(*opacity);++i) {
++        assert(menu[opacity[i]]==0);
++        menu[opacity[i]]=0xff;
++    }
++    for (size_t i=0;i<sizeof(pointers)/sizeof(*pointers);++i) {
++        unsigned char *p=ui[pointers[i].file].data+pointers[i].offset;
++        assert(!memcmp(p,&pointers[i].after,8));
++        memcpy(p,&pointers[i].before,8);
++    }
++    assert(!strcmp((char *)language+0xbf3f1,"International Classic"));
++    memcpy(language+0xbf3f1,"CHALLENGE OF THE WEEK",22);
++    check_ui();
+     assert(image[0xb83b21]==n && image[0xb83bc5]==n-1);
+     assert(image[0xb84b0d]==n && image[0xb84b22]==0xeb && image[0xb8468d]==n);
+     assert(image[0xb81328]==1 && image[0xb81332]==0);
+@@ -156,6 +192,27 @@ int main(int argc,char **argv) {
+         original[0x4be8da]=4; original[0x4be9fa]=3;
+         original[0x54377a]=original[0x543cba]=3; /* Practice, Classic */
+     }
++    ui[UI_FRONTEND].data=menu;
++    ui[UI_FRONTEND].size=EDITION_FRONTEND_SIZE;
++    strcpy(ui[UI_FRONTEND].hash,menu_hash);
++    ui[UI_LANGUAGE]=(EditionAsset){language,sizeof(language),
++        "4cb7a5051e7d103253c5d9c4266c01f1ba24e9c4fa990acf7146f7e60d9fe219"};
++    ui[UI_HELP]=(EditionAsset){help,sizeof(help),
++        "85a09efa43b180894bb7498fd499222b0f5dfb276e75cbdacdce3a3d7a4e0d28"};
++    if (argc<=2)
++        for (size_t i=0;i<sizeof(opacity)/sizeof(*opacity);++i) original[opacity[i]]=0xff;
++    if (argc>4) {
++        load_asset(UI_LANGUAGE,argv[3]);
++        load_asset(UI_HELP,argv[4]);
++        assert(!strcmp((char *)language+0xe3649,"CHALLENGE OF THE WEEK"));
++        assert(!help[0x4048] && !strcmp((char *)help+0x102c8,"^b18^ Change Grip/Order"));
++    } else {
++        for (size_t i=0;i<sizeof(pointers)/sizeof(*pointers);++i)
++            memcpy(ui[pointers[i].file].data+pointers[i].offset,&pointers[i].before,8);
++        memcpy(language+0xbf3f1,"CHALLENGE OF THE WEEK",22);
++    }
++    memcpy(saved_language,language,sizeof(language));
++    memcpy(saved_help,help,sizeof(help));
+     memcpy(menu,original,EDITION_FRONTEND_SIZE);
+     setting("BB_EDITION","");
+     assert(apply(hash)==0 && !memcmp(image,stock,IMAGE_BYTES));
+@@ -170,10 +227,37 @@ int main(int argc,char **argv) {
+         image[at]^=1;
+         assert(!memcmp(image,stock,IMAGE_BYTES));
+     }
+-    char why[128];
+-    assert(runtime_edition_apply(image,IMAGE_BYTES,"CUSA43942","01.00",hash,space,
+-                                 menu,EDITION_FRONTEND_SIZE,"bad",why,sizeof(why))==-1);
+-    assert(!memcmp(menu,original,EDITION_FRONTEND_SIZE) && !memcmp(image,stock,IMAGE_BYTES));
++    check_ui();
++    for (unsigned id=0;id<UI_COUNT;++id) {
++        ui[id].hash[0]^=1;
++        assert(apply(hash)==-1);
++        ui[id].hash[0]^=1;
++        --ui[id].size;
++        assert(apply(hash)==-1);
++        ++ui[id].size;
++        check_ui();
++        assert(!memcmp(image,stock,IMAGE_BYTES));
++    }
++    for (size_t i=0;i<sizeof(opacity)/sizeof(*opacity);++i) {
++        menu[opacity[i]]^=1;
++        assert(apply(hash)==-1);
++        menu[opacity[i]]^=1;
++        check_ui();
++        assert(!memcmp(image,stock,IMAGE_BYTES));
++    }
++    for (size_t i=0;i<sizeof(pointers)/sizeof(*pointers);++i) {
++        unsigned char *p=ui[pointers[i].file].data+pointers[i].offset;
++        p[7]^=1;
++        assert(apply(hash)==-1);
++        p[7]^=1;
++        check_ui();
++        assert(!memcmp(image,stock,IMAGE_BYTES));
++    }
++    language[0xbf3f1+21]^=1;
++    assert(apply(hash)==-1);
++    language[0xbf3f1+21]^=1;
++    check_ui();
++    assert(!memcmp(image,stock,IMAGE_BYTES));
+     for (size_t i=0;i<sizeof(counts)/sizeof(*counts);++i) {
+         menu[counts[i]]^=1;
+         assert(apply(hash)==-1);
+@@ -186,6 +270,6 @@ int main(int argc,char **argv) {
+     memcpy(image,stock,IMAGE_BYTES);
+     setting("BB_EDITION_TEAMS","3"); exercise(16);
+     free(original); free(menu); free(stock);
+-    printf("Edition: 16 code sites, 32 menu events, refusal, defaults and guest thunks passed (%s)\n",argc>1?"1.00":"synthetic");
++    printf("Edition: 16 code sites, 32 menu events, 14 presentation sites, refusal, defaults and guest thunks passed (%s)\n",argc>1?"1.00":"synthetic");
+     return 0;
+ }
+diff --git a/tests/test_file_mods.c b/tests/test_file_mods.c
+index 99cc2c9..5202571 100644
+--- a/tests/test_file_mods.c
++++ b/tests/test_file_mods.c
+@@ -1,7 +1,7 @@
+ /* Exercise the manifest through actual guest file operations. */
+ #include "../src/runtime_file.c"
+ #include <assert.h>
+-const unsigned char *runtime_edition_frontend;
++const EditionAsset *runtime_edition_ui;
+ static int32_t guest_errno;
+ int32_t *runtime_errno(void) { return &guest_errno; }
+ int32_t runtime_guest_errno(int e) { return e; }
+@@ -678,14 +678,26 @@ int main(int argc,char **argv) {
+     assert(!mkdir("game/PS4/UI/FRONTEND",0755) || errno==EEXIST);
+     write_file("game/" EDITION_FRONTEND,"original");
+     expect_file("/app0/" EDITION_FRONTEND,"original");
+-    runtime_edition_frontend=(const unsigned char *)"changed!";
++    assert(!mkdir("game/PS4/UI/HELP",0755) || errno==EEXIST);
++    write_file("game/" EDITION_LANGUAGE,"language");
++    write_file("game/" EDITION_HELP,"help");
++    const EditionAsset assets[UI_COUNT]={
++        [UI_FRONTEND]={(unsigned char *)"changed!",8,""},
++        [UI_LANGUAGE]={(unsigned char *)"subtitle",8,""},
++        [UI_HELP]={(unsigned char *)"tips",4,""}
++    };
++    runtime_edition_ui=assets;
++    expect_file("/app0/" EDITION_LANGUAGE,"subtitle");
++    expect_file("/hostapp/" EDITION_HELP,"tips");
+     int menu_fd=(int)do_open("/app0/" EDITION_FRONTEND,0,0);
+     char segment[4];
+     assert(menu_fd>=3 && do_read(menu_fd,segment,3)==3 && !memcmp(segment,"cha",3));
+     assert(do_pread(menu_fd,segment,2,6)==2 && !memcmp(segment,"d!",2));
+     assert(do_read(menu_fd,segment,4)==4 && !memcmp(segment,"nged",4));
+     assert(!do_close(menu_fd));
+-    runtime_edition_frontend=NULL;
++    runtime_edition_ui=NULL;
++    expect_file("/app0/" EDITION_LANGUAGE,"language");
++    expect_file("/app0/" EDITION_HELP,"help");
+     expect_file("/app0/" EDITION_FRONTEND,"original");
+     puts("Guest mod files: replacement, file and folder redirects, order, case, merged and virtual directories, read-only assets, writable saves, escape refusal PASS");
+ }

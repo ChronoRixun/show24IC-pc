@@ -1,0 +1,202 @@
+"""Build the International Classic overlay from the player's own MLB The Show 24 1.00 files.
+
+Usage: build_overlay.py --game <1.00 game folder> --out <pack folder>
+
+Reads recipe.json beside this script. Every source file must match its known 1.00 SHA-256.
+Ship this folder including rosters-r2.json and birthplaces.json. Regenerate
+both in the source tree when changing the roster or its order.
+Writes <out>/files/<game-relative path> for each replaced file and <out>/pack.json.
+The same recipe and the same game files always give byte-identical output.
+Exit 0 on success; otherwise one line on stderr saying why.
+"""
+import argparse
+import hashlib
+import json
+import os
+import sys
+from pathlib import Path
+
+# The launcher runs this with an embedded Python whose ._pth file puts it in isolated mode: the script's own
+# folder is not on sys.path there, so add it before importing the sibling modules.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import players  # noqa: E402
+import texbank  # noqa: E402
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROSTERS = "FRONTEND/STATS/ROSTERS.BIN"
+# D_TEAM_PROF in ROSTERS.BIN: count (u32) at 0x1714, first row at 0x1718, 95-byte rows.
+COUNT_AT, FIRST_ROW, STRIDE = 0x1714, 0x1718, 95
+FIELDS = {"city": (0, 20), "name": (20, 20), "abbr": (40, 4)}
+ID_AT = 46
+
+
+class Refused(Exception):
+    pass
+
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def text_field(value, size, what):
+    if not isinstance(value, str) or not value:
+        raise Refused(f"recipe: empty {what}")
+    if not value.isascii():
+        raise Refused(f"recipe: {what} '{value}' is not plain ASCII")
+    raw = value.encode("ascii")
+    if len(raw) >= size:
+        raise Refused(f"recipe: {what} '{value}' is too long ({len(raw)} bytes, at most {size - 1})")
+    return raw + b"\0" * (size - len(raw))
+
+
+def edit_rosters(data, teams):
+    out = bytearray(data)
+    count = int.from_bytes(out[COUNT_AT:COUNT_AT + 4], "little")
+    if count != 131:
+        raise Refused(f"{ROSTERS}: expected 131 teams, found {count}")
+    seen = set()
+    for team in teams:
+        tid = team.get("id")
+        if not isinstance(tid, int) or not 0 <= tid < 16 or tid in seen:
+            raise Refused(f"recipe: bad or repeated team id {tid!r}")
+        seen.add(tid)
+        row = FIRST_ROW + STRIDE * tid
+        if int.from_bytes(out[row + ID_AT:row + ID_AT + 4], "little") != tid:
+            raise Refused(f"{ROSTERS}: row {tid} does not hold team {tid}")
+        for key, (offset, size) in FIELDS.items():
+            out[row + offset:row + offset + size] = text_field(team.get(key), size, f"team {tid} {key}")
+    if seen != set(range(16)):
+        raise Refused("recipe: needs exactly the 16 teams 0-15")
+    return bytes(out)
+
+
+def write_atomic(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    temp = path + ".tmp"
+    with open(temp, "wb") as f:
+        f.write(data)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(temp, path)
+
+
+def load_art():
+    art = Path(HERE) / "art"
+    manifest = json.loads((art / "manifest.json").read_text(encoding="utf-8"))
+    payloads = {}
+    for name, expected in manifest.items():
+        if not name.isascii() or not name.replace("_", "").replace(".", "").isalnum():
+            raise Refused(f"edition art: invalid file name {name!r}")
+        data = (art / name).read_bytes()
+        if sha256(data) != expected:
+            raise Refused(f"edition art: incorrect hash for {name}")
+        payloads[name] = data
+    return payloads
+
+
+def edit_textures(sources):
+    payloads = load_art()
+    outputs, cache = {}, {}
+    used = set()
+    for path, data in sources.items():
+        if not path.endswith(".TEX"):
+            continue
+        entries = texbank.parse(data)
+        for small in (False, True):
+            target = path + "_SMALL" if small else path
+            if target not in sources:
+                continue
+            replacements = {}
+            for name, (key, _) in texbank.slots(entries, small).items():
+                if key not in payloads:
+                    raise Refused(f"edition art: missing {key}")
+                replacements[name] = payloads[key]
+                used.add(key)
+            if small:
+                outputs[target] = texbank.rewrite_small(sources[target], entries, replacements)
+            else:
+                outputs[target] = texbank.rewrite(data, replacements, cache)
+    if used != set(payloads) or set(outputs) != set(sources):
+        raise Refused("edition art: inconsistent manifest or bank list")
+    return outputs
+
+
+def load_players(recipe):
+    path = Path(HERE) / "rosters-r2.json"
+    data = path.read_bytes().replace(b"\r\n", b"\n")
+    if sha256(data) != recipe["roster_sha256"]:
+        raise Refused("edition roster: incorrect rosters-r2.json hash")
+    roster = json.loads(data)
+    places = (Path(HERE) / "birthplaces.json").read_bytes().replace(b"\r\n", b"\n")
+    if sha256(places) != recipe["birthplaces_sha256"]:
+        raise Refused("edition roster: incorrect birthplace hash")
+    codes = json.loads(places)
+    if roster["revision"] != "r2" or (
+            [(t["id"], t["code"]) for t in roster["teams"]] !=
+            [(t["id"], t["abbr"]) for t in recipe["teams"]]):
+        raise Refused("edition roster: unexpected revision or team order")
+    for team in roster["teams"]:
+        for player, place in zip(team["players"], codes[team["code"]], strict=True):
+            player["birthplace"] = place
+    return roster["teams"]
+
+
+def build(game, out):
+    with open(os.path.join(HERE, "recipe.json"), "r", encoding="utf-8") as f:
+        recipe = json.load(f)
+    revision = recipe.get("revision", "")
+    if recipe.get("edition") != "intl-classic" or not revision or "\n" in revision:
+        raise Refused("recipe: wrong edition or revision")
+
+    sources = {}
+    for rel, expected in sorted(recipe["base"].items()):
+        path = os.path.join(game, *rel.split("/"))
+        try:
+            with open(path, "rb") as f:
+                data = f.read()
+        except OSError:
+            raise Refused(f"game file missing: {rel}")
+        if sha256(data) != expected:
+            raise Refused(f"game file {rel} is not the MLB The Show 24 1.00 original")
+        sources[rel] = data
+
+    outputs = players.build(sources, load_players(recipe),
+                            lambda data: edit_rosters(data, recipe["teams"]))
+    outputs.update(edit_textures({k: v for k, v in sources.items() if k.endswith((".TEX", ".TEX_SMALL"))}))
+    if outputs.keys() != sources.keys():
+        raise Refused("recipe: inconsistent input and output paths")
+
+    files = []
+    for rel in sorted(outputs):
+        data = outputs[rel]
+        write_atomic(os.path.join(out, "files", *rel.split("/")), data)
+        files.append({"path": rel, "size": len(data), "sha256": sha256(data)})
+    pack = {
+        "edition": "intl-classic",
+        "revision": revision,
+        "files": files,
+        "base": [{"path": rel, "sha256": sha256(sources[rel])} for rel in sorted(sources)],
+    }
+    write_atomic(os.path.join(out, "pack.json"),
+                 (json.dumps(pack, indent=2, sort_keys=False) + "\n").encode("utf-8"))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--game", required=True)
+    parser.add_argument("--out", required=True)
+    args = parser.parse_args()
+    try:
+        build(os.path.abspath(args.game), os.path.abspath(args.out))
+    except Refused as error:
+        print(str(error), file=sys.stderr)
+        return 1
+    except Exception as error:  # one line for the launcher, never a traceback
+        print(f"edition pack build failed: {type(error).__name__}: {error}".splitlines()[0], file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

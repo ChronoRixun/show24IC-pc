@@ -1,0 +1,116 @@
+From e11e7492d4e63ad51378df329f9b8ca0a53cd4ed Mon Sep 17 00:00:00 2001
+From: ChronoRixun <174843372+ChronoRixun@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 16:14:56 -0600
+Subject: [PATCH 2/5] Restore legal team labels when returning from stadium
+ selection
+
+---
+ src/runtime_edition.c | 18 +++++++++++++++---
+ tests/test_edition.c  | 27 ++++++++++++++++++++++++---
+ 2 files changed, 39 insertions(+), 6 deletions(-)
+
+diff --git a/src/runtime_edition.c b/src/runtime_edition.c
+index ef2babf..81c31fe 100644
+--- a/src/runtime_edition.c
++++ b/src/runtime_edition.c
+@@ -49,13 +49,14 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+         {0xb81327,5,{0xbf,14,0,0,0},{0xbf,1,0,0,0}},
+         {0xb81331,5,{0xbf,25,0,0,0},{0xbf,0,0,0,0}},
+     };
+-    enum { SETTINGS=0x3463038, INIT=36, RESTORE=52, RELOAD=68, ADVANCE=84 };
++    enum { SETTINGS=0x3463038, INIT=36, RESTORE=52, RELOAD=68, ADVANCE=84, LABEL=108 };
+     const struct { uint32_t site, thunk; unsigned char bytes[5]; } calls[]={
+         {0xb8135c,INIT,   {0xe8,0xaf,0x3b,0,0}},
+         {0xb813d6,RESTORE,{0xe8,0x05,0x9d,0xb0,0xff}},
+         {0xb84845,RELOAD, {0xe8,0xd6,0x08,0,0}},
+         {0xb815b2,ADVANCE,{0xe8,0xf9,0x8a,0xb1,0xff}},
+         {0xb8169c,ADVANCE,{0xe8,0x0f,0x8a,0xb1,0xff}},
++        {0xb830c2,LABEL,  {0xe8,0x79,0x2c,0xe6,0x00}},
+     };
+     if (!image || size<SETTINGS+8) {
+         snprintf(why,capacity,"image too small");
+@@ -88,7 +89,17 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+         [RELOAD]=0x50,0xe8,0,0,0,0,0x58,0xe9,0,0,0,0,
+         /* Clamp EDI (Away) and ESI (Home) unsigned. Pass EDX through unchanged. */
+         [ADVANCE]=0x83,0xff,n,0x72,2,0x31,0xff,
+-        0x83,0xfe,n,0x72,5,0xbe,1,0,0,0,0xe9,0,0,0,0
++        0x83,0xfe,n,0x72,5,0xbe,1,0,0,0,0xe9,0,0,0,0,
++        /* Returning from StadiumSelect keeps the wheel but reads labels from settings.
++         * For a stale ID use that side's retained cursor (R14 is TeamSelect), or the
++         * side default if invalid. EDI is 1 for Home, 2 for Away. Tail-call the getter. */
++        [LABEL]=0x48,0x8b,0x05,0,0,0,0,         /* mov rax,[rip+settings] */
++        0x48,0x85,0xc0,0x74,32,                 /* null: getter */
++        0x80,0x7c,0x38,0x3e,n,0x72,25,          /* valid: getter */
++        0xb9,2,0,0,0,0x29,0xf9,                 /* ecx = 2 - edi */
++        0x41,0x8b,0x94,0x8e,0xc8,0x41,0,0,      /* edx = cursor[ecx] */
++        0x83,0xfa,n,0x0f,0x43,0xd1,             /* if unsigned edx >= n use ecx */
++        0x88,0x54,0x38,0x3e,0xe9,0,0,0,0
+     };
+     unsigned char *t=alloc(sizeof(code));
+     if (!t) {
+@@ -100,7 +111,8 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+         !relative(t+INIT+2,t) || !relative(t+INIT+8,image+0xb84f10) ||
+         !relative(t+RESTORE+2,image+0x68b0e0) || !relative(t+RESTORE+11,t) ||
+         !relative(t+RELOAD+2,t) || !relative(t+RELOAD+8,image+0xb85120) ||
+-        !relative(t+ADVANCE+18,image+0x69a0b0)) {
++        !relative(t+ADVANCE+18,image+0x69a0b0) ||
++        !relative(t+LABEL+3,image+SETTINGS) || !relative(t+LABEL+45,image+0x19e5d40)) {
+         snprintf(why,capacity,"thunk out of range");
+         return -1;
+     }
+diff --git a/tests/test_edition.c b/tests/test_edition.c
+index a5ebb61..a8216e2 100644
+--- a/tests/test_edition.c
++++ b/tests/test_edition.c
+@@ -24,7 +24,7 @@ static const struct { unsigned at; const char *bytes; size_t len; } sites[]={
+     SITE(0xb81327,"\xbf\x0e\0\0\0"), SITE(0xb81331,"\xbf\x19\0\0\0"),
+     SITE(0xb8135c,"\xe8\xaf\x3b\0\0"), SITE(0xb813d6,"\xe8\x05\x9d\xb0\xff"),
+     SITE(0xb84845,"\xe8\xd6\x08\0\0"), SITE(0xb815b2,"\xe8\xf9\x8a\xb1\xff"),
+-    SITE(0xb8169c,"\xe8\x0f\x8a\xb1\xff")
++    SITE(0xb8169c,"\xe8\x0f\x8a\xb1\xff"), SITE(0xb830c2,"\xe8\x79\x2c\xe6\x00")
+ };
+ static void setting(const char *key,const char *value) {
+ #ifdef _WIN32
+@@ -55,12 +55,33 @@ static void exercise(int n) {
+     for (int i=4;i<=6;++i) assert(!memcmp(image+sites[i].at,"\x31\xc0\xc3\x90",4));
+     unsigned char settings[65]={0}, *p=settings;
+     memcpy(image+0x3463038,&p,sizeof(p));
+-    /* Stand-ins for the three guest routines. Restore writes invalid IDs before returning. */
++    /* Stand-ins for the guest routines. Restore writes invalid IDs before returning. */
+     memcpy(image+0xb84f10,"\x89\xf8\xc3",3);
+     memcpy(image+0xb85120,"\x89\xf0\xc3",3);
+     memcpy(image+0x68b0e0,"\x48\xb8",2);
+     memcpy(image+0x68b0e2,&p,8);
+     memcpy(image+0x68b0ea,"\x66\xc7\x40\x3f\xff\xff\x89\xd0\xc3",9);
++    /* A return from stadium selection may skip initialization. Supply the retained
++     * controller in R14 and exercise both label reads through the patched call. */
++    unsigned char controller[0x41d0]={0};
++    unsigned char *stub=image+0x1000;
++    memcpy(stub,"\x41\x56\x49\xbe",4); /* push r14; movabs r14,controller */
++    unsigned char *object=controller;
++    memcpy(stub+4,&object,8);
++    memcpy(stub+12,"\x48\xb8",2);
++    Guest label=target(0xb830c2);
++    memcpy(stub+14,&label,8);
++    memcpy(stub+22,"\xff\xd0\x41\x5e\xc3",5);
++    memcpy(image+0x19e5d40,"\x89\xf8\xc3",3);
++    controller[0x41c8]=n-1;
++    settings[63]=16; settings[64]=29;
++    assert(((Guest)stub)(1,0,0)==1 && settings[63]==0 && settings[64]==29);
++    assert(((Guest)stub)(2,0,0)==2 && settings[64]==n-1);
++    settings[63]=1;
++    assert(((Guest)stub)(1,0,0)==1 && settings[63]==1);
++    controller[0x41cc]=130;
++    settings[63]=65;
++    assert(((Guest)stub)(1,0,0)==1 && settings[63]==1);
+     /* Return (Away << 16) | (Home << 8) | EDX. */
+     memcpy(image+0x69a0b0,"\xc1\xe7\x10\xc1\xe6\x08\x09\xf7\x09\xd7\x89\xf8\xc3",13);
+     settings[63]=settings[64]=n;
+@@ -121,6 +142,6 @@ int main(int argc,char **argv) {
+     memcpy(image,stock,IMAGE_BYTES);
+     setting("BB_EDITION_TEAMS","3"); exercise(16);
+     free(stock);
+-    printf("Edition: 15 sites, refusal, defaults and guest thunks passed (%s)\n",argc>1?"1.00":"synthetic");
++    printf("Edition: 16 sites, refusal, defaults and guest thunks passed (%s)\n",argc>1?"1.00":"synthetic");
+     return 0;
+ }

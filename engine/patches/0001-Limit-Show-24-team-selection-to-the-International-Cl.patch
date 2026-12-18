@@ -1,0 +1,373 @@
+From 5e017ad562646ba5d187cff1638043ef1779781f Mon Sep 17 00:00:00 2001
+From: ChronoRixun <174843372+ChronoRixun@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 15:32:21 -0600
+Subject: [PATCH 1/5] Limit Show 24 team selection to the International Classic
+ roster when enabled
+
+---
+ build.sh              |   5 +-
+ gpu/CMakeLists.txt    |   5 ++
+ src/probe.c           |   3 +
+ src/runtime_edition.c | 135 ++++++++++++++++++++++++++++++++++++++++++
+ src/runtime_edition.h |  14 +++++
+ tests/test_edition.c  | 126 +++++++++++++++++++++++++++++++++++++++
+ 6 files changed, 287 insertions(+), 1 deletion(-)
+ create mode 100644 src/runtime_edition.c
+ create mode 100644 src/runtime_edition.h
+ create mode 100644 tests/test_edition.c
+
+diff --git a/build.sh b/build.sh
+index 8bdb89b..1335486 100644
+--- a/build.sh
++++ b/build.sh
+@@ -35,11 +35,12 @@ MINGW*|MSYS*)
+     if [[ ${1:-} == --test ]]; then
+         # The CMake test targets are the Windows form of the section below; they need no
+         # GPU device. ajm-test's no-argument run uses its synthetic ATRAC9 fixture.
+-        ninja -C out/gpu file-mods-test commentary-sinc-test rtts-guard-test ajm-test >/dev/null
++        ninja -C out/gpu file-mods-test commentary-sinc-test rtts-guard-test edition-test ajm-test >/dev/null
+         (mod_fixture=$(mktemp -d); trap 'rm -rf -- "$mod_fixture"' EXIT
+          out/gpu/file-mods-test.exe "$(cygpath -w "$mod_fixture")")
+         out/gpu/commentary-sinc-test.exe tests/data
+         out/gpu/rtts-guard-test.exe
++        out/gpu/edition-test.exe
+         out/gpu/ajm-test.exe
+     fi
+     exit 0
+@@ -138,4 +139,6 @@ if [[ ${1:-} == --test ]]; then
+     out/cpu-patch-test
+     "$CC" -std=c11 -O2 -g -Wall -Wextra -Werror -Isrc tests/test_rtts_guard.c src/runtime_rtts_guard.c -o out/rtts-guard-test
+     out/rtts-guard-test
++    "$CC" -std=c11 -O2 -g -Wall -Wextra -Werror -Isrc tests/test_edition.c src/runtime_edition.c src/runtime_rtts_guard.c -o out/edition-test
++    out/edition-test
+ fi
+diff --git a/gpu/CMakeLists.txt b/gpu/CMakeLists.txt
+index b334790..93b396d 100644
+--- a/gpu/CMakeLists.txt
++++ b/gpu/CMakeLists.txt
+@@ -346,6 +346,11 @@ set_target_properties(rtts-guard-test PROPERTIES C_STANDARD 11 C_EXTENSIONS OFF)
+ target_compile_options(rtts-guard-test PRIVATE -UNDEBUG -Wall -Wextra -Werror)
+ target_include_directories(rtts-guard-test PRIVATE ../src)
+ 
++add_executable(edition-test EXCLUDE_FROM_ALL ../tests/test_edition.c ../src/runtime_edition.c ../src/runtime_rtts_guard.c)
++set_target_properties(edition-test PROPERTIES C_STANDARD 11 C_EXTENSIONS OFF)
++target_compile_options(edition-test PRIVATE -UNDEBUG -Wall -Wextra -Werror)
++target_include_directories(edition-test PRIVATE ../src)
++
+ add_executable(show24-pvp-test EXCLUDE_FROM_ALL ../tests/test_show24_pvp.cpp)
+ target_compile_options(show24-pvp-test PRIVATE -UNDEBUG -Wall -Wextra -Werror)
+ target_include_directories(show24-pvp-test PRIVATE bbnet)
+diff --git a/src/probe.c b/src/probe.c
+index b873ffa..c7fe056 100644
+--- a/src/probe.c
++++ b/src/probe.c
+@@ -16,6 +16,7 @@
+ #endif
+ #include "cpu_patch.h"
+ #include "runtime_rtts_guard.h"
++#include "runtime_edition.h"
+ #if !defined(__x86_64__) || !defined(__GNUC__)
+ #error This prototype requires x86-64 GCC or Clang (including MinGW).
+ #endif
+@@ -1766,6 +1767,8 @@ int main(int argc, char **argv) {
+     if (patch_file) apply_patches(patch_file, segments, ns, relocs, nr);
+     /* Before any other code patch: it checks the original bytes. */
+     runtime_rtts_guard(image, size, app_serial, app_version, app0);
++    guest_image_size=size;
++    runtime_edition(image, size, app_serial, app_version, app0, near_image_memory);
+     install_guest_hooks(segments, ns);
+     {
+         uint64_t image_end=0;
+diff --git a/src/runtime_edition.c b/src/runtime_edition.c
+new file mode 100644
+index 0000000..ef2babf
+--- /dev/null
++++ b/src/runtime_edition.c
+@@ -0,0 +1,135 @@
++/* Show 24 1.00 TeamSelect. Keep the roster and the shared gameplay loader intact. */
++#include "runtime_edition.h"
++#include "runtime_rtts_guard.h"
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++static int enabled(void) {
++    const char *edition=getenv("BB_EDITION");
++    return edition && !strcmp(edition,"intl-classic");
++}
++
++typedef struct {
++    uint32_t offset, length;
++    unsigned char original[14], replacement[14];
++} Edit;
++
++static int relative(unsigned char *operand, const unsigned char *target) {
++    int64_t delta=(int64_t)(uintptr_t)target-(int64_t)(uintptr_t)(operand+4);
++    if (delta<INT32_MIN || delta>INT32_MAX) return 0;
++    int32_t rel=(int32_t)delta;
++    memcpy(operand,&rel,4);
++    return 1;
++}
++
++int runtime_edition_apply(unsigned char *image, uint64_t size, const char *serial,
++                          const char *version, const char *sha256, EditionAlloc alloc,
++                          char *why, size_t capacity) {
++    if (!enabled()) return 0;
++    if (!serial || strcmp(serial,"CUSA43942") || !version || strcmp(version,"01.00") ||
++        !sha256 || strcmp(sha256,"7f3bc0f8368e86a6bc2625639df60119f7e5442bd3859630693a362f3ea067d4")) {
++        snprintf(why,capacity,"requires CUSA43942 01.00 and its exact eboot.bin SHA-256");
++        return -1;
++    }
++    const char *teams=getenv("BB_EDITION_TEAMS");
++    const unsigned char n=teams && !strcmp(teams,"2") ? 2 : 16;
++    Edit edits[]={
++        {0xb83b20,6,{0x55,0x48,0x89,0xe5,0x41,0x56},{0xb8,n,0,0,0,0xc3}},
++        /* Return (cursor + preview offset) & (n-1) via the existing epilogue. */
++        {0xb83bbd,14,{0x83,0xbc,0x9f,0xc0,0x41,0,0,0,0x0f,0x84,0xbc,0,0,0},
++                     {0x44,0x89,0xe8,0x03,0x45,0xd4,0x83,0xe0,n-1,0xe9,0x9a,0,0,0}},
++        {0xb84b0c,5,{0xb9,30,0,0,0},{0xb9,n,0,0,0}},
++        {0xb84b22,2,{0x75,0x3b},{0xeb,0x3b}},
++        /* Category, division and random actions can escape or loop on a small pool. */
++        {0xb80b20,4,{0x55,0x48,0x89,0xe5},{0x31,0xc0,0xc3,0x90}},
++        {0xb80d40,4,{0x55,0x48,0x89,0xe5},{0x31,0xc0,0xc3,0x90}},
++        {0xb816c0,4,{0x55,0x48,0x89,0xe5},{0x31,0xc0,0xc3,0x90}},
++        {0xb8468b,9,{0x83,0xf8,0xff,0x0f,0x84,0xd2,1,0,0},{0x83,0xf8,n,0x0f,0x83,0xd2,1,0,0}},
++        {0xb81327,5,{0xbf,14,0,0,0},{0xbf,1,0,0,0}},
++        {0xb81331,5,{0xbf,25,0,0,0},{0xbf,0,0,0,0}},
++    };
++    enum { SETTINGS=0x3463038, INIT=36, RESTORE=52, RELOAD=68, ADVANCE=84 };
++    const struct { uint32_t site, thunk; unsigned char bytes[5]; } calls[]={
++        {0xb8135c,INIT,   {0xe8,0xaf,0x3b,0,0}},
++        {0xb813d6,RESTORE,{0xe8,0x05,0x9d,0xb0,0xff}},
++        {0xb84845,RELOAD, {0xe8,0xd6,0x08,0,0}},
++        {0xb815b2,ADVANCE,{0xe8,0xf9,0x8a,0xb1,0xff}},
++        {0xb8169c,ADVANCE,{0xe8,0x0f,0x8a,0xb1,0xff}},
++    };
++    if (!image || size<SETTINGS+8) {
++        snprintf(why,capacity,"image too small");
++        return -1;
++    }
++    for (size_t i=0;i<sizeof(edits)/sizeof(*edits);++i) {
++        if (memcmp(image+edits[i].offset,edits[i].original,edits[i].length)) {
++            snprintf(why,capacity,"instruction differs at 0x%x",edits[i].offset);
++            return -1;
++        }
++    }
++    for (size_t i=0;i<sizeof(calls)/sizeof(*calls);++i) {
++        if (memcmp(image+calls[i].site,calls[i].bytes,5)) {
++            snprintf(why,capacity,"call differs at 0x%x",calls[i].site);
++            return -1;
++        }
++    }
++
++    /* Guest SysV ABI. Settings 1 and 2 are plain bytes in the current settings object.
++     * Save RAX even on the post-restore path. No argument register is used as scratch. */
++    const unsigned char code[]={
++        0x50,0x48,0x8b,0x05,0,0,0,0,       /* push rax; mov rax,[rip+settings] */
++        0x48,0x85,0xc0,0x74,20,            /* null: skip both checks */
++        0x80,0x78,0x3f,n,0x72,4,0xc6,0x40,0x3f,1,
++        0x80,0x78,0x40,n,0x72,4,0xc6,0x40,0x40,0,
++        0x58,0xc3,
++        [INIT]=0x50,0xe8,0,0,0,0,0x58,0xe9,0,0,0,0,
++        /* Align the stack for the original call, discard the saved slot, then normalize. */
++        [RESTORE]=0x50,0xe8,0,0,0,0,0x48,0x83,0xc4,8,0xe9,0,0,0,0,
++        [RELOAD]=0x50,0xe8,0,0,0,0,0x58,0xe9,0,0,0,0,
++        /* Clamp EDI (Away) and ESI (Home) unsigned. Pass EDX through unchanged. */
++        [ADVANCE]=0x83,0xff,n,0x72,2,0x31,0xff,
++        0x83,0xfe,n,0x72,5,0xbe,1,0,0,0,0xe9,0,0,0,0
++    };
++    unsigned char *t=alloc(sizeof(code));
++    if (!t) {
++        snprintf(why,capacity,"no executable memory near image");
++        return -1;
++    }
++    memcpy(t,code,sizeof(code));
++    if (!relative(t+4,image+SETTINGS) ||
++        !relative(t+INIT+2,t) || !relative(t+INIT+8,image+0xb84f10) ||
++        !relative(t+RESTORE+2,image+0x68b0e0) || !relative(t+RESTORE+11,t) ||
++        !relative(t+RELOAD+2,t) || !relative(t+RELOAD+8,image+0xb85120) ||
++        !relative(t+ADVANCE+18,image+0x69a0b0)) {
++        snprintf(why,capacity,"thunk out of range");
++        return -1;
++    }
++    /* Both ends of the image are in range above. Stage the five displacements too. */
++    int32_t rel[sizeof(calls)/sizeof(*calls)];
++    for (size_t i=0;i<sizeof(calls)/sizeof(*calls);++i) {
++        int64_t delta=(int64_t)(uintptr_t)(t+calls[i].thunk)-(int64_t)(uintptr_t)(image+calls[i].site+5);
++        if (delta<INT32_MIN || delta>INT32_MAX) {
++            snprintf(why,capacity,"call out of range");
++            return -1;
++        }
++        rel[i]=(int32_t)delta;
++    }
++    for (size_t i=0;i<sizeof(edits)/sizeof(*edits);++i)
++        memcpy(image+edits[i].offset,edits[i].replacement,edits[i].length);
++    for (size_t i=0;i<sizeof(calls)/sizeof(*calls);++i)
++        memcpy(image+calls[i].site+1,&rel[i],4);
++    return n;
++}
++
++void runtime_edition(unsigned char *image, uint64_t size, const char *serial,
++                     const char *version, const char *app0, EditionAlloc alloc) {
++    if (!serial || strcmp(serial,"CUSA43942")) return;
++    char path[4096], hash[65]="", why[128];
++    int length=snprintf(path,sizeof(path),"%s/eboot.bin",app0 ? app0 : ".");
++    if (enabled() && length>0 && (size_t)length<sizeof(path)) runtime_sha256_file(path,hash);
++    int n=runtime_edition_apply(image,size,serial,version,hash,alloc,why,sizeof(why));
++    if (n>0) printf("Edition: intl-classic applied to 01.00 TeamSelect (%d teams)\n",n);
++    else if (n<0) printf("Edition: skipped, %s\n",why);
++    else puts("Edition: disabled, stock TeamSelect");
++    fflush(stdout);
++}
+diff --git a/src/runtime_edition.h b/src/runtime_edition.h
+new file mode 100644
+index 0000000..1ca2d20
+--- /dev/null
++++ b/src/runtime_edition.h
+@@ -0,0 +1,14 @@
++#ifndef BB_RUNTIME_EDITION_H
++#define BB_RUNTIME_EDITION_H
++#include <stddef.h>
++#include <stdint.h>
++
++typedef unsigned char *(*EditionAlloc)(size_t);
++/* Returns the applied team count, zero when disabled or -1 on refusal.
++ * The allocator supplies fresh executable memory within rel32 range. */
++int runtime_edition_apply(unsigned char *image, uint64_t size, const char *serial,
++                          const char *version, const char *sha256, EditionAlloc alloc,
++                          char *why, size_t capacity);
++void runtime_edition(unsigned char *image, uint64_t size, const char *serial,
++                     const char *version, const char *app0, EditionAlloc alloc);
++#endif
+diff --git a/tests/test_edition.c b/tests/test_edition.c
+new file mode 100644
+index 0000000..a5ebb61
+--- /dev/null
++++ b/tests/test_edition.c
+@@ -0,0 +1,126 @@
++#define _GNU_SOURCE
++#include "runtime_edition.h"
++#include "runtime_rtts_guard.h"
++#include <assert.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#ifdef _WIN32
++#include <windows.h>
++#else
++#include <sys/mman.h>
++#endif
++
++enum { IMAGE_BYTES=0x3464000 };
++static unsigned char *image;
++static const char hash[]="7f3bc0f8368e86a6bc2625639df60119f7e5442bd3859630693a362f3ea067d4";
++static const struct { unsigned at; const char *bytes; size_t len; } sites[]={
++#define SITE(a,b) {a,b,sizeof(b)-1}
++    SITE(0xb83b20,"\x55\x48\x89\xe5\x41\x56"),
++    SITE(0xb83bbd,"\x83\xbc\x9f\xc0\x41\0\0\0\x0f\x84\xbc\0\0\0"),
++    SITE(0xb84b0c,"\xb9\x1e\0\0\0"), SITE(0xb84b22,"\x75\x3b"),
++    SITE(0xb80b20,"\x55\x48\x89\xe5"), SITE(0xb80d40,"\x55\x48\x89\xe5"),
++    SITE(0xb816c0,"\x55\x48\x89\xe5"), SITE(0xb8468b,"\x83\xf8\xff\x0f\x84\xd2\x01\0\0"),
++    SITE(0xb81327,"\xbf\x0e\0\0\0"), SITE(0xb81331,"\xbf\x19\0\0\0"),
++    SITE(0xb8135c,"\xe8\xaf\x3b\0\0"), SITE(0xb813d6,"\xe8\x05\x9d\xb0\xff"),
++    SITE(0xb84845,"\xe8\xd6\x08\0\0"), SITE(0xb815b2,"\xe8\xf9\x8a\xb1\xff"),
++    SITE(0xb8169c,"\xe8\x0f\x8a\xb1\xff")
++};
++static void setting(const char *key,const char *value) {
++#ifdef _WIN32
++    assert(!_putenv_s(key,value));
++#else
++    assert(!setenv(key,value,1));
++#endif
++}
++static unsigned char *space(size_t bytes) {
++    assert(bytes<=4096);
++    return image+IMAGE_BYTES;
++}
++static int apply(const char *digest) {
++    char why[128];
++    return runtime_edition_apply(image,IMAGE_BYTES,"CUSA43942","01.00",digest,space,why,sizeof(why));
++}
++typedef int (__attribute__((sysv_abi)) *Guest)(int,int,int);
++static Guest target(unsigned at) {
++    int32_t rel;
++    memcpy(&rel,image+at+1,4);
++    return (Guest)(image+at+5+rel);
++}
++static void exercise(int n) {
++    assert(apply(hash)==n);
++    assert(image[0xb83b21]==n && image[0xb83bc5]==n-1);
++    assert(image[0xb84b0d]==n && image[0xb84b22]==0xeb && image[0xb8468d]==n);
++    assert(image[0xb81328]==1 && image[0xb81332]==0);
++    for (int i=4;i<=6;++i) assert(!memcmp(image+sites[i].at,"\x31\xc0\xc3\x90",4));
++    unsigned char settings[65]={0}, *p=settings;
++    memcpy(image+0x3463038,&p,sizeof(p));
++    /* Stand-ins for the three guest routines. Restore writes invalid IDs before returning. */
++    memcpy(image+0xb84f10,"\x89\xf8\xc3",3);
++    memcpy(image+0xb85120,"\x89\xf0\xc3",3);
++    memcpy(image+0x68b0e0,"\x48\xb8",2);
++    memcpy(image+0x68b0e2,&p,8);
++    memcpy(image+0x68b0ea,"\x66\xc7\x40\x3f\xff\xff\x89\xd0\xc3",9);
++    /* Return (Away << 16) | (Home << 8) | EDX. */
++    memcpy(image+0x69a0b0,"\xc1\xe7\x10\xc1\xe6\x08\x09\xf7\x09\xd7\x89\xf8\xc3",13);
++    settings[63]=settings[64]=n;
++    assert(target(0xb8135c)(31,32,33)==31 && settings[63]==1 && !settings[64]);
++    settings[63]=0; settings[64]=n-1;
++    assert(target(0xb84845)(31,32,33)==32 && !settings[63] && settings[64]==n-1);
++    assert(target(0xb813d6)(31,32,33)==33 && settings[63]==1 && !settings[64]);
++    for (int i=13;i<=14;++i) {
++        Guest advance=target(sites[i].at);
++        assert(advance(n-1,0,77)==(((n-1)<<16)|77));
++        assert(advance(-1,n,77)==(256|77));
++        assert(advance(n,0,77)==77);
++    }
++}
++int main(int argc,char **argv) {
++#ifdef _WIN32
++    image=VirtualAlloc(NULL,IMAGE_BYTES+4096,MEM_RESERVE|MEM_COMMIT,PAGE_EXECUTE_READWRITE);
++    assert(image);
++#else
++    image=mmap(NULL,IMAGE_BYTES+4096,PROT_READ|PROT_WRITE|PROT_EXEC,MAP_ANONYMOUS|MAP_PRIVATE,-1,0);
++    assert(image!=MAP_FAILED);
++#endif
++    unsigned char *stock=calloc(1,IMAGE_BYTES);
++    assert(stock);
++    FILE *file=NULL;
++    if (argc>1) {
++        char actual[65];
++        assert(!runtime_sha256_file(argv[1],actual) && !strcmp(actual,hash));
++        file=fopen(argv[1],"rb");
++        assert(file);
++    }
++    for (size_t i=0;i<sizeof(sites)/sizeof(*sites);++i) {
++        unsigned char *dst=stock+sites[i].at;
++        if (file) {
++            assert(!fseek(file,0x14d00+sites[i].at,SEEK_SET));
++            assert(fread(dst,1,sites[i].len,file)==sites[i].len);
++            assert(!memcmp(dst,sites[i].bytes,sites[i].len));
++        } else memcpy(dst,sites[i].bytes,sites[i].len);
++    }
++    if (file) fclose(file);
++    memcpy(image,stock,IMAGE_BYTES);
++    setting("BB_EDITION","");
++    assert(apply(hash)==0 && !memcmp(image,stock,IMAGE_BYTES));
++    setting("BB_EDITION","unknown");
++    assert(apply(hash)==0 && !memcmp(image,stock,IMAGE_BYTES));
++    setting("BB_EDITION","intl-classic");
++    assert(apply("wrong")==-1 && !memcmp(image,stock,IMAGE_BYTES));
++    for (size_t i=0;i<sizeof(sites)/sizeof(*sites);++i) {
++        unsigned at=sites[i].at+sites[i].len-1;
++        image[at]^=1;
++        assert(apply(hash)==-1);
++        image[at]^=1;
++        assert(!memcmp(image,stock,IMAGE_BYTES));
++    }
++    setting("BB_EDITION_TEAMS","2"); exercise(2);
++    memcpy(image,stock,IMAGE_BYTES);
++    setting("BB_EDITION_TEAMS",""); exercise(16);
++    memcpy(image,stock,IMAGE_BYTES);
++    setting("BB_EDITION_TEAMS","3"); exercise(16);
++    free(stock);
++    printf("Edition: 15 sites, refusal, defaults and guest thunks passed (%s)\n",argc>1?"1.00":"synthetic");
++    return 0;
++}
