@@ -21,7 +21,7 @@ The launcher builds the edition's files on your PC from your own game folder (ab
 
 ## Known limits
 
-- Uniforms, park signage and commentary are still the original MLB ones.
+- The teams still wear MLB uniforms: Cuba plays in Orioles kits and Japan in Red Sox kits, for example. Park signage and commentary are also still the original MLB ones.
 - Franchise, Road to the Show, March to October, Home Run Derby, Diamond Dynasty and online play are switched off. Their tiles are still visible.
 - Practice opens, but only its team select has been tested.
 - Two-way players are pitchers only. Generic portraits can repeat.
