@@ -9,7 +9,7 @@ You need your own copy of the game. This repository contains no game files.
 - **16 teams:** Australia, Canada, Chinese Taipei, Colombia, Cuba, Dominican Republic, Israel, Italy, Japan, Korea, Mexico, Netherlands, Panama, Puerto Rico, USA and Venezuela.
 - **416 players**, 26 per team. Names, positions and other facts come from public 2023 rosters. The ratings are our own and are not taken from any game or site. Faces are generic.
 - **Original team shields** in team select, on the score bug and on park scoreboards that use the shared artwork.
-- **Offline Exhibition and Practice.** Your normal MLB The Show 24 setup, saves and mods are separate and stay as they are.
+- **Offline Exhibition.** Your normal MLB The Show 24 setup, saves and mods are separate and stay as they are.
 
 ## Set up with the launcher
 
@@ -23,6 +23,7 @@ The launcher builds the edition's files on your PC from your own game folder (ab
 
 - Uniforms, park signage and commentary are still the original MLB ones.
 - Franchise, Road to the Show, March to October, Home Run Derby, Diamond Dynasty and online play are switched off. Their tiles are still visible.
+- Practice opens, but only its team select has been tested.
 - Two-way players are pitchers only. Generic portraits can repeat.
 - The first start compiles shaders and takes longer.
 - Only version 1.00 of the game works.
