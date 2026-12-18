@@ -14,7 +14,7 @@ You need your own copy of the game. This repository contains no game files.
 ## Set up with the launcher
 
 1. Have your own legally obtained copy of MLB The Show 24 for PS4, title ID `CUSA43942`, version 1.00, unpacked to a folder.
-2. In a version of [The Show PC Launcher](https://github.com/ChronoRixun/show-pc-launcher) that offers International Classic, open its tile and select the folder containing `eboot.bin`, `PS4/`, `sce_module/` and `sce_sys/`.
+2. In [The Show PC Launcher](https://github.com/ChronoRixun/show-pc-launcher) 1.9.15-beta.3 or later (Beta update channel), open the International Classic tile and select the folder containing `eboot.bin`, `PS4/`, `sce_module/` and `sce_sys/`.
 3. Press **Play**, then choose **Exhibition**.
 
 The launcher builds the edition's files on your PC from your own game folder (about 180 MB) and leaves that folder unchanged. The game shows a network error at the title screen. Press **OK**: this is expected offline.
