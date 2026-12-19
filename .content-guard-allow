@@ -81,152 +81,437 @@ MEDIA d4fb3993f2828584f2e72b18352757a15abdfd98fe32d18237c42210f2245810 art/emble
 MEDIA 19f0ebc517b7d6f655fcc681f8c503e3cb1b3aeb08b32b41bbe6367c819c2a8c art/emblems/9-NED-512.png # original shield artwork
 MEDIA 0cf36739911c4e835861f4dd1f571b2260be87fd19f00ddb99cf856661558559 art/emblems/9-NED-64.png # original shield artwork
 MEDIA ccff6ea6bba294177cf98694437067e81d4df365ae39350bbd3ecdd47dd25e70 art/emblems/contact-sheet.png # original shield artwork
-BINARY e85d6664b8274756944f82587fa00c53a5f3b54988159f22b9158d159e920a6b tools/profile/edition/art/badge_atl_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 194c507ba8f0f9aefba9ab9be52c41c3fb4f8b6aa6896d781d34ffe42a1ee9d8 tools/profile/edition/art/badge_atl_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 34883c3a32bf50024e6e241e4d5ffb5f40b77cd28879d3ffacdd07f0df5b81f8 tools/profile/edition/art/badge_bal_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 072e389ef5a3d3a5f57b9a20853b4cc0e3d252aa3328eea99879b2d6bb3ba510 tools/profile/edition/art/badge_bal_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 8546249522c4a235fef5270799d2c37e710741aab1b33af0b89e871252e14d94 tools/profile/edition/art/badge_bos_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 53494ee4c6690b0641d46ad9a88ebfc4ad3b70b60638b030f26fbe0e5c9f3620 tools/profile/edition/art/badge_bos_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 247e548c8bda323949658655c4d6e68750aa7dd92820dc76d9e0ec9d089b5c2a tools/profile/edition/art/badge_cle_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 401e048f676982440edb723ba97b216297435a63d0e05a1b1c7a09de1d7d1b28 tools/profile/edition/art/badge_cle_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY b86f2ae6515303cbe4a70f248e5cd2709ba33c243124175d9bb5ad43c6defbb4 tools/profile/edition/art/badge_cws_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 7f472d029317ed4a4ebcad15aaaa20a999a53e0006073220bd977d36ce4be90a tools/profile/edition/art/badge_cws_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 2de81be5b494b0670d772b1a4cdc695cb887c82e49cde0b517c36521ae2a3526 tools/profile/edition/art/badge_det_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 1d6d467100d2cbefc606ee9484ed4a0aa8bd4a6a9f7e25508067e64fbed23269 tools/profile/edition/art/badge_det_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 408d4c5a6bd2e6f8c304c5ca946c2f4efe9a22dcdda4b1c3f139a61503193930 tools/profile/edition/art/badge_hou_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 9dd8dc2779c4080bd8cfa7c45f8063eef130cdc141a8932dacec50a87940faa7 tools/profile/edition/art/badge_hou_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY ce851b5dcefe1934844d31d32937108391aa332a73209cba315e4fbf84b3022f tools/profile/edition/art/badge_kc_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 3801bdd2689cd5fe5b77c1516829a590382701389ebd6484371e8e1f44b848e5 tools/profile/edition/art/badge_kc_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY d1e011395de64ba144cd7cb8bf20b48889efe0a19c9ff2b886e75fee7aa2c04f tools/profile/edition/art/badge_laa_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 1e644cda849264015508760aaf635b8b1268e4967231bc46e55d06f04bc28e6e tools/profile/edition/art/badge_laa_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY ee4e2355383dbec558345fc61b3097a4f7d126fe31faf2802ddd00df06c845a2 tools/profile/edition/art/badge_min_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY b6228b5fa185bd55f53abb55d9e21e07f1901fd8a4c1babcff7b2d8b08505a62 tools/profile/edition/art/badge_min_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY fb46c4b54c66d810cdf75a0c24517981e890f8b3738751300816faabd2ff50c6 tools/profile/edition/art/badge_nyy_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 6198225004c6ffd6a29ae3f369cadfcb11ba92e37a4a4d9c199e71802a376352 tools/profile/edition/art/badge_nyy_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY fe63f49d1aa164e78934f82bb98641d99a9af6bc7d65b31c41a38e905807066c tools/profile/edition/art/badge_oak_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 5aa459578b2bf44969d4830cc8fe4a79bfdc867d222811803f70b74fae116d29 tools/profile/edition/art/badge_oak_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY da0108d5863aef99871c723cdf133e977e4e1c0868ef7081def3f0ec2dec7c68 tools/profile/edition/art/badge_sea_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 79f33e6e4b1359c619754fb7670754ec64753544d154a0241dd56056ed5d0a67 tools/profile/edition/art/badge_sea_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 77094d892e99057cd31def5ea3b1d0baa548713b8ae91704adaee84795a9998e tools/profile/edition/art/badge_tb_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY a6502fa313d47a397a32704e38771d2f21f28b5c9eac69cc96a22589ddac9b6c tools/profile/edition/art/badge_tb_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY fef758fa515797ef8553d7917acf2dd07dd6a4999793fbf10bd9cdea89233274 tools/profile/edition/art/badge_tex_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 1d22fb5b2dc2b8d08893c6f701c02b1594c52676e09dcc7f3566247eca094958 tools/profile/edition/art/badge_tex_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY fa5a39a0f2027f3f4cb9eadbfe466d82824a02e1515e82b13f769b6914e05cea tools/profile/edition/art/badge_tor_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY fbfcaeba8854eaa900e90d99bd084a05995850d05e9b97f4da5e4f1d2dbd312a tools/profile/edition/art/badge_tor_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 9cd90f1f0a92d5fbc3b583d5ee51c61109d6683207a0ea6f97ee6d08f5e30c90 tools/profile/edition/art/flat_1024.bc1 # original shield artwork, encoded by edition-dev/texart.py
-BINARY dc55787333406515e429d94e7b7c5d0012dfd4de1bedd2f043b3337937a5c643 tools/profile/edition/art/flat_32.bc1 # original shield artwork, encoded by edition-dev/texart.py
-BINARY af74be9600c8d36048e488915caec84fadbdfd01901ea5545bd9a8dcd628756d tools/profile/edition/art/flat_512.bc1 # original shield artwork, encoded by edition-dev/texart.py
-BINARY bacbc813969fb1914c10cdd1239a02e9aa85483f8b93784b341119d7dc705f86 tools/profile/edition/art/logo1_atl.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 93ccc787515c6d12dcac0a5591f823f1b4eff789a7087774d87ef3814f10d1cc tools/profile/edition/art/logo1_atl_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 86651772a4213e038b982fe32e30c1fd11390ac23a5ad03676c6d34bab7744ab tools/profile/edition/art/logo1_bal.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY ae2b60c5655ecadb9c9f984ff00ac1627ec9d7debe8028f96412568e91b35106 tools/profile/edition/art/logo1_bal_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 38d7d665f6f56203a8fb8d28bb1b9446c7217b7c4fa197a45c9dac467d94b352 tools/profile/edition/art/logo1_bos.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 5ec9d0ac15118a7e08040b0f40a08a8b07787fa73dc40520018821bd38b22414 tools/profile/edition/art/logo1_bos_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY f2b5ec50051890f47241ca167180493512a64e2f37757b0dcb81e81f3fdaf94d tools/profile/edition/art/logo1_cle.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 2e0ba12c396cdc39e6d06fde2e535b3049e301f7833cc0a590265f77088def19 tools/profile/edition/art/logo1_cle_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY d4d754cebbe9d9d32b55463aaab4d272becab3e03e50ad3ddc85db4018107098 tools/profile/edition/art/logo1_cws.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 766646a4d153f7563f89c132c0a9db70ae08c6893847c263dc9d7dda02054b85 tools/profile/edition/art/logo1_cws_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 42fd63f2aa76297311cce67c8b919508ca1d4961f39ee921cfbcd2cc5847e8ea tools/profile/edition/art/logo1_det.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY fa27dc4424f8a7afbc21752a8b1071c1145182aed58b46b1d7a76f061d923eca tools/profile/edition/art/logo1_det_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY d9b4c48bc448494e0936f8ebacc89b6ae138219fae33b15a84577124f7ce0e62 tools/profile/edition/art/logo1_hou.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 61918226be8a2956651317c4a829b1b32ba6a65191dd7aee3920ee7b3d8a1375 tools/profile/edition/art/logo1_hou_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY a7ae0671a7f4273356484eef2848d4a4d6bc4d8ae7605b6ebe5f496c89ba1305 tools/profile/edition/art/logo1_kc.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 9006b634d98ee5caf035d327546c17f3cefbbbbdb1a6de186ecc224bd4f0368b tools/profile/edition/art/logo1_kc_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 9ae254cc2d70515720bf1c26da04844d44766bfbd49199961cf4fdc57ee38989 tools/profile/edition/art/logo1_laa.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY b9bd0550835cf07be58bba51858c111d2548066e9257dd9de41c683d0ec1dbe7 tools/profile/edition/art/logo1_laa_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 09a7c14a5cdd82f1ca906b71abd7ab0c86cc1e662a7940e04ed03b9ea375a258 tools/profile/edition/art/logo1_min.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 31ba6234e990cc85f37a1633435231527359ccd192d8ff14bf1477d281a5e295 tools/profile/edition/art/logo1_min_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 66bccc97c60551ca15dfcd8086105940bd6631c3d652c9c98abd81a44758507d tools/profile/edition/art/logo1_nyy.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 61c22528c4faebe235fac4f478559bda7eabff0fecaec40ac661f54d2d21fd61 tools/profile/edition/art/logo1_nyy_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY f9b7a50a17751e16c557ac30cbd4e41703cd2f83d8f02becb4e0b5cae5d273a3 tools/profile/edition/art/logo1_oak.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY e9db9ca27b81d2b4e65d63d50290f38abfa8536bc1e65d239c61e626c39f868a tools/profile/edition/art/logo1_oak_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 335bc84934ac18f8b808598c0233c1c3d776b08af0309136e0fe9c1fc8a2040e tools/profile/edition/art/logo1_sea.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY af15c46f9d2605634aaae4fad902c2189647edccc50a70e9112305258e58ec7d tools/profile/edition/art/logo1_sea_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 2c106da1ee1b564b5e057d0c63b86f2d658330fcf2661e8b1dfe5832bc4a1222 tools/profile/edition/art/logo1_tb.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 4eacb87be513df6f9d3213d5d495bd03944d5b80c948ae82cecea156f9758ed7 tools/profile/edition/art/logo1_tb_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 933304457dd4f5914f13f72d9e70e747e8c8eb68b37a9b347c7b4fb75203aa92 tools/profile/edition/art/logo1_tex.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY ae7d58cb66c882ad8d28ad420a297f8d5008c998988a9966f47839369b11fb99 tools/profile/edition/art/logo1_tex_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY ed5646f02bd08ca2486f486fa43c053d831253d1dc360584d1e3209b3360b289 tools/profile/edition/art/logo1_tor.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 62aa04fef3c5d2e46ece2c86419276f68611e03ec9b55b0f15bce3ce1a0b18b5 tools/profile/edition/art/logo1_tor_small.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 40f1733f51943e2901decd444a90f072f2f3163c01e65037b761e11411ad85a0 tools/profile/edition/art/logo4_atl.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 5181b8779593f12466384c25f2211fee877bbe6c01405de875100c7467fdad4b tools/profile/edition/art/logo4_bal.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 49832bb351f27847763f10369411df501fd2e5b088d6b779d844864981ef6241 tools/profile/edition/art/logo4_bos.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 1a64177f47051d2f74a0e325f1724d66873c7debd35fe531603201c79beb4054 tools/profile/edition/art/logo4_cle.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 0f872ea7ebfad8ad9624ce7ba7110a9afcab62f85300dbb0b94b7a7080a3d483 tools/profile/edition/art/logo4_cws.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 1b4e2c3c86094f4dc15f7bf907a5640435f8f570da6df1f57859c7848cdf8b4e tools/profile/edition/art/logo4_det.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 130abc6a06fedce7d3eadabac9dd52bbc986cc69c74b7f7d684f7f2c483ad4e4 tools/profile/edition/art/logo4_hou.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY a92ae6bba887c376bc7040f41d53a1d0545961f8aa9b7a7c69ee59fbe63375dc tools/profile/edition/art/logo4_kc.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 4447a1eaaab085601cec54e7a80bf99940395d1f89f56ad60a6c79143ff24e67 tools/profile/edition/art/logo4_laa.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 5d9278fb6cc6977ba7e6d4c0f248fe271854ed3b8d22196a70d220b8e7285eda tools/profile/edition/art/logo4_min.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 7cc93d4b551858b0a99d659b92063356dba55c2253192dd6ebebae19bd3a97d0 tools/profile/edition/art/logo4_nyy.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 6787f114dc6d69059d5740e25702a5eb018ccde1379c7b6b067d27cae1e6b5a2 tools/profile/edition/art/logo4_oak.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 50783aa1ff78b62ee0a018eb1e7edc45ea591d006fcd79d1f1b48f42f35af8e5 tools/profile/edition/art/logo4_sea.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 3f7a2d6d69af8e91cf35887714c8f86004b48ab0e37b426ec521312969c68dc5 tools/profile/edition/art/logo4_tb.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 325526280633731f48604e3ac5fd363f8494782a65aa6b862d61a14803a492d2 tools/profile/edition/art/logo4_tex.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY af888cf4da47f1274b142b072634824f36b81a7f58b778a5cd71e1c239298a4c tools/profile/edition/art/logo4_tor.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 34d3decb64e3b58d820f5a6d28eaf9026b59cf03a53b07afe42a768212204f88 tools/profile/edition/art/shield_atl_1024.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY c4bcf1b5ad82827859f469a671c0db269cf96f76a37df3a63209039346dddc40 tools/profile/edition/art/shield_atl_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 278cbe853b1f3ee2348a6d0c8d032ec7145224c20dbfe44bbf4ebf1002840e15 tools/profile/edition/art/shield_atl_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 82c5d2819bdfb3bbb2038e7915d4704c32a0cd44b0bc01d8471756f40c047628 tools/profile/edition/art/shield_atl_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY b3fcf6e20321e0e4c7b0d4ec6029e4b850aef949aa353021ade2915b794d17a8 tools/profile/edition/art/shield_atl_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 47cc9723c4c834cb9f64431296d2421ed80b0ba348c42f28d04d6881ab07c935 tools/profile/edition/art/shield_bal_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 2841a4a48a3a02af4d83f5c09c1ec5e666e1a51b3077452071fee84855fd6d68 tools/profile/edition/art/shield_bal_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 8526bd944a2efb4899832a8264a1bc489942ac92714e608a08c22f0bba4a8ff5 tools/profile/edition/art/shield_bal_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY fddcdc8e17fd926f4fa3690b31222c0ff47d91c77227a969c1b6481afebfe2a8 tools/profile/edition/art/shield_bal_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY d3adcd0ca899101ab8f6785db193a9f8d36c75cd3bdee6984696e01dde1d165c tools/profile/edition/art/shield_bos_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 2167a56ebcc09f343d053b29174e9649f1e5215ef4c209b9f53e75b2c61ad089 tools/profile/edition/art/shield_bos_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY aa5bcb18156f8402f69ad2463ff36f0aeb042c82a6fa8a2310fd6cf194819938 tools/profile/edition/art/shield_bos_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 5d12610cc8fea165cd5d32c06ea2a64f79ccc0e5df213b54c33d882939f57841 tools/profile/edition/art/shield_bos_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY a43952ba457fc12000b08ee2dbdc40147ae0b83450af6fa94af0388b70cfef74 tools/profile/edition/art/shield_cle_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 0dc5baec3a98485ce7f0ba4f69bdef90bc96c5b0c383009455627c934954dd3f tools/profile/edition/art/shield_cle_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY c2b3be381f4569090a32ee77895f44ab0996b59243aae43c170598687b8e6dc5 tools/profile/edition/art/shield_cle_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 4970a051f4bc314c262e1c81fd7f26c4193f63ab62b2ca8d6a145fce6952dbe3 tools/profile/edition/art/shield_cle_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY b368ffedfd163dbc5eb1e878e5cd368133a932a7387a1698cc764a629c71f08c tools/profile/edition/art/shield_cws_1024.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY c1dc7addf8a25ef94c48b65457ba47044b5babeb2c18a10dd6177ecee5fff563 tools/profile/edition/art/shield_cws_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 4ad37b0e0dff7c544ca8e737c52469a4dd7792d5ea09d91392d4d91badc1b81c tools/profile/edition/art/shield_cws_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 6043c01480ab0da0f21615a81de7ab728a3d1601034e87a7b9e74b833d749706 tools/profile/edition/art/shield_cws_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY b760ea358f26b530f5bb478fa8948836575d67f9c0dc6ba68182124dd7df4926 tools/profile/edition/art/shield_cws_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 652bbeff8eab2bd922a6f9826c87ee58144584b26187977c2071fd4537d88837 tools/profile/edition/art/shield_det_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 1c34728cb72a2358b5cda74d1534d28f3f7a73828868fa145aa958c98e230535 tools/profile/edition/art/shield_det_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 740e0de9530b097c40115e3c636cf591b8a4e420b355f9f8991a8e7ea1e34e92 tools/profile/edition/art/shield_det_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 1d26cba858c4c4ea6b2dd5435dc6162e1e043da25aab2b1746b14198904106ce tools/profile/edition/art/shield_det_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 2e71d47d7a71064176916a95fbb48fedaa6d69113018498fe6eb1db6eb35cdf5 tools/profile/edition/art/shield_hou_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 53089a6e5c130eac0ddb46f7b6d0ef72b285076f54b303534bbd6b66a15c4aed tools/profile/edition/art/shield_hou_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 823cd8f1eecc90cdaeaad2cd9b3a6dd44801417e70e1b10dd59e2390abe90f8e tools/profile/edition/art/shield_hou_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 907b6752b00fb6a26f7b33b01bc27c4c8a8310bf551ff1fb351bf6ead168e671 tools/profile/edition/art/shield_hou_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 3067d585348f3aae1f8545f0c9edb37e07598c74fcf41f5d056764b9ea438719 tools/profile/edition/art/shield_kc_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 75c273335916f2b1dd5dbec6a3e1d56ad6db973f9c4c7c59f8fd4059bfc3aa39 tools/profile/edition/art/shield_kc_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY c9d79d36a50549b99942b8eea7e641934550c19cb605002e15c5b0ae38da2676 tools/profile/edition/art/shield_kc_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 164cf1b9692eafdc0ab364bdb27efc88dc9fb90a6359b0da5be4a26f0db8ee47 tools/profile/edition/art/shield_kc_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 81864cfba8a58a4dda775c552c5c41ff72639331b4f8f8a5126f2104b3f3d5e4 tools/profile/edition/art/shield_laa_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 4871bced64dd154f439cbb557ad6ce61a5ad192e7ea0687f9a6c6c5b7428b2a6 tools/profile/edition/art/shield_laa_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY acad003653036d01a9eadb5c56fabdf0f0a4da2e6b43cb19d1366573bfaf01e9 tools/profile/edition/art/shield_laa_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 04b7cc2af992fcab3ac2efe3e48dbc96a1b5042a9778e80ab0ee112442cf314d tools/profile/edition/art/shield_min_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 59414a71ef3274bb44d129e4e8b8774f12b6ac9fd3f9e82d76e4cec6ecd3fcb6 tools/profile/edition/art/shield_min_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 977c08ee1b70ff01a755929ee05f09b7a0c64ff2b04c557acb3c4e1169dc334f tools/profile/edition/art/shield_min_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 362e1802a8a52ea6795e8950b64df689b012516b3c5d455d00ed7dd78e8f408a tools/profile/edition/art/shield_min_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY bd9e22303a2ad7f8bf22a1b6752666944bf256e7592457e7ba4023a103ce11ba tools/profile/edition/art/shield_nyy_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 8701518349641651732b08b07450b997c8d7532e985c96ca9f4f1cb077a2f6ee tools/profile/edition/art/shield_nyy_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY aea639c7810e4c3087341ba65a29a5d227271e21771e5e952a447cefb0196c33 tools/profile/edition/art/shield_nyy_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 207f4e15c447328356bea1c1575028a442e1f22aee896b7df310d80a16463c58 tools/profile/edition/art/shield_nyy_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 76649073d8df896b1fedeba27ace7069eff82594bd7c0cccedbe3c3714d6c20b tools/profile/edition/art/shield_oak_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 222c89ed2f9f55d5e6c9367eef4db84ab179ff6f8d063ddc41b6ebc1192fcfd5 tools/profile/edition/art/shield_oak_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY cdb1d4d69decf7384e49626d9f9b39aa3f4300e781e69b8a2e8ee6de8665c5c2 tools/profile/edition/art/shield_oak_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 26ff8f18dc6cc1861c1595a88b85439b4c95a84dba6ff4e8b62cc06f571834a7 tools/profile/edition/art/shield_oak_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 87c1d4adbe308f90de127d703f795198a7ce4d891c8820f754286d5a4a46b63d tools/profile/edition/art/shield_sea_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 2d0220c0d4e1d4982c88c7807e17047646d429776b17fdc91223fcfb85ea1d2d tools/profile/edition/art/shield_sea_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY a3ba5d146e151c83de05ee914e38b51e0247d50eac727ffeb15a43f53d26df1d tools/profile/edition/art/shield_sea_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 2b7143743b12908c83fbc781c2ff1efbe83db2c01be70195f7d824085da8bfc8 tools/profile/edition/art/shield_sea_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY d046c2360ad99e740b8fc3449eef598e781e44900a5d85c1566eb8c083d4f9a8 tools/profile/edition/art/shield_tb_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 73e58a943c36f8ba974fa9de76e328f846db906561a0ee33406410727339815a tools/profile/edition/art/shield_tb_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY e03b7b22af14f1964dc02903a7bc29c94fb4e4754fa7eb669629badce61d9128 tools/profile/edition/art/shield_tb_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY ae1c53339415477c85122c234d2a7562cc62beb69b331981cee3b40774d8a407 tools/profile/edition/art/shield_tb_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 8146c5625cde5a630369fb843f52450a172319a0a040a7b585fc87631eb5d4a0 tools/profile/edition/art/shield_tex_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY e0a56e5d7020ea8b74f1af48bb68d24177ae469bf90abd596949d7d27900bce6 tools/profile/edition/art/shield_tex_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY a84c11913653ead3bffeded189bb6ce4e59b7778b65901dd9b817241b54b353f tools/profile/edition/art/shield_tex_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY c0c524a256f484a571b969a821eb6a3f3832c8daca88a0481947f3b868c18e7c tools/profile/edition/art/shield_tex_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 44d5150488c2dd36b0e87a54ca08ca318594027387623d9cc842f77659820083 tools/profile/edition/art/shield_tor_1024.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY 45a88d437df1a7ce246e1938b5b97df801ed6b09ed6f0bd007b01a2ef91a0cd2 tools/profile/edition/art/shield_tor_128.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY a623c6d334aa8e95eb3d356053d83cc8047fe4d541fdc3f9574cf33abde18770 tools/profile/edition/art/shield_tor_256.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY f599b24e8a477629bd50b4c40ee3416e38c8c588a5a2056a046a08bf0366aec2 tools/profile/edition/art/shield_tor_32.bc7 # original shield artwork, encoded by edition-dev/texart.py
-BINARY ec35f587e6ea9234f003182e86db22a15134d23609d5a29e55e7339fd340a46d tools/profile/edition/art/shield_tor_512.bc7 # original shield artwork, encoded by edition-dev/texart.py
+BINARY e85d6664b8274756944f82587fa00c53a5f3b54988159f22b9158d159e920a6b tools/profile/edition/art/badge_atl_128.bc7 # original shield artwork
+BINARY 194c507ba8f0f9aefba9ab9be52c41c3fb4f8b6aa6896d781d34ffe42a1ee9d8 tools/profile/edition/art/badge_atl_32.bc7 # original shield artwork
+BINARY 34883c3a32bf50024e6e241e4d5ffb5f40b77cd28879d3ffacdd07f0df5b81f8 tools/profile/edition/art/badge_bal_128.bc7 # original shield artwork
+BINARY 072e389ef5a3d3a5f57b9a20853b4cc0e3d252aa3328eea99879b2d6bb3ba510 tools/profile/edition/art/badge_bal_32.bc7 # original shield artwork
+BINARY 8546249522c4a235fef5270799d2c37e710741aab1b33af0b89e871252e14d94 tools/profile/edition/art/badge_bos_128.bc7 # original shield artwork
+BINARY 53494ee4c6690b0641d46ad9a88ebfc4ad3b70b60638b030f26fbe0e5c9f3620 tools/profile/edition/art/badge_bos_32.bc7 # original shield artwork
+BINARY 247e548c8bda323949658655c4d6e68750aa7dd92820dc76d9e0ec9d089b5c2a tools/profile/edition/art/badge_cle_128.bc7 # original shield artwork
+BINARY 401e048f676982440edb723ba97b216297435a63d0e05a1b1c7a09de1d7d1b28 tools/profile/edition/art/badge_cle_32.bc7 # original shield artwork
+BINARY b86f2ae6515303cbe4a70f248e5cd2709ba33c243124175d9bb5ad43c6defbb4 tools/profile/edition/art/badge_cws_128.bc7 # original shield artwork
+BINARY 7f472d029317ed4a4ebcad15aaaa20a999a53e0006073220bd977d36ce4be90a tools/profile/edition/art/badge_cws_32.bc7 # original shield artwork
+BINARY 2de81be5b494b0670d772b1a4cdc695cb887c82e49cde0b517c36521ae2a3526 tools/profile/edition/art/badge_det_128.bc7 # original shield artwork
+BINARY 1d6d467100d2cbefc606ee9484ed4a0aa8bd4a6a9f7e25508067e64fbed23269 tools/profile/edition/art/badge_det_32.bc7 # original shield artwork
+BINARY 408d4c5a6bd2e6f8c304c5ca946c2f4efe9a22dcdda4b1c3f139a61503193930 tools/profile/edition/art/badge_hou_128.bc7 # original shield artwork
+BINARY 9dd8dc2779c4080bd8cfa7c45f8063eef130cdc141a8932dacec50a87940faa7 tools/profile/edition/art/badge_hou_32.bc7 # original shield artwork
+BINARY ce851b5dcefe1934844d31d32937108391aa332a73209cba315e4fbf84b3022f tools/profile/edition/art/badge_kc_128.bc7 # original shield artwork
+BINARY 3801bdd2689cd5fe5b77c1516829a590382701389ebd6484371e8e1f44b848e5 tools/profile/edition/art/badge_kc_32.bc7 # original shield artwork
+BINARY d1e011395de64ba144cd7cb8bf20b48889efe0a19c9ff2b886e75fee7aa2c04f tools/profile/edition/art/badge_laa_128.bc7 # original shield artwork
+BINARY 1e644cda849264015508760aaf635b8b1268e4967231bc46e55d06f04bc28e6e tools/profile/edition/art/badge_laa_32.bc7 # original shield artwork
+BINARY ee4e2355383dbec558345fc61b3097a4f7d126fe31faf2802ddd00df06c845a2 tools/profile/edition/art/badge_min_128.bc7 # original shield artwork
+BINARY b6228b5fa185bd55f53abb55d9e21e07f1901fd8a4c1babcff7b2d8b08505a62 tools/profile/edition/art/badge_min_32.bc7 # original shield artwork
+BINARY fb46c4b54c66d810cdf75a0c24517981e890f8b3738751300816faabd2ff50c6 tools/profile/edition/art/badge_nyy_128.bc7 # original shield artwork
+BINARY 6198225004c6ffd6a29ae3f369cadfcb11ba92e37a4a4d9c199e71802a376352 tools/profile/edition/art/badge_nyy_32.bc7 # original shield artwork
+BINARY fe63f49d1aa164e78934f82bb98641d99a9af6bc7d65b31c41a38e905807066c tools/profile/edition/art/badge_oak_128.bc7 # original shield artwork
+BINARY 5aa459578b2bf44969d4830cc8fe4a79bfdc867d222811803f70b74fae116d29 tools/profile/edition/art/badge_oak_32.bc7 # original shield artwork
+BINARY da0108d5863aef99871c723cdf133e977e4e1c0868ef7081def3f0ec2dec7c68 tools/profile/edition/art/badge_sea_128.bc7 # original shield artwork
+BINARY 79f33e6e4b1359c619754fb7670754ec64753544d154a0241dd56056ed5d0a67 tools/profile/edition/art/badge_sea_32.bc7 # original shield artwork
+BINARY 77094d892e99057cd31def5ea3b1d0baa548713b8ae91704adaee84795a9998e tools/profile/edition/art/badge_tb_128.bc7 # original shield artwork
+BINARY a6502fa313d47a397a32704e38771d2f21f28b5c9eac69cc96a22589ddac9b6c tools/profile/edition/art/badge_tb_32.bc7 # original shield artwork
+BINARY fef758fa515797ef8553d7917acf2dd07dd6a4999793fbf10bd9cdea89233274 tools/profile/edition/art/badge_tex_128.bc7 # original shield artwork
+BINARY 1d22fb5b2dc2b8d08893c6f701c02b1594c52676e09dcc7f3566247eca094958 tools/profile/edition/art/badge_tex_32.bc7 # original shield artwork
+BINARY fa5a39a0f2027f3f4cb9eadbfe466d82824a02e1515e82b13f769b6914e05cea tools/profile/edition/art/badge_tor_128.bc7 # original shield artwork
+BINARY fbfcaeba8854eaa900e90d99bd084a05995850d05e9b97f4da5e4f1d2dbd312a tools/profile/edition/art/badge_tor_32.bc7 # original shield artwork
+BINARY 9cd90f1f0a92d5fbc3b583d5ee51c61109d6683207a0ea6f97ee6d08f5e30c90 tools/profile/edition/art/flat_1024.bc1 # original shield artwork
+BINARY dc55787333406515e429d94e7b7c5d0012dfd4de1bedd2f043b3337937a5c643 tools/profile/edition/art/flat_32.bc1 # original shield artwork
+BINARY af74be9600c8d36048e488915caec84fadbdfd01901ea5545bd9a8dcd628756d tools/profile/edition/art/flat_512.bc1 # original shield artwork
+BINARY bacbc813969fb1914c10cdd1239a02e9aa85483f8b93784b341119d7dc705f86 tools/profile/edition/art/logo1_atl.bc7 # original shield artwork
+BINARY 93ccc787515c6d12dcac0a5591f823f1b4eff789a7087774d87ef3814f10d1cc tools/profile/edition/art/logo1_atl_small.bc7 # original shield artwork
+BINARY 86651772a4213e038b982fe32e30c1fd11390ac23a5ad03676c6d34bab7744ab tools/profile/edition/art/logo1_bal.bc7 # original shield artwork
+BINARY ae2b60c5655ecadb9c9f984ff00ac1627ec9d7debe8028f96412568e91b35106 tools/profile/edition/art/logo1_bal_small.bc7 # original shield artwork
+BINARY 38d7d665f6f56203a8fb8d28bb1b9446c7217b7c4fa197a45c9dac467d94b352 tools/profile/edition/art/logo1_bos.bc7 # original shield artwork
+BINARY 5ec9d0ac15118a7e08040b0f40a08a8b07787fa73dc40520018821bd38b22414 tools/profile/edition/art/logo1_bos_small.bc7 # original shield artwork
+BINARY f2b5ec50051890f47241ca167180493512a64e2f37757b0dcb81e81f3fdaf94d tools/profile/edition/art/logo1_cle.bc7 # original shield artwork
+BINARY 2e0ba12c396cdc39e6d06fde2e535b3049e301f7833cc0a590265f77088def19 tools/profile/edition/art/logo1_cle_small.bc7 # original shield artwork
+BINARY d4d754cebbe9d9d32b55463aaab4d272becab3e03e50ad3ddc85db4018107098 tools/profile/edition/art/logo1_cws.bc7 # original shield artwork
+BINARY 766646a4d153f7563f89c132c0a9db70ae08c6893847c263dc9d7dda02054b85 tools/profile/edition/art/logo1_cws_small.bc7 # original shield artwork
+BINARY 42fd63f2aa76297311cce67c8b919508ca1d4961f39ee921cfbcd2cc5847e8ea tools/profile/edition/art/logo1_det.bc7 # original shield artwork
+BINARY fa27dc4424f8a7afbc21752a8b1071c1145182aed58b46b1d7a76f061d923eca tools/profile/edition/art/logo1_det_small.bc7 # original shield artwork
+BINARY d9b4c48bc448494e0936f8ebacc89b6ae138219fae33b15a84577124f7ce0e62 tools/profile/edition/art/logo1_hou.bc7 # original shield artwork
+BINARY 61918226be8a2956651317c4a829b1b32ba6a65191dd7aee3920ee7b3d8a1375 tools/profile/edition/art/logo1_hou_small.bc7 # original shield artwork
+BINARY a7ae0671a7f4273356484eef2848d4a4d6bc4d8ae7605b6ebe5f496c89ba1305 tools/profile/edition/art/logo1_kc.bc7 # original shield artwork
+BINARY 9006b634d98ee5caf035d327546c17f3cefbbbbdb1a6de186ecc224bd4f0368b tools/profile/edition/art/logo1_kc_small.bc7 # original shield artwork
+BINARY 9ae254cc2d70515720bf1c26da04844d44766bfbd49199961cf4fdc57ee38989 tools/profile/edition/art/logo1_laa.bc7 # original shield artwork
+BINARY b9bd0550835cf07be58bba51858c111d2548066e9257dd9de41c683d0ec1dbe7 tools/profile/edition/art/logo1_laa_small.bc7 # original shield artwork
+BINARY 09a7c14a5cdd82f1ca906b71abd7ab0c86cc1e662a7940e04ed03b9ea375a258 tools/profile/edition/art/logo1_min.bc7 # original shield artwork
+BINARY 31ba6234e990cc85f37a1633435231527359ccd192d8ff14bf1477d281a5e295 tools/profile/edition/art/logo1_min_small.bc7 # original shield artwork
+BINARY 66bccc97c60551ca15dfcd8086105940bd6631c3d652c9c98abd81a44758507d tools/profile/edition/art/logo1_nyy.bc7 # original shield artwork
+BINARY 61c22528c4faebe235fac4f478559bda7eabff0fecaec40ac661f54d2d21fd61 tools/profile/edition/art/logo1_nyy_small.bc7 # original shield artwork
+BINARY f9b7a50a17751e16c557ac30cbd4e41703cd2f83d8f02becb4e0b5cae5d273a3 tools/profile/edition/art/logo1_oak.bc7 # original shield artwork
+BINARY e9db9ca27b81d2b4e65d63d50290f38abfa8536bc1e65d239c61e626c39f868a tools/profile/edition/art/logo1_oak_small.bc7 # original shield artwork
+BINARY 335bc84934ac18f8b808598c0233c1c3d776b08af0309136e0fe9c1fc8a2040e tools/profile/edition/art/logo1_sea.bc7 # original shield artwork
+BINARY af15c46f9d2605634aaae4fad902c2189647edccc50a70e9112305258e58ec7d tools/profile/edition/art/logo1_sea_small.bc7 # original shield artwork
+BINARY 2c106da1ee1b564b5e057d0c63b86f2d658330fcf2661e8b1dfe5832bc4a1222 tools/profile/edition/art/logo1_tb.bc7 # original shield artwork
+BINARY 4eacb87be513df6f9d3213d5d495bd03944d5b80c948ae82cecea156f9758ed7 tools/profile/edition/art/logo1_tb_small.bc7 # original shield artwork
+BINARY 933304457dd4f5914f13f72d9e70e747e8c8eb68b37a9b347c7b4fb75203aa92 tools/profile/edition/art/logo1_tex.bc7 # original shield artwork
+BINARY ae7d58cb66c882ad8d28ad420a297f8d5008c998988a9966f47839369b11fb99 tools/profile/edition/art/logo1_tex_small.bc7 # original shield artwork
+BINARY ed5646f02bd08ca2486f486fa43c053d831253d1dc360584d1e3209b3360b289 tools/profile/edition/art/logo1_tor.bc7 # original shield artwork
+BINARY 62aa04fef3c5d2e46ece2c86419276f68611e03ec9b55b0f15bce3ce1a0b18b5 tools/profile/edition/art/logo1_tor_small.bc7 # original shield artwork
+BINARY 40f1733f51943e2901decd444a90f072f2f3163c01e65037b761e11411ad85a0 tools/profile/edition/art/logo4_atl.bc7 # original shield artwork
+BINARY 5181b8779593f12466384c25f2211fee877bbe6c01405de875100c7467fdad4b tools/profile/edition/art/logo4_bal.bc7 # original shield artwork
+BINARY 49832bb351f27847763f10369411df501fd2e5b088d6b779d844864981ef6241 tools/profile/edition/art/logo4_bos.bc7 # original shield artwork
+BINARY 1a64177f47051d2f74a0e325f1724d66873c7debd35fe531603201c79beb4054 tools/profile/edition/art/logo4_cle.bc7 # original shield artwork
+BINARY 0f872ea7ebfad8ad9624ce7ba7110a9afcab62f85300dbb0b94b7a7080a3d483 tools/profile/edition/art/logo4_cws.bc7 # original shield artwork
+BINARY 1b4e2c3c86094f4dc15f7bf907a5640435f8f570da6df1f57859c7848cdf8b4e tools/profile/edition/art/logo4_det.bc7 # original shield artwork
+BINARY 130abc6a06fedce7d3eadabac9dd52bbc986cc69c74b7f7d684f7f2c483ad4e4 tools/profile/edition/art/logo4_hou.bc7 # original shield artwork
+BINARY a92ae6bba887c376bc7040f41d53a1d0545961f8aa9b7a7c69ee59fbe63375dc tools/profile/edition/art/logo4_kc.bc7 # original shield artwork
+BINARY 4447a1eaaab085601cec54e7a80bf99940395d1f89f56ad60a6c79143ff24e67 tools/profile/edition/art/logo4_laa.bc7 # original shield artwork
+BINARY 5d9278fb6cc6977ba7e6d4c0f248fe271854ed3b8d22196a70d220b8e7285eda tools/profile/edition/art/logo4_min.bc7 # original shield artwork
+BINARY 7cc93d4b551858b0a99d659b92063356dba55c2253192dd6ebebae19bd3a97d0 tools/profile/edition/art/logo4_nyy.bc7 # original shield artwork
+BINARY 6787f114dc6d69059d5740e25702a5eb018ccde1379c7b6b067d27cae1e6b5a2 tools/profile/edition/art/logo4_oak.bc7 # original shield artwork
+BINARY 50783aa1ff78b62ee0a018eb1e7edc45ea591d006fcd79d1f1b48f42f35af8e5 tools/profile/edition/art/logo4_sea.bc7 # original shield artwork
+BINARY 3f7a2d6d69af8e91cf35887714c8f86004b48ab0e37b426ec521312969c68dc5 tools/profile/edition/art/logo4_tb.bc7 # original shield artwork
+BINARY 325526280633731f48604e3ac5fd363f8494782a65aa6b862d61a14803a492d2 tools/profile/edition/art/logo4_tex.bc7 # original shield artwork
+BINARY af888cf4da47f1274b142b072634824f36b81a7f58b778a5cd71e1c239298a4c tools/profile/edition/art/logo4_tor.bc7 # original shield artwork
+BINARY 34d3decb64e3b58d820f5a6d28eaf9026b59cf03a53b07afe42a768212204f88 tools/profile/edition/art/shield_atl_1024.bc7 # original shield artwork
+BINARY c4bcf1b5ad82827859f469a671c0db269cf96f76a37df3a63209039346dddc40 tools/profile/edition/art/shield_atl_128.bc7 # original shield artwork
+BINARY 278cbe853b1f3ee2348a6d0c8d032ec7145224c20dbfe44bbf4ebf1002840e15 tools/profile/edition/art/shield_atl_256.bc7 # original shield artwork
+BINARY 82c5d2819bdfb3bbb2038e7915d4704c32a0cd44b0bc01d8471756f40c047628 tools/profile/edition/art/shield_atl_32.bc7 # original shield artwork
+BINARY b3fcf6e20321e0e4c7b0d4ec6029e4b850aef949aa353021ade2915b794d17a8 tools/profile/edition/art/shield_atl_512.bc7 # original shield artwork
+BINARY 47cc9723c4c834cb9f64431296d2421ed80b0ba348c42f28d04d6881ab07c935 tools/profile/edition/art/shield_bal_128.bc7 # original shield artwork
+BINARY 2841a4a48a3a02af4d83f5c09c1ec5e666e1a51b3077452071fee84855fd6d68 tools/profile/edition/art/shield_bal_256.bc7 # original shield artwork
+BINARY 8526bd944a2efb4899832a8264a1bc489942ac92714e608a08c22f0bba4a8ff5 tools/profile/edition/art/shield_bal_32.bc7 # original shield artwork
+BINARY fddcdc8e17fd926f4fa3690b31222c0ff47d91c77227a969c1b6481afebfe2a8 tools/profile/edition/art/shield_bal_512.bc7 # original shield artwork
+BINARY d3adcd0ca899101ab8f6785db193a9f8d36c75cd3bdee6984696e01dde1d165c tools/profile/edition/art/shield_bos_128.bc7 # original shield artwork
+BINARY 2167a56ebcc09f343d053b29174e9649f1e5215ef4c209b9f53e75b2c61ad089 tools/profile/edition/art/shield_bos_256.bc7 # original shield artwork
+BINARY aa5bcb18156f8402f69ad2463ff36f0aeb042c82a6fa8a2310fd6cf194819938 tools/profile/edition/art/shield_bos_32.bc7 # original shield artwork
+BINARY 5d12610cc8fea165cd5d32c06ea2a64f79ccc0e5df213b54c33d882939f57841 tools/profile/edition/art/shield_bos_512.bc7 # original shield artwork
+BINARY a43952ba457fc12000b08ee2dbdc40147ae0b83450af6fa94af0388b70cfef74 tools/profile/edition/art/shield_cle_128.bc7 # original shield artwork
+BINARY 0dc5baec3a98485ce7f0ba4f69bdef90bc96c5b0c383009455627c934954dd3f tools/profile/edition/art/shield_cle_256.bc7 # original shield artwork
+BINARY c2b3be381f4569090a32ee77895f44ab0996b59243aae43c170598687b8e6dc5 tools/profile/edition/art/shield_cle_32.bc7 # original shield artwork
+BINARY 4970a051f4bc314c262e1c81fd7f26c4193f63ab62b2ca8d6a145fce6952dbe3 tools/profile/edition/art/shield_cle_512.bc7 # original shield artwork
+BINARY b368ffedfd163dbc5eb1e878e5cd368133a932a7387a1698cc764a629c71f08c tools/profile/edition/art/shield_cws_1024.bc7 # original shield artwork
+BINARY c1dc7addf8a25ef94c48b65457ba47044b5babeb2c18a10dd6177ecee5fff563 tools/profile/edition/art/shield_cws_128.bc7 # original shield artwork
+BINARY 4ad37b0e0dff7c544ca8e737c52469a4dd7792d5ea09d91392d4d91badc1b81c tools/profile/edition/art/shield_cws_256.bc7 # original shield artwork
+BINARY 6043c01480ab0da0f21615a81de7ab728a3d1601034e87a7b9e74b833d749706 tools/profile/edition/art/shield_cws_32.bc7 # original shield artwork
+BINARY b760ea358f26b530f5bb478fa8948836575d67f9c0dc6ba68182124dd7df4926 tools/profile/edition/art/shield_cws_512.bc7 # original shield artwork
+BINARY 652bbeff8eab2bd922a6f9826c87ee58144584b26187977c2071fd4537d88837 tools/profile/edition/art/shield_det_128.bc7 # original shield artwork
+BINARY 1c34728cb72a2358b5cda74d1534d28f3f7a73828868fa145aa958c98e230535 tools/profile/edition/art/shield_det_256.bc7 # original shield artwork
+BINARY 740e0de9530b097c40115e3c636cf591b8a4e420b355f9f8991a8e7ea1e34e92 tools/profile/edition/art/shield_det_32.bc7 # original shield artwork
+BINARY 1d26cba858c4c4ea6b2dd5435dc6162e1e043da25aab2b1746b14198904106ce tools/profile/edition/art/shield_det_512.bc7 # original shield artwork
+BINARY 2e71d47d7a71064176916a95fbb48fedaa6d69113018498fe6eb1db6eb35cdf5 tools/profile/edition/art/shield_hou_128.bc7 # original shield artwork
+BINARY 53089a6e5c130eac0ddb46f7b6d0ef72b285076f54b303534bbd6b66a15c4aed tools/profile/edition/art/shield_hou_256.bc7 # original shield artwork
+BINARY 823cd8f1eecc90cdaeaad2cd9b3a6dd44801417e70e1b10dd59e2390abe90f8e tools/profile/edition/art/shield_hou_32.bc7 # original shield artwork
+BINARY 907b6752b00fb6a26f7b33b01bc27c4c8a8310bf551ff1fb351bf6ead168e671 tools/profile/edition/art/shield_hou_512.bc7 # original shield artwork
+BINARY 3067d585348f3aae1f8545f0c9edb37e07598c74fcf41f5d056764b9ea438719 tools/profile/edition/art/shield_kc_128.bc7 # original shield artwork
+BINARY 75c273335916f2b1dd5dbec6a3e1d56ad6db973f9c4c7c59f8fd4059bfc3aa39 tools/profile/edition/art/shield_kc_256.bc7 # original shield artwork
+BINARY c9d79d36a50549b99942b8eea7e641934550c19cb605002e15c5b0ae38da2676 tools/profile/edition/art/shield_kc_32.bc7 # original shield artwork
+BINARY 164cf1b9692eafdc0ab364bdb27efc88dc9fb90a6359b0da5be4a26f0db8ee47 tools/profile/edition/art/shield_kc_512.bc7 # original shield artwork
+BINARY 81864cfba8a58a4dda775c552c5c41ff72639331b4f8f8a5126f2104b3f3d5e4 tools/profile/edition/art/shield_laa_256.bc7 # original shield artwork
+BINARY 4871bced64dd154f439cbb557ad6ce61a5ad192e7ea0687f9a6c6c5b7428b2a6 tools/profile/edition/art/shield_laa_32.bc7 # original shield artwork
+BINARY acad003653036d01a9eadb5c56fabdf0f0a4da2e6b43cb19d1366573bfaf01e9 tools/profile/edition/art/shield_laa_512.bc7 # original shield artwork
+BINARY 04b7cc2af992fcab3ac2efe3e48dbc96a1b5042a9778e80ab0ee112442cf314d tools/profile/edition/art/shield_min_128.bc7 # original shield artwork
+BINARY 59414a71ef3274bb44d129e4e8b8774f12b6ac9fd3f9e82d76e4cec6ecd3fcb6 tools/profile/edition/art/shield_min_256.bc7 # original shield artwork
+BINARY 977c08ee1b70ff01a755929ee05f09b7a0c64ff2b04c557acb3c4e1169dc334f tools/profile/edition/art/shield_min_32.bc7 # original shield artwork
+BINARY 362e1802a8a52ea6795e8950b64df689b012516b3c5d455d00ed7dd78e8f408a tools/profile/edition/art/shield_min_512.bc7 # original shield artwork
+BINARY bd9e22303a2ad7f8bf22a1b6752666944bf256e7592457e7ba4023a103ce11ba tools/profile/edition/art/shield_nyy_128.bc7 # original shield artwork
+BINARY 8701518349641651732b08b07450b997c8d7532e985c96ca9f4f1cb077a2f6ee tools/profile/edition/art/shield_nyy_256.bc7 # original shield artwork
+BINARY aea639c7810e4c3087341ba65a29a5d227271e21771e5e952a447cefb0196c33 tools/profile/edition/art/shield_nyy_32.bc7 # original shield artwork
+BINARY 207f4e15c447328356bea1c1575028a442e1f22aee896b7df310d80a16463c58 tools/profile/edition/art/shield_nyy_512.bc7 # original shield artwork
+BINARY 76649073d8df896b1fedeba27ace7069eff82594bd7c0cccedbe3c3714d6c20b tools/profile/edition/art/shield_oak_128.bc7 # original shield artwork
+BINARY 222c89ed2f9f55d5e6c9367eef4db84ab179ff6f8d063ddc41b6ebc1192fcfd5 tools/profile/edition/art/shield_oak_256.bc7 # original shield artwork
+BINARY cdb1d4d69decf7384e49626d9f9b39aa3f4300e781e69b8a2e8ee6de8665c5c2 tools/profile/edition/art/shield_oak_32.bc7 # original shield artwork
+BINARY 26ff8f18dc6cc1861c1595a88b85439b4c95a84dba6ff4e8b62cc06f571834a7 tools/profile/edition/art/shield_oak_512.bc7 # original shield artwork
+BINARY 87c1d4adbe308f90de127d703f795198a7ce4d891c8820f754286d5a4a46b63d tools/profile/edition/art/shield_sea_128.bc7 # original shield artwork
+BINARY 2d0220c0d4e1d4982c88c7807e17047646d429776b17fdc91223fcfb85ea1d2d tools/profile/edition/art/shield_sea_256.bc7 # original shield artwork
+BINARY a3ba5d146e151c83de05ee914e38b51e0247d50eac727ffeb15a43f53d26df1d tools/profile/edition/art/shield_sea_32.bc7 # original shield artwork
+BINARY 2b7143743b12908c83fbc781c2ff1efbe83db2c01be70195f7d824085da8bfc8 tools/profile/edition/art/shield_sea_512.bc7 # original shield artwork
+BINARY d046c2360ad99e740b8fc3449eef598e781e44900a5d85c1566eb8c083d4f9a8 tools/profile/edition/art/shield_tb_128.bc7 # original shield artwork
+BINARY 73e58a943c36f8ba974fa9de76e328f846db906561a0ee33406410727339815a tools/profile/edition/art/shield_tb_256.bc7 # original shield artwork
+BINARY e03b7b22af14f1964dc02903a7bc29c94fb4e4754fa7eb669629badce61d9128 tools/profile/edition/art/shield_tb_32.bc7 # original shield artwork
+BINARY ae1c53339415477c85122c234d2a7562cc62beb69b331981cee3b40774d8a407 tools/profile/edition/art/shield_tb_512.bc7 # original shield artwork
+BINARY 8146c5625cde5a630369fb843f52450a172319a0a040a7b585fc87631eb5d4a0 tools/profile/edition/art/shield_tex_128.bc7 # original shield artwork
+BINARY e0a56e5d7020ea8b74f1af48bb68d24177ae469bf90abd596949d7d27900bce6 tools/profile/edition/art/shield_tex_256.bc7 # original shield artwork
+BINARY a84c11913653ead3bffeded189bb6ce4e59b7778b65901dd9b817241b54b353f tools/profile/edition/art/shield_tex_32.bc7 # original shield artwork
+BINARY c0c524a256f484a571b969a821eb6a3f3832c8daca88a0481947f3b868c18e7c tools/profile/edition/art/shield_tex_512.bc7 # original shield artwork
+BINARY 44d5150488c2dd36b0e87a54ca08ca318594027387623d9cc842f77659820083 tools/profile/edition/art/shield_tor_1024.bc7 # original shield artwork
+BINARY 45a88d437df1a7ce246e1938b5b97df801ed6b09ed6f0bd007b01a2ef91a0cd2 tools/profile/edition/art/shield_tor_128.bc7 # original shield artwork
+BINARY a623c6d334aa8e95eb3d356053d83cc8047fe4d541fdc3f9574cf33abde18770 tools/profile/edition/art/shield_tor_256.bc7 # original shield artwork
+BINARY f599b24e8a477629bd50b4c40ee3416e38c8c588a5a2056a046a08bf0366aec2 tools/profile/edition/art/shield_tor_32.bc7 # original shield artwork
+BINARY ec35f587e6ea9234f003182e86db22a15134d23609d5a29e55e7339fd340a46d tools/profile/edition/art/shield_tor_512.bc7 # original shield artwork
+MEDIA 8fd7226b09ee15d5d111cbcbadf3eba20673c389c76c9bbc40272f405dfa1ed6 designs/AUS/AWAY/cap.png # original uniform panel
+MEDIA 03d6480773b5a48a93a5541514bf3200f6ca5ef9bf694f8bf490f2cfadbdb955 designs/AUS/AWAY/helmet.png # original uniform panel
+MEDIA 7c1165c1e879bc7af4a5fe1c0b1ecc58df9be5b25ca97355afb4295c784d29dc designs/AUS/AWAY/helmet2.png # original uniform panel
+MEDIA b1966356637dcb3a02d366245ca511ccdd475f444aa2398f1aa600a631fbf0ea designs/AUS/AWAY/jersey.png # original uniform panel
+MEDIA e183a319a0c338c8596891c53de6ba5b74020f0d4100e12c0ac4b34f7865c46d designs/AUS/AWAY/letters.png # original uniform panel
+MEDIA 5178e431dba4f23bdf99832e5b11b4f820f768757d4fb522181504876b945aab designs/AUS/AWAY/pants.png # original uniform panel
+MEDIA 0866c95c7572427b8b352542b80d958473b8cf20ef3a556481e49aa31eda49c8 designs/AUS/AWAY/sleeves.png # original uniform panel
+MEDIA 8b28a3ca85633071a728cdcc037fd7c759f0b93e6c0b10a5cff57020399cdcd4 designs/AUS/AWAY/socks.png # original uniform panel
+MEDIA cb9a44029436094960a87e7efb106ca07fc5c8a1c56e968029de9c7ea619aef8 designs/AUS/AWAY/socks_stirrup.png # original uniform panel
+MEDIA 5805399d1427935dd650e59146ff7c0e3bf7880a1ef82cbcc6da15ec5a9fcf8b designs/AUS/HOME/cap.png # original uniform panel
+MEDIA 03d6480773b5a48a93a5541514bf3200f6ca5ef9bf694f8bf490f2cfadbdb955 designs/AUS/HOME/helmet.png # original uniform panel
+MEDIA 7c1165c1e879bc7af4a5fe1c0b1ecc58df9be5b25ca97355afb4295c784d29dc designs/AUS/HOME/helmet2.png # original uniform panel
+MEDIA 5b6281dcdad16061be29c323e0216dfa8a7b084ef597de2ed69f9cd835bbe209 designs/AUS/HOME/jersey.png # original uniform panel
+MEDIA 77bdd0ecca563f2204f86a245a0147d79279c02c448fc85c88f22d3091a0d298 designs/AUS/HOME/letters.png # original uniform panel
+MEDIA bc3cf7d50c64cb76fe36afe5a98fba1346013b254486d28a6074e0599d67e559 designs/AUS/HOME/pants.png # original uniform panel
+MEDIA 77351b69e65cfb0858d6d07db5e3d6887df00bad2258b6f0141fbb71c628a4ce designs/AUS/HOME/sleeves.png # original uniform panel
+MEDIA e4887fdd9910eea1d0b83bde4aaef87bb27cd9b9203a8d9061b04a98538cd145 designs/AUS/HOME/socks.png # original uniform panel
+MEDIA 1cafdb9174a0cde2863e76a8d58408ce4914f54f7f263371dd1f074cc61a87bb designs/AUS/HOME/socks_stirrup.png # original uniform panel
+MEDIA 321dc44996bf69e5c5d23ada2639293da1f76a98f9b131bbc3825c33ea79ebac designs/CAN/AWAY/cap.png # original uniform panel
+MEDIA 347ad633fd77477e25d8e492a637b495f2cdf6c2cae6c853f5bc256419917b17 designs/CAN/AWAY/helmet.png # original uniform panel
+MEDIA 9b847744f287f6b46ef0d78d6a00601494771ff5c7b3125e513df5c18a025fcb designs/CAN/AWAY/helmet2.png # original uniform panel
+MEDIA 98974db3497b415f83916926b94eb07bd38ccefbcb2609162e51dacc1baabaf2 designs/CAN/AWAY/jersey.png # original uniform panel
+MEDIA b13baa2a2eee4c886c2e2a55241f47d46f90e795c9b7b60ccfd801240bde47c4 designs/CAN/AWAY/letters.png # original uniform panel
+MEDIA 87183d6b11843b2e57b8bef71d02342a696ffbb9f2a8defc4b6b7bca6e6f87cc designs/CAN/AWAY/pants.png # original uniform panel
+MEDIA ad5458f05e08506143e577fc24f3fa84697173c72c6a3fa23934c3472810e91e designs/CAN/AWAY/sleeves.png # original uniform panel
+MEDIA 43cdf6d42f515bf90eb7d41b7b1099ae4c7534c2960b8d9ab78f8524113db2ee designs/CAN/AWAY/socks.png # original uniform panel
+MEDIA b492a6f53107730d461ecc5f5b53383457ea9c5554ba9f37dd658f255f9c7682 designs/CAN/AWAY/socks_stirrup.png # original uniform panel
+MEDIA 0ab364e92d40769608d15481fd2b3f2a204f49fc47c14de63d1065578b760ee6 designs/CAN/HOME/cap.png # original uniform panel
+MEDIA 62f3e1aeb0e9eb5c7278e44e08ae7f75e07f64641d3352c6fee39d58fbe70c80 designs/CAN/HOME/helmet.png # original uniform panel
+MEDIA 67ac3dff7349d4349985ea531f6adfbe8ffdeb42c717aa16ecd2490142c7d327 designs/CAN/HOME/helmet2.png # original uniform panel
+MEDIA 008181a67681f8bc8be2196f79f78e04501dde0a11aec77eaad076b924f73e1e designs/CAN/HOME/jersey.png # original uniform panel
+MEDIA 4eb53ecaf91c6eac8d9edda0529b9f48826219847185b9901e8cfcb03941247e designs/CAN/HOME/letters.png # original uniform panel
+MEDIA 96cdf7d8a5f319c321fcc96fd8717320a4812b6ea81446507a6fef4c33f7fb0d designs/CAN/HOME/pants.png # original uniform panel
+MEDIA 7bc54beff6be9fdef5b80a1d1bb5f0498493255f9c8a75c76be5bc18ac7403f2 designs/CAN/HOME/sleeves.png # original uniform panel
+MEDIA 70b84487ef4848643bd5d3f6b0dde4191942857a63e9227ed35d324f8abc7230 designs/CAN/HOME/socks.png # original uniform panel
+MEDIA 2f81895aa3962485ac485d15a819bfdf5e1d508ab208757a4ded896022769ad6 designs/CAN/HOME/socks_stirrup.png # original uniform panel
+MEDIA 11474e0afc66cb0f40aff3b410ed46e1de99c7fd7b2eb91bc1d4e5d5add376e1 designs/COL/AWAY/cap.png # original uniform panel
+MEDIA 71536604a06f3130d7e703d5db149e0f44218729456fbbda9161e2419cb9cd18 designs/COL/AWAY/helmet.png # original uniform panel
+MEDIA 1593679e8887bcf17b740a93e81e05b697c2b7d5fb4d9b0c5c4a82929712b50b designs/COL/AWAY/helmet2.png # original uniform panel
+MEDIA ac98fddca26de2f0cf806603fe46133e48fce9c59d57f112d2055c05a8be4cce designs/COL/AWAY/jersey.png # original uniform panel
+MEDIA a7158f57ef43a8a794c299f2f180e5d8052799f47d441618b24d0891f4c0c670 designs/COL/AWAY/letters.png # original uniform panel
+MEDIA 8b6d8643f58abe8041291d1e6cc9ef98bdda567e15371e40e852eafe115eddf5 designs/COL/AWAY/pants.png # original uniform panel
+MEDIA e143d9d5585d90a46f2fb031bba98030ebceffc2cd1d62931aec4808e0d737f6 designs/COL/AWAY/sleeves.png # original uniform panel
+MEDIA 535b1c992dc9c56b3af478433ab88191f1c01c9c48f54318c461ecdaaaa14c08 designs/COL/AWAY/socks.png # original uniform panel
+MEDIA a86201c16d963766f114667b04fa4f317d32eca53b9b791c11adeccbcba2f4b0 designs/COL/AWAY/socks_stirrup.png # original uniform panel
+MEDIA d819761d77c53384dac67ec1657fde03c068e85290bebf0f2a39b1a51304d342 designs/COL/HOME/cap.png # original uniform panel
+MEDIA 71536604a06f3130d7e703d5db149e0f44218729456fbbda9161e2419cb9cd18 designs/COL/HOME/helmet.png # original uniform panel
+MEDIA 1593679e8887bcf17b740a93e81e05b697c2b7d5fb4d9b0c5c4a82929712b50b designs/COL/HOME/helmet2.png # original uniform panel
+MEDIA 01193057860a8ae1f5d6569a492ea6f51fcf3deebaa52fe1b774ffd8ac138245 designs/COL/HOME/jersey.png # original uniform panel
+MEDIA 6cfc940d0fc7bcd03ca77092ca5dfb643e8fd9e3cd687e4a56e87ee7d6f7d0e9 designs/COL/HOME/letters.png # original uniform panel
+MEDIA 29ce02ac846ac0a3048623fff94161489f1701ca164d0059ad2109aa23185da9 designs/COL/HOME/pants.png # original uniform panel
+MEDIA 0cc0b5b00140b57faab7b2f78949fc0cf94049b33d966b7f0b580d1bfa57d824 designs/COL/HOME/sleeves.png # original uniform panel
+MEDIA d9fb4281ff493da20ad0104007b796874c2fd1e2ba487f24e0f4e5e492ad8928 designs/COL/HOME/socks.png # original uniform panel
+MEDIA 23c3a8a7a20e297975ec8ec196d5e688d62cf4f14628f3aa82e3462e75905cc7 designs/COL/HOME/socks_stirrup.png # original uniform panel
+MEDIA c84c5eab0f6f6920742f10eef3b53bcd8c8835e334e0ba3b5d6f7fe2e4006c5a designs/DOM/AWAY/cap.png # original uniform panel
+MEDIA 84d2791da4afd81ba67e1472dc3dbb0e2a6afe712b072807c5f462286f6bac91 designs/DOM/AWAY/helmet.png # original uniform panel
+MEDIA 462ed5a98aa3da736b0d5420bb7c2ef4f35d1471e8cbcd30e174769a0e847fd9 designs/DOM/AWAY/helmet2.png # original uniform panel
+MEDIA 89af6ebf409c59875838f3557b0503e1a96f4e7d64b1b1a300c41ca43c28c412 designs/DOM/AWAY/jersey.png # original uniform panel
+MEDIA 62eec48c2fa3b8e76b980501d61bf8c1b8465389829bc3837677a2e5fb43d874 designs/DOM/AWAY/letters.png # original uniform panel
+MEDIA fb6fe3cda57442b084d4df364cd3e1a49336588e36f48d80fa6691bf58d7c78b designs/DOM/AWAY/pants.png # original uniform panel
+MEDIA fc44c837ca00697fde3c83cc5e75fcbb95ff0561ef040b480d7afd51801c126a designs/DOM/AWAY/sleeves.png # original uniform panel
+MEDIA ff3a63afcd69789b70dfa99e715bef862302bf614706b20287d0986fea07c2e9 designs/DOM/AWAY/socks.png # original uniform panel
+MEDIA 7413b31e3c2291a16ae50e5e7d2518dd189e46e8d10a124b1dc4c06533da1ef8 designs/DOM/AWAY/socks_stirrup.png # original uniform panel
+MEDIA b5cdb2617bab24c2cfdb90533dd1b5114a28d933ff9ac990e17277ae4cc8ed2a designs/DOM/HOME/cap.png # original uniform panel
+MEDIA c7bd4bcaee80ef34cd330bb139c4349059dff0834e3389788199e5815dd3a089 designs/DOM/HOME/helmet.png # original uniform panel
+MEDIA 7ab9e6d5d567dc0bc58e29d861ce760adaed163a88bdd154b0b61a293caf559b designs/DOM/HOME/helmet2.png # original uniform panel
+MEDIA d4ec1e2adb726c88494d712b31acd4808ea347116e97e3701b7e57f227440c14 designs/DOM/HOME/jersey.png # original uniform panel
+MEDIA b96cbc2d04ed18a995277e9c0f99ffc5d6416cac23f754f92ea5629007fd029c designs/DOM/HOME/letters.png # original uniform panel
+MEDIA 11a6e586a41accb7a35a6c0c44623f73ee96049b8f15405508135a2385c84c57 designs/DOM/HOME/pants.png # original uniform panel
+MEDIA 672411f749823e155752c099f4f1438c746d75d82299b3968e655c43d0482f5e designs/DOM/HOME/sleeves.png # original uniform panel
+MEDIA c96565b07c29900dcaf2236a4d24646cf5225aadac42304db0acc98b5cf50091 designs/DOM/HOME/socks.png # original uniform panel
+MEDIA d93546459725259e6c3cfdb37f7dae1b6989f2234f6f35bb04a8282ef85736c9 designs/DOM/HOME/socks_stirrup.png # original uniform panel
+MEDIA 672b01bff1a911934686d9b31a7e55c82c3ed2b95abcb7f5e237d891afe38e28 designs/ISR/AWAY/cap.png # original uniform panel
+MEDIA 1800fbb330d86fe8fee370644c79803230141db2daf82adcf96dae0e1b72c5a3 designs/ISR/AWAY/helmet.png # original uniform panel
+MEDIA f5a2c3c160287216e5c4dccb82e0aa857f736fcd7d119b2ecbc547a9c2fe58b3 designs/ISR/AWAY/helmet2.png # original uniform panel
+MEDIA 3bae66e6938549a763d01adb987a54863828d9ed08fa350f81aa32527b8b11aa designs/ISR/AWAY/jersey.png # original uniform panel
+MEDIA 10e09117148252bd17fb293ad46463f6e1dd08f5b7395f14e778caf125c4a03e designs/ISR/AWAY/letters.png # original uniform panel
+MEDIA 76ee199d5066cdbc137b1a6c3294a36ec26d4b9473c48df5d445b6c439dd3af1 designs/ISR/AWAY/pants.png # original uniform panel
+MEDIA 34b4136363c8a9da428c7c24c0a8823a1e4cddf0689a5d4efa37fb287948729d designs/ISR/AWAY/sleeves.png # original uniform panel
+MEDIA 0be77cb5aae9f6d400b44137d4205f7d5aa7ba4ada97feb4e6fa50df97c50d1c designs/ISR/AWAY/socks.png # original uniform panel
+MEDIA dfa9e7c91071afd8d6708962d085771534ec5db29d1cf2c9b2c5d250ef60af4b designs/ISR/AWAY/socks_stirrup.png # original uniform panel
+MEDIA 39dce9795b0757b03c2beac1d6bcb1326793ed78afc9c713c5716351a215acf4 designs/ISR/HOME/cap.png # original uniform panel
+MEDIA 1800fbb330d86fe8fee370644c79803230141db2daf82adcf96dae0e1b72c5a3 designs/ISR/HOME/helmet.png # original uniform panel
+MEDIA f5a2c3c160287216e5c4dccb82e0aa857f736fcd7d119b2ecbc547a9c2fe58b3 designs/ISR/HOME/helmet2.png # original uniform panel
+MEDIA edf176dde3cee3cfeede707ef7ca7b835c6da453582b0ec333b90f479b661a06 designs/ISR/HOME/jersey.png # original uniform panel
+MEDIA 93c1348b2679d1350186f11523cbbe6a9d99db97d657bd9f9219fc4d463dbc8e designs/ISR/HOME/letters.png # original uniform panel
+MEDIA fba499b6eb589ea8ffe94836bdb820d881b931e0587a5196f9375ae4cb67c3d2 designs/ISR/HOME/pants.png # original uniform panel
+MEDIA 1e9b2c0c5a7b6cbd16955c0c73bf440827934878e156d5f4c3cdb26e42a8a8a8 designs/ISR/HOME/sleeves.png # original uniform panel
+MEDIA 924414d9d35e474038447742f27e69b0c61c46950b2d1c334cc06dedc2c01bca designs/ISR/HOME/socks.png # original uniform panel
+MEDIA c86d288280684f43bccb68ef472c139a8ad96d66bb479d4525c4cd04a78219e2 designs/ISR/HOME/socks_stirrup.png # original uniform panel
+MEDIA 01990bfd02d3e3488f844612d36f0539c5aed20606552f5f0b218859d2ae7f51 designs/ITA/AWAY/cap.png # original uniform panel
+MEDIA dcfca65b9c9b4b716d85b4687340d3cee67164739f493c542a9a0fa84380a9eb designs/ITA/AWAY/helmet.png # original uniform panel
+MEDIA 20819da3439668cb834d9928cf65248922aab27b922cea7bd4e03063fbe70f96 designs/ITA/AWAY/helmet2.png # original uniform panel
+MEDIA a54c56f40d160921d793a3ca7973055b6e56f8b451acda0bc8cf535b9de7b51b designs/ITA/AWAY/jersey.png # original uniform panel
+MEDIA 52c142be8bb7381b66e93bebec560929ee54e59af5a7820585f2363bd139a909 designs/ITA/AWAY/letters.png # original uniform panel
+MEDIA 6cc753c5e829da3ff6fba2ce1a1798bc0fcbc3f800da424c2444390a32f6b8b9 designs/ITA/AWAY/pants.png # original uniform panel
+MEDIA 65193746dae50a2b8e8548998d615505d4228b521df74237a238d248d3e0111d designs/ITA/AWAY/sleeves.png # original uniform panel
+MEDIA 311affd5559967733ca00b578adff8d5bd9341339985e04ccf40e9d653d4c270 designs/ITA/AWAY/socks.png # original uniform panel
+MEDIA 57a5a4bf130eb04738f13bf194cc1e8d5ec52a3f368c3bac8c0b4e22854c6198 designs/ITA/AWAY/socks_stirrup.png # original uniform panel
+MEDIA 334c67b06ebcef162a442bccf84e8b1382ffa56f3501b8eaed47a7a0721b2288 designs/ITA/HOME/cap.png # original uniform panel
+MEDIA dcfca65b9c9b4b716d85b4687340d3cee67164739f493c542a9a0fa84380a9eb designs/ITA/HOME/helmet.png # original uniform panel
+MEDIA 20819da3439668cb834d9928cf65248922aab27b922cea7bd4e03063fbe70f96 designs/ITA/HOME/helmet2.png # original uniform panel
+MEDIA 99cf9cb0016666fe80ceae414a4b1e7a19b267dd18ada03ceeefb86da2d4b323 designs/ITA/HOME/jersey.png # original uniform panel
+MEDIA f3af9ec313d3e12c1ece8addf370c5840c072367dfdb41ae5d90da8ed6e1b35f designs/ITA/HOME/letters.png # original uniform panel
+MEDIA ed716036a228a4d57257e4b79402a1b6035ac8e727074081f289b7325ac3d881 designs/ITA/HOME/pants.png # original uniform panel
+MEDIA 6da28c5142343aca0143de43e203a855e94f96de7ef6278876dc8ef45e7f9e51 designs/ITA/HOME/sleeves.png # original uniform panel
+MEDIA 311affd5559967733ca00b578adff8d5bd9341339985e04ccf40e9d653d4c270 designs/ITA/HOME/socks.png # original uniform panel
+MEDIA 57a5a4bf130eb04738f13bf194cc1e8d5ec52a3f368c3bac8c0b4e22854c6198 designs/ITA/HOME/socks_stirrup.png # original uniform panel
+MEDIA 12fb9795dc219a21ba633e9a1798a6e8236a6f6d268df67ac8f23732f0d1e5aa designs/JPN/AWAY/cap.png # original uniform panel
+MEDIA 0125f24342bfce73147cc375e9520fa8c961a93aaccd56ebe4d1f87757ec4875 designs/JPN/AWAY/helmet.png # original uniform panel
+MEDIA f365109bb3ade110f135bcadf8fd421e6e961518319cfd961e9c1dca67b276a8 designs/JPN/AWAY/helmet2.png # original uniform panel
+MEDIA 2be8c27946c3761c6e721fa0a8432177131e0ec6cdcab4de86d431693fb0cbfa designs/JPN/AWAY/jersey.png # original uniform panel
+MEDIA c52df3d4f3755ad6c36d06067d9e18d8a7b2994f0c5082159126277ba076be71 designs/JPN/AWAY/letters.png # original uniform panel
+MEDIA ada1f9677704c767160a19a3300d174b4456b3b5b0d1a57b812c23646c86a359 designs/JPN/AWAY/pants.png # original uniform panel
+MEDIA 63ab15158f723073c495d0766c6b97d44c0a2f6156091b77d074e63b0609f2c5 designs/JPN/AWAY/sleeves.png # original uniform panel
+MEDIA 4376965aa85687b7d35afb8b7724f7d21de96bc59697df692287dd3918ea5d74 designs/JPN/AWAY/socks.png # original uniform panel
+MEDIA 39cea7de0ff09d0891863659911031e3cfdf0de11b633ffa4e7ac96ffc816597 designs/JPN/AWAY/socks_stirrup.png # original uniform panel
+MEDIA 7c7cac07e23e0fb35fee4ecf83a8695b4db520e1c5468d9eff9bd68647cfeff9 designs/JPN/HOME/cap.png # original uniform panel
+MEDIA 0125f24342bfce73147cc375e9520fa8c961a93aaccd56ebe4d1f87757ec4875 designs/JPN/HOME/helmet.png # original uniform panel
+MEDIA f365109bb3ade110f135bcadf8fd421e6e961518319cfd961e9c1dca67b276a8 designs/JPN/HOME/helmet2.png # original uniform panel
+MEDIA e1fbcdc39b81327a3dd2b58be2da3de01ca5b89d99cd6943899a6adf6c52b558 designs/JPN/HOME/jersey.png # original uniform panel
+MEDIA 006fea2ca7147dc496c97be9ba8048f37c45d8c9790dfb13d5565c46880f249c designs/JPN/HOME/letters.png # original uniform panel
+MEDIA 22bfea0ef0050f9ce3fc0f6e094e060fd0e7d8a0de9858206ef45bee5cf8f8d0 designs/JPN/HOME/pants.png # original uniform panel
+MEDIA 2fa41ea285084149cc20fc35dc207ee161947858ceb8b8dad08b48aa80da1eea designs/JPN/HOME/sleeves.png # original uniform panel
+MEDIA 4376965aa85687b7d35afb8b7724f7d21de96bc59697df692287dd3918ea5d74 designs/JPN/HOME/socks.png # original uniform panel
+MEDIA 39cea7de0ff09d0891863659911031e3cfdf0de11b633ffa4e7ac96ffc816597 designs/JPN/HOME/socks_stirrup.png # original uniform panel
+MEDIA 9ef503a343a67e5cf4f3679dcd45cc186b4fc80435afc9261fcf0b51d9b0b94c designs/KOR/AWAY/cap.png # original uniform panel
+MEDIA add64b34e4c6d957346d3b399b936dd24db86b5f5fded4ded86ab9f1250bb840 designs/KOR/AWAY/helmet.png # original uniform panel
+MEDIA 511111aebae65d80942e8b66cb4c397452e21267e16dd6e01dbd0d2920e3e7c6 designs/KOR/AWAY/helmet2.png # original uniform panel
+MEDIA 5ba64832627bc3802aa240c4de6d682418f01dabfc128ab6ec561d65cfe5ddca designs/KOR/AWAY/jersey.png # original uniform panel
+MEDIA 3ae0fc4a8e7a49228dc6cd5b012a3d9d30008ab1f2826017fef65e74549ffaf5 designs/KOR/AWAY/letters.png # original uniform panel
+MEDIA 7d2ea0be210c4038fec9014f70b2bdf1eb52ae683da1044672780aa6af130d19 designs/KOR/AWAY/pants.png # original uniform panel
+MEDIA 39aaa81e09dc67a2e6c291d3fa9bad678a888381f41a9854b909e59e31b9fbd2 designs/KOR/AWAY/sleeves.png # original uniform panel
+MEDIA fe04b27c433469a92c85bee419057d3484ea5304faa80d1b23db5890bd830bb7 designs/KOR/AWAY/socks.png # original uniform panel
+MEDIA ab5701b18838d99a001773a26186f65db902d0d929d062677728db2c04448011 designs/KOR/AWAY/socks_stirrup.png # original uniform panel
+MEDIA b373bcbd8f5c9a290439d0cce0cfc9b62a61176a703a4b943e5fb3afdd2b1c68 designs/KOR/HOME/cap.png # original uniform panel
+MEDIA 7207228a2658742c43aefd273b6b48ad2167650d9b1ed5f36c7639528df813a8 designs/KOR/HOME/helmet.png # original uniform panel
+MEDIA 5b726a1c8730038e988f3fdc08e5b9e56b7826672a40a6b20d774db19bd16618 designs/KOR/HOME/helmet2.png # original uniform panel
+MEDIA 00a014ac6305f1a666929adc3563c7ea8d8c20d9ce5d3ae1b122ef6bf09ef4d0 designs/KOR/HOME/jersey.png # original uniform panel
+MEDIA f5cdb04b42d1ea114800a7d225b63f41ec5c0690c6558d3edea74a83a8f68779 designs/KOR/HOME/letters.png # original uniform panel
+MEDIA c3d4bdb10190361ad5ffd51012781d2e21cda5e6e1e5c9da2c643bf1e6432b59 designs/KOR/HOME/pants.png # original uniform panel
+MEDIA 56519298df7a01248898bcbed5e414d0154c9f97e9c9cbee5c36f8262837e810 designs/KOR/HOME/sleeves.png # original uniform panel
+MEDIA 183bdaac25e3f0385e4f0b3cbbdf78cbec952547891494a141fbe56a3240dbf2 designs/KOR/HOME/socks.png # original uniform panel
+MEDIA 596d9d4dfc889cfeb5fe14c6f6dc8409a4cfa1f24d5954608607941fdd07bb83 designs/KOR/HOME/socks_stirrup.png # original uniform panel
+MEDIA 7c7e84d01d73ff9238c8d612490127a7844799e009c855fa04a39935cf30f3d9 designs/MEX/AWAY/cap.png # original uniform panel
+MEDIA 23ec5e71b43a619e2d9b40a0a53dddca09b849b38b94dbe249a6aa8b5685aec7 designs/MEX/AWAY/helmet.png # original uniform panel
+MEDIA 9987ebd821e34d9e9ed8b07d42c53f43b04adbb75073571fd0e0f18b2b49ce98 designs/MEX/AWAY/helmet2.png # original uniform panel
+MEDIA 21f1c20af63d11ff6708256976020c8b2d3c643265be369c3455eb0d5a2add37 designs/MEX/AWAY/jersey.png # original uniform panel
+MEDIA 1323c8d3b36af25f8ef498b2edc4edc7151f59adb880809e7bb357e9164dabc9 designs/MEX/AWAY/letters.png # original uniform panel
+MEDIA f76eaaef60c9a7e31202d2abe1aa332d510d9d3a2009efad04e4f3b1ae166936 designs/MEX/AWAY/pants.png # original uniform panel
+MEDIA 501ef086af755b42d12c4258a20e940d476a7cb29a880b9bfbbe37d936c2e6f2 designs/MEX/AWAY/sleeves.png # original uniform panel
+MEDIA 0657d1a136adec3d1a7fe1bab4a4c47825321d628a63df967c5983b8d3737eff designs/MEX/AWAY/socks.png # original uniform panel
+MEDIA f455947f3d2500f6bb68e39559473347e8d04ce7ce7f07df5d75408b3d1a73f0 designs/MEX/AWAY/socks_stirrup.png # original uniform panel
+MEDIA 7c7e84d01d73ff9238c8d612490127a7844799e009c855fa04a39935cf30f3d9 designs/MEX/HOME/cap.png # original uniform panel
+MEDIA 23ec5e71b43a619e2d9b40a0a53dddca09b849b38b94dbe249a6aa8b5685aec7 designs/MEX/HOME/helmet.png # original uniform panel
+MEDIA 9987ebd821e34d9e9ed8b07d42c53f43b04adbb75073571fd0e0f18b2b49ce98 designs/MEX/HOME/helmet2.png # original uniform panel
+MEDIA 8bc9688951df6887202d69692174ab24b1aa456709e4528ba1801d33df78a9c8 designs/MEX/HOME/jersey.png # original uniform panel
+MEDIA ba25ce9c43f71008dcfaec2bf50a3c6e8cc75e7048400f16ca2872d4294e2cc5 designs/MEX/HOME/letters.png # original uniform panel
+MEDIA 7f96442e15a0ed45919391ff82e29b1ac40c74fa59866fc68d36b4f97a2ebe95 designs/MEX/HOME/pants.png # original uniform panel
+MEDIA 790fe4f70112481fbbe55bfe9f4ddbb057a15ffe9fbf04e7af65fca5cf41497e designs/MEX/HOME/sleeves.png # original uniform panel
+MEDIA 0657d1a136adec3d1a7fe1bab4a4c47825321d628a63df967c5983b8d3737eff designs/MEX/HOME/socks.png # original uniform panel
+MEDIA f455947f3d2500f6bb68e39559473347e8d04ce7ce7f07df5d75408b3d1a73f0 designs/MEX/HOME/socks_stirrup.png # original uniform panel
+MEDIA a469159ac9ae606a77ac1a43d7497677312ed1505525430d4adb862ccc54e7f2 designs/NED/AWAY/cap.png # original uniform panel
+MEDIA f48c173c3ba58e7d726d1d3aff67c18d067ee6150cf0270dd299fa22732db04e designs/NED/AWAY/helmet.png # original uniform panel
+MEDIA fd0620578b29d4ab80c2e2f2a0eeeaf75c676c1237150fa55a09ea188d8689db designs/NED/AWAY/helmet2.png # original uniform panel
+MEDIA cc865f38486103be2f6bf2e7b6400a2a4ac87c378df5da96db1be858e838a6fe designs/NED/AWAY/jersey.png # original uniform panel
+MEDIA e07c4dc668c83556da99ee85b8f8828606b148d988bcf2c4b9af86b199d6e1dd designs/NED/AWAY/letters.png # original uniform panel
+MEDIA de4da033ad00c6bcd81270a1ac2a2bfd9a635acbbbb316e2a466fca36a252315 designs/NED/AWAY/pants.png # original uniform panel
+MEDIA 3152e0780fb73f9719318840a45d023c3e98c5c069595ffea93f771470724803 designs/NED/AWAY/sleeves.png # original uniform panel
+MEDIA 3123e60fe59fc8baf43b10103e2491f5e15df64ae4506ce49759c24d2fdccb9f designs/NED/AWAY/socks.png # original uniform panel
+MEDIA 5dafa3229001f18571b7a12bcddacbd390cdee6eeb289b0c299de1205b8ef60d designs/NED/AWAY/socks_stirrup.png # original uniform panel
+MEDIA 710c1fee3b59866d5401463c13dc4a55849958ec7d04300f4700a35115d2936f designs/NED/HOME/cap.png # original uniform panel
+MEDIA f48c173c3ba58e7d726d1d3aff67c18d067ee6150cf0270dd299fa22732db04e designs/NED/HOME/helmet.png # original uniform panel
+MEDIA fd0620578b29d4ab80c2e2f2a0eeeaf75c676c1237150fa55a09ea188d8689db designs/NED/HOME/helmet2.png # original uniform panel
+MEDIA a83695dd807572ab5b3c36560dcb6b1f5a07a9688330518b58a01d52f341ce7f designs/NED/HOME/jersey.png # original uniform panel
+MEDIA e6e70fbe14edb67c59743edc01234a9b25c16279f7ecbeaa586049def16a6c3a designs/NED/HOME/letters.png # original uniform panel
+MEDIA e837d543b634999856c6a3901b52cdd7aa4b91b8f4b7d1d95bcc83b5d4452602 designs/NED/HOME/pants.png # original uniform panel
+MEDIA 056b92f48370ee3e703e392e99149565852c2874fc8afa9c9393687c85577d06 designs/NED/HOME/sleeves.png # original uniform panel
+MEDIA 7b3edc0117f5c17ed234604b48df699c36e9c83a4e6c6a2b1362fb549f41290b designs/NED/HOME/socks.png # original uniform panel
+MEDIA d4eb6280e4b2a4eb587829cd435126ef5e7891c0e5dcc80eb0d7f3eefecc16df designs/NED/HOME/socks_stirrup.png # original uniform panel
+MEDIA f050d1ff16cc0eb3f271a45647d12a36c35be25154d0b15e7ed09b02542738d5 designs/PAN/AWAY/cap.png # original uniform panel
+MEDIA 846a86d427df29c3fd43847ef300778b878ee3249fb2edac6c7bd8fc27eb09e7 designs/PAN/AWAY/helmet.png # original uniform panel
+MEDIA f0916ac2807937614f733445e0ed3df047b37afbe4a4cc81168a3a7d3ed11862 designs/PAN/AWAY/helmet2.png # original uniform panel
+MEDIA 78c159202a3c942222a175d3cb8399729edaba245049ef8ae606fb910229d70b designs/PAN/AWAY/jersey.png # original uniform panel
+MEDIA 6680e1cfd4c48f1a756976c8b5d9a69c169a99a803bf73ec7ffd72803893e699 designs/PAN/AWAY/letters.png # original uniform panel
+MEDIA 3f464afb10d0266623c4496f222f8bd00eb9bf85cd5044658c143e30e82d7580 designs/PAN/AWAY/pants.png # original uniform panel
+MEDIA 28fec0e016e2a55e7673a7d8089068528981e37180fd7155fe09fada2b20fc38 designs/PAN/AWAY/sleeves.png # original uniform panel
+MEDIA acbfef1a7ac0b9e0272a7a75b7926cfd18b76021730fa5a280f4d0b975e74836 designs/PAN/AWAY/socks.png # original uniform panel
+MEDIA 8d37e7366d38c66c6c6f5b951ed8fd6d308ea141f187c8622ba69fef865ae1fa designs/PAN/AWAY/socks_stirrup.png # original uniform panel
+MEDIA 0b3fe95d8526f3cb4792bf5e1dc4e0dba93e4ad686a051015175e626dcfaa2e2 designs/PAN/HOME/cap.png # original uniform panel
+MEDIA efc4448638ad6f75b8ef1b2a0f83ffa2623bf90f0fe6fed3f1465c23cf7f703e designs/PAN/HOME/helmet.png # original uniform panel
+MEDIA 1be3e3d8c7afcfbe64bd04c426663bbdd8d257f1ac4e6f1e66339212c11ca9b0 designs/PAN/HOME/helmet2.png # original uniform panel
+MEDIA 7411f2fb99e15a5c4c0a2ee2eb33bc8dcdb226ffd1399b2063cc57c9fc150d9a designs/PAN/HOME/jersey.png # original uniform panel
+MEDIA 3f31daadabe3345d0e924a7721cf3128268392349e91eb5108cf96acd058bfaf designs/PAN/HOME/letters.png # original uniform panel
+MEDIA 7a3188989ffc536a58d4437a8bed08d5f4b6b7da1563e7d0fd7c1a144e43295c designs/PAN/HOME/pants.png # original uniform panel
+MEDIA 194aeea33b30f82c8362c5e6821e85d589bd49ac11ba28f9c89e57b352253782 designs/PAN/HOME/sleeves.png # original uniform panel
+MEDIA 5b86b114fd229b210c206aca40261f081b4bc781e43c852607584526e1753d1e designs/PAN/HOME/socks.png # original uniform panel
+MEDIA cd914a04602d8d03f33e80989c5cc03b1cc442df30c722657d30cf7018013747 designs/PAN/HOME/socks_stirrup.png # original uniform panel
+MEDIA c4b5e3f4897be797b922eeda5f198d785cf9ff78adfb6c5a84fe755aed3b6dce designs/PUR/AWAY/cap.png # original uniform panel
+MEDIA 9213c5965acb0dbb710b786ec59f24e1c94b987db2dee46dce51c96894238d89 designs/PUR/AWAY/helmet.png # original uniform panel
+MEDIA 646b08596ef70b85ecc3a59599a531b48b41847f8a124d11a1edb166ff12b627 designs/PUR/AWAY/helmet2.png # original uniform panel
+MEDIA e14e85b9d7d0fc88397a9243cb6b6566c37b2a3a908c203b1b235beb006a10b7 designs/PUR/AWAY/jersey.png # original uniform panel
+MEDIA dc48ab60866398e9fde6b8409b50a28ec790457a91e86cdc1ee0c652469323a3 designs/PUR/AWAY/letters.png # original uniform panel
+MEDIA 50dde0afb3845fbc571c907548cf0106728853f12a2523afc08a9d516806ece4 designs/PUR/AWAY/pants.png # original uniform panel
+MEDIA b4d219f970a30e80aedbee06e362db9f7f84f24884b63e7c18448bc54b875f80 designs/PUR/AWAY/sleeves.png # original uniform panel
+MEDIA 1e233659d427e25fa036945dd9857f8166a76aaa301a651c33d826acdd1594bb designs/PUR/AWAY/socks.png # original uniform panel
+MEDIA c8a0163e2163e32995a7a30ee5660145ee0d8dde33eb9e2593fa4c34d3b2e905 designs/PUR/AWAY/socks_stirrup.png # original uniform panel
+MEDIA 35d926494c3481861844bbae5c9507506dea7b683c5160e981ce14a0fb4e8790 designs/PUR/HOME/cap.png # original uniform panel
+MEDIA f3ffd1031e3bd06d63a5310bad9fd82be2bdd0428a2ae6917d8bdf784c42e69c designs/PUR/HOME/helmet.png # original uniform panel
+MEDIA 371dcec91807d5ab68af2656cd31e66cad5d453ba1db43e430a0ec83885ed04b designs/PUR/HOME/helmet2.png # original uniform panel
+MEDIA 304697fc2a395be44c75679ee17499cb9122265386bac85a94cb01d87f61afb9 designs/PUR/HOME/jersey.png # original uniform panel
+MEDIA 78065133bed0192d30f278d114d9ebc1f0700d4228e17c4a6bc642634906b4b9 designs/PUR/HOME/letters.png # original uniform panel
+MEDIA 136a5e6715fac9de703827c20d6160fa4ff892c80927c7a9610d72963f8eda0b designs/PUR/HOME/pants.png # original uniform panel
+MEDIA 442031ad36669c5bbd0e8ffcd7a60883f61d531c752e53ac3ad36925f1a674e2 designs/PUR/HOME/sleeves.png # original uniform panel
+MEDIA f6dcba6b9c7051eb8fe9b9b7c2b09d564b72d64fc81cab8f74171839bf5bee9b designs/PUR/HOME/socks.png # original uniform panel
+MEDIA 4417d3532734039aebd151a4a755ae1cad3b9e40413bea70bd49289076c3774e designs/PUR/HOME/socks_stirrup.png # original uniform panel
+MEDIA 08eec1f8858661d8bc08ffaa52757151a037a9920c3afddc582c3aa64b874904 designs/TPE/AWAY/cap.png # original uniform panel
+MEDIA 99adf530977fc7bdb313d8fb91806a5c7c86873d07d400b4beb53b44abd2815b designs/TPE/AWAY/helmet.png # original uniform panel
+MEDIA d4cacba3524e1f2d193660069e32c9f555f814ea188803d7339def5f0da1e284 designs/TPE/AWAY/helmet2.png # original uniform panel
+MEDIA 9ab182a9b52252c4d63ec94d41fc1c617a5851881ae33e2d4d89aa0e6dd43c73 designs/TPE/AWAY/jersey.png # original uniform panel
+MEDIA a456c99c80a3c7e8499b84f62a6cb7d99c79c590f3c8e0a921e653363950c975 designs/TPE/AWAY/letters.png # original uniform panel
+MEDIA cad4ae5c022a87de044aad66dfa39941a5156dd2f00c15c5470a56da72ee59c1 designs/TPE/AWAY/pants.png # original uniform panel
+MEDIA 555924713877375bf4c307db18e7d42e9d79961e8929a6127fb94a9d1339f1b8 designs/TPE/AWAY/sleeves.png # original uniform panel
+MEDIA de2604abf9244d4ca6feeb7e3f14ccaa6fd0524497641e78cc812150d09379b2 designs/TPE/AWAY/socks.png # original uniform panel
+MEDIA e93613ec3c7e9040b5a40a86aa6dcbadb8193762138fce50f6b84b31ee672587 designs/TPE/AWAY/socks_stirrup.png # original uniform panel
+MEDIA acd8c110a6965cb0d5d0a1214a0a7b0f8a63c98b34d1501eb5fbdd5aa2357fba designs/TPE/HOME/cap.png # original uniform panel
+MEDIA 99adf530977fc7bdb313d8fb91806a5c7c86873d07d400b4beb53b44abd2815b designs/TPE/HOME/helmet.png # original uniform panel
+MEDIA d4cacba3524e1f2d193660069e32c9f555f814ea188803d7339def5f0da1e284 designs/TPE/HOME/helmet2.png # original uniform panel
+MEDIA da2fe2f7bb05b19543a871b884d3e554e141f3dee5df0e94c1a8955ef79acec7 designs/TPE/HOME/jersey.png # original uniform panel
+MEDIA 5d94f87b4e260a9a43ea41b86356df2bb7d2889dd857612d0e402ff8a43079e0 designs/TPE/HOME/letters.png # original uniform panel
+MEDIA badc3f7480f633d44423943f098d408d53c5c4e7be8b12e54a5544c14deee256 designs/TPE/HOME/pants.png # original uniform panel
+MEDIA f3854c57f1e052e42ff58528951cc816f6603bc53a702b1a9f387e8a6f4eab0b designs/TPE/HOME/sleeves.png # original uniform panel
+MEDIA de2604abf9244d4ca6feeb7e3f14ccaa6fd0524497641e78cc812150d09379b2 designs/TPE/HOME/socks.png # original uniform panel
+MEDIA e93613ec3c7e9040b5a40a86aa6dcbadb8193762138fce50f6b84b31ee672587 designs/TPE/HOME/socks_stirrup.png # original uniform panel
+MEDIA 332776280109e9c40ff9d9c3a56c878276a754e2f43ef1a898857070ecf6a10d designs/USA/AWAY/cap.png # original uniform panel
+MEDIA 243e8bc22e4e820576ce4a617b930b842db4df7637d24ae9b66bcba1e5653fb7 designs/USA/AWAY/helmet.png # original uniform panel
+MEDIA f87b375de9b94dea3065a8cd4e7f382fb5ec12864e9ac788f45eede3aab6da2c designs/USA/AWAY/helmet2.png # original uniform panel
+MEDIA 65b49aa1704cff5bde5af3126811f27a8064947629e5b7b1b5d37adbe75f5def designs/USA/AWAY/jersey.png # original uniform panel
+MEDIA 0d0cecf0c29cdf1623a70f60ffbf9210a057b93c26098e9e525ed48436ddd176 designs/USA/AWAY/letters.png # original uniform panel
+MEDIA 5c15dca174c4df8377bbabc924092374207f85288d43563f77fc8e5ce41413f3 designs/USA/AWAY/pants.png # original uniform panel
+MEDIA 004b9df7ed595fb6ceee600c1adbbfbc6b543673a5b905ce8966779d32adf383 designs/USA/AWAY/sleeves.png # original uniform panel
+MEDIA 921512b65566a83fee7c28900ee55edb8dc63365d611c2be5ebd53d0ed665bf3 designs/USA/AWAY/socks.png # original uniform panel
+MEDIA d43bdc486942e2ba765ee8dd2f29b746e4605a571a74217a31a6c3b0a3209bef designs/USA/AWAY/socks_stirrup.png # original uniform panel
+MEDIA 332776280109e9c40ff9d9c3a56c878276a754e2f43ef1a898857070ecf6a10d designs/USA/HOME/cap.png # original uniform panel
+MEDIA 243e8bc22e4e820576ce4a617b930b842db4df7637d24ae9b66bcba1e5653fb7 designs/USA/HOME/helmet.png # original uniform panel
+MEDIA f87b375de9b94dea3065a8cd4e7f382fb5ec12864e9ac788f45eede3aab6da2c designs/USA/HOME/helmet2.png # original uniform panel
+MEDIA df1fbeae5647e1e2df5abe7dd58856be662e68b5bd92719c455e40c2e6651d6e designs/USA/HOME/jersey.png # original uniform panel
+MEDIA 1552909322eacf6259f28083321e4f678295a14fe12f58274bc18a64122f79a6 designs/USA/HOME/letters.png # original uniform panel
+MEDIA a15e5980a69f10c1c0c9987101b255235a71964d7c14747eca2c1def7d508ed0 designs/USA/HOME/pants.png # original uniform panel
+MEDIA be06f2dfbc447d51d81373c9d83a32b70245ea13245d976d5f5ebdb3f1e2e503 designs/USA/HOME/sleeves.png # original uniform panel
+MEDIA 921512b65566a83fee7c28900ee55edb8dc63365d611c2be5ebd53d0ed665bf3 designs/USA/HOME/socks.png # original uniform panel
+MEDIA d43bdc486942e2ba765ee8dd2f29b746e4605a571a74217a31a6c3b0a3209bef designs/USA/HOME/socks_stirrup.png # original uniform panel
+MEDIA aa4570f2e101cb72a3e309bb8cddfcb433cd5a24beec9eff0065745ec0347484 designs/VEN/AWAY/cap.png # original uniform panel
+MEDIA 04e59569082140e2d5b7a31869c17134e493c6c92f2c0f765b4391fca0fbd6d6 designs/VEN/AWAY/helmet.png # original uniform panel
+MEDIA 47f636567a2d0568c4f81d74307c95df525fc4c336ad5f2fe2b8ed5335d14fa4 designs/VEN/AWAY/helmet2.png # original uniform panel
+MEDIA c882fa6bb00714b19ff1c963ccb92a39fb76cfce12ebdaa426d65abfa148dcce designs/VEN/AWAY/jersey.png # original uniform panel
+MEDIA 8e6450c0dc455a1b6ce0e91f98b0eb1ad8a078feab63f1f8fa19a9a4e9be31c9 designs/VEN/AWAY/letters.png # original uniform panel
+MEDIA 5fef16ace770cbc66e0593fc723bed4f749478af65ec7f77d537fe9effa9a5d4 designs/VEN/AWAY/pants.png # original uniform panel
+MEDIA 0373e897942d13d42910e1402f6bd57e5f27e6ba714f65875910a033667d8528 designs/VEN/AWAY/sleeves.png # original uniform panel
+MEDIA 9c85fac7d09bb3ca22adf8f9c89f50fc261b5f217213219ea8003ddf859830ad designs/VEN/AWAY/socks.png # original uniform panel
+MEDIA 323f1f28bd592f7eb5c2ab555ddca8130f1eb082b16a52044a1f616bc34009e7 designs/VEN/AWAY/socks_stirrup.png # original uniform panel
+MEDIA 78e8d49c6c000d389d3e1beff2c4c4385fcbb50ff5a647e3cc3dfae399415bb4 designs/VEN/HOME/cap.png # original uniform panel
+MEDIA 04e59569082140e2d5b7a31869c17134e493c6c92f2c0f765b4391fca0fbd6d6 designs/VEN/HOME/helmet.png # original uniform panel
+MEDIA 47f636567a2d0568c4f81d74307c95df525fc4c336ad5f2fe2b8ed5335d14fa4 designs/VEN/HOME/helmet2.png # original uniform panel
+MEDIA 5e99877a2650a31e6ad64aa679f83eb6bb29d2d0a31570c60797691b00523bd3 designs/VEN/HOME/jersey.png # original uniform panel
+MEDIA 80eb5f75da8c659461c2026d41ce37dc2f724bcb5dae0eafbc6fb139d4f29bd9 designs/VEN/HOME/letters.png # original uniform panel
+MEDIA 0a857b77f64673b5294d74cfb3d5bd497675edcb0c153313a51ab5ca38b94ee0 designs/VEN/HOME/pants.png # original uniform panel
+MEDIA e12e13dfea2f5daaf64cc563ed6d139445a9a27690b0ca9fd54629ca47c22748 designs/VEN/HOME/sleeves.png # original uniform panel
+MEDIA 649d1f2408880ceb5d2b47b05bfd460a1c9ffa814aed304c48363ffe009142c7 designs/VEN/HOME/socks.png # original uniform panel
+MEDIA 068c86dc3534c07bfbfe2a8e30949ba32f4c573b751e01bbdaf99584b35ba12b designs/VEN/HOME/socks_stirrup.png # original uniform panel
+MEDIA 16bf211fc1f0ce56c27eb7e970af633047cfcada97a474e53657199e1408b14c kit/shields/1-JPN-512.png # original sleeve shield
+MEDIA 6c9b6e73aa0d7500790cff33c45dd827d4b9d93b350661d03ce29c3732776a0c kit/shields/10-ITA-512.png # original sleeve shield
+MEDIA 288f96826888baf3d5a4962529d410dea155ef54373c36b39f28e38b671833f5 kit/shields/11-CAN-512.png # original sleeve shield
+MEDIA 481832437880def9dc6916afbf64cea3ef5aa39593bf8fb629a98a83c7246d99 kit/shields/12-AUS-512.png # original sleeve shield
+MEDIA 45838a7aae91abe993193b26160df5cfdf5e9e6a2d14e958fd06c2dcfc12aa6f kit/shields/13-PAN-512.png # original sleeve shield
+MEDIA f18a8dd0883de3364264bdf62d9047de19ac20dd751b58517820b23abcb9d27e kit/shields/14-COL-512.png # original sleeve shield
+MEDIA fa5bfbb3f99c67501be5b9105e785f244245baa673e57f128c10ccc4d26307cf kit/shields/15-ISR-512.png # original sleeve shield
+MEDIA 7d5f25e4e601dec22e1987994d821034136b4ace6655c547e39d5c64d44bfe1b kit/shields/2-MEX-512.png # original sleeve shield
+MEDIA 3ef66657f4c2af356aa6ed1df4e5793232cb27f167ae37e1f2ed0fd52fe61469 kit/shields/3-VEN-512.png # original sleeve shield
+MEDIA a55c8d3e6fd19a4f3e17028ca0d0f75e905cf139ff32aec748d8559bcafc3cfe kit/shields/4-DOM-512.png # original sleeve shield
+MEDIA 419fa4228bb57558161702ab90707058bc01bc162c045b59c0ff63b34382773e kit/shields/5-PUR-512.png # original sleeve shield
+MEDIA 015d815ca61b57f9db50bf7769cbfcc5cf5b28bf8adb856cb8bfe3d88615f072 kit/shields/6-USA-512.png # original sleeve shield
+MEDIA 146830f44b951c1ca1a37ea15e8dd7bf1fcd543ecbe2dd9ac40792104dba06c1 kit/shields/7-KOR-512.png # original sleeve shield
+MEDIA bdfa2ae93bdd6d8bb56d05b02ecde6c64cb3c45b3a2d0f1aa892cb27d56ccad4 kit/shields/8-TPE-512.png # original sleeve shield
+MEDIA 19f0ebc517b7d6f655fcc681f8c503e3cb1b3aeb08b32b41bbe6367c819c2a8c kit/shields/9-NED-512.png # original sleeve shield
