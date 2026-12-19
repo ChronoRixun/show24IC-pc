@@ -1,0 +1,2570 @@
+{
+  "base": {
+    "FRONTEND/UNIFORMS/MLBUNIRULES.JSON": "4cd670967ec8ebefb26c92f807fa9e706c2aa5ac8ec2a63ae52162e507183920",
+    "FRONTEND/UNIFORMS/MLBUNIS.JSON": "f422e63705a3f6eee56e5df669d812fe29a73d4881bc51651cda672e3885d37a"
+  },
+  "teams": {
+    "AUS": {
+      "archive": "03d725c8172f610c901ad837ea29dc998acb8e460ba4b8d8c4fb83657ab82fd1",
+      "banks": {
+        "PS4/UNIFORMS/AL/OAK/AWAY/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "7e70885c466075b6af6cc8dfe97d9fc020b156e78804c01b45a0feb75f85926c",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "7475859df4c08f98a6af0447945f0283a8d52efac18e53e183e4082887b508c2",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "e19276f0283267166358fdacbf801f7e1df3b70c31053abc43e758fe71fdd3c8",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "6c6378ab88dfa5b44b0812d5e5ff5f8a43bd4b527f7ebdbe43b19be68c5eb0b9",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "64e67faa706778eb0b1199a7769b78c37eac1586028f7210608a527433020244",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "5fa376bd7c0d202a7c1c27deff1eef876bb87d26ce7e012961773abeb373759a"
+        },
+        "PS4/UNIFORMS/AL/OAK/AWAY/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "e52590f93f4f822f14e4f5d753b03022380dccb4d81e04b442b3fbd357f14935",
+            "pants-color": "bb9fa0a9446cb7646657a4cbdb75f987e01adf69d2a09a35fd2dfecb4d596171",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "991e1d83e08ffe9ce783c282da8bdc7ebc99e8a1d2dddf121094b06e2f23624f",
+            "stirrupsockslow-color": "991e1d83e08ffe9ce783c282da8bdc7ebc99e8a1d2dddf121094b06e2f23624f"
+          },
+          "sha256": "86cc788bb3b77ccb30ba9eeeebba95b2ad7468ec4875b49dcbccd6148a7d7979"
+        },
+        "PS4/UNIFORMS/AL/OAK/AWAY/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "a5a0ae2fa494f647fd8944cdbf8fb84175f1d1f912a53a84c4a336bf321f863d",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "8d4fecd7ef626c94bb5bc1d030f680dc1eba9b5d6c1b0811967ed132ac843d2e",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "987a026a46d0f6776e1556e403693275e21eba2889a3453df3762065347a782a",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "70fb66952db894fe780ea4d6daf89baeb898bdda5443ae87f834aea66c6bc103",
+            "numbers-color": "c33991d01d093122fa707575dbe844a1880acf10de45633fb484e59a0f6908ea",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "5f8c2c8d262905011375e6f0f319f39e24096d24518dbfe59ab950eada11070b",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "b65dab0e4a3754a196bda7d4c6149fbad58c43cbe124495101eab571a0cba185",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "004839",
+            "ffda53",
+            "004839",
+            "ffda53",
+            "ffda53",
+            "ffda53",
+            "ffda53",
+            "004839",
+            "004839",
+            "004839",
+            "ffda53",
+            null,
+            "004839",
+            "ffda53",
+            null,
+            "004839",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "004839",
+            "ffda53",
+            "d5d1ad",
+            null
+          ],
+          "sha256": "b0f1658b91c75f700014a33431497fc7abe07d6f977a8986399df7e3f1c846fd"
+        },
+        "PS4/UNIFORMS/AL/OAK/HOME/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "8ef5131fe2f427516b0f26374026b51cdb7860283fd4975817279a730a030389",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "7475859df4c08f98a6af0447945f0283a8d52efac18e53e183e4082887b508c2",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "e19276f0283267166358fdacbf801f7e1df3b70c31053abc43e758fe71fdd3c8",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "6c6378ab88dfa5b44b0812d5e5ff5f8a43bd4b527f7ebdbe43b19be68c5eb0b9",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "64e67faa706778eb0b1199a7769b78c37eac1586028f7210608a527433020244",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "3cbe479101faaa7a958a5b26d1f6c0387c8ac066411b0b7cc87ac7380bbfcd36"
+        },
+        "PS4/UNIFORMS/AL/OAK/HOME/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "691d7385e45c2963cb0d6396d9dc37994385125eb58f0824a1d88c8dc6ab6eab",
+            "pants-color": "cba50d60f8e7aaa8f4fa63cda2f551f68840eace159ea6df4c5e9749cd89808e",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "7b3bbca62d186cc678dc1856f6789b1701b65bef73d67edcf78b6f1c203bd9b4",
+            "stirrupsockslow-color": "7b3bbca62d186cc678dc1856f6789b1701b65bef73d67edcf78b6f1c203bd9b4"
+          },
+          "sha256": "3e626d61861c7a0602a1897530bbc303468634d6b064ff78df199ff89d959cca"
+        },
+        "PS4/UNIFORMS/AL/OAK/HOME/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "a5a0ae2fa494f647fd8944cdbf8fb84175f1d1f912a53a84c4a336bf321f863d",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "43aee6355b764a35bc6e94a3be6ab5a29acae4056c84f8b45a9e809a6213905c",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "f59556684d76a97c5ac80215070d01b0e21d8cf8ad9202a06ad67507a3c2537c",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "70fb66952db894fe780ea4d6daf89baeb898bdda5443ae87f834aea66c6bc103",
+            "numbers-color": "3d1840a59a50adc4d37f5025e120647fef61fbe7732cb0a47c4baaf87ecfc5e8",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "5803864b0471f33b0709a9bd946ad27ba13d2c9057a3667478849131ed129401",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "b65dab0e4a3754a196bda7d4c6149fbad58c43cbe124495101eab571a0cba185",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "004839",
+            "004839",
+            "ffda53",
+            "004839",
+            "004839",
+            "004839",
+            "004839",
+            "fffaf0",
+            "004839",
+            "004839",
+            "004839",
+            null,
+            "004839",
+            "004839",
+            null,
+            "004839",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "004839",
+            "004839",
+            "fff9ee",
+            null
+          ],
+          "sha256": "30e3256bec7e3b1110482a2e10353c78e0901874672dd3b9f216bbae125d74e2"
+        }
+      },
+      "commit": "1e0b3bbc71acc53e6744217ce946fd15c6278fb6",
+      "ids": {
+        "AWAY": 116,
+        "HOME": 111
+      },
+      "name": "Australia"
+    },
+    "CAN": {
+      "archive": "4c8fe25d54465dc24bde00321a7bf66296a6e01c01a3690e429b27b893a78e30",
+      "banks": {
+        "PS4/UNIFORMS/AL/LAA/AWAY/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "33cb73636abd989b65f0531fa1a634de6eafe7895f360bcb65662725ed61643c",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "2a10b7d9235d842151e5cbf9f455979fd5e6ef341703f46c810856bdfdc58c3f",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "cfa73188712e5f2f3c90b2c1df2cdc661762797fdc447740f217bc4795314a8a",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "4cde9fa6aee29bd150b344b2430148b188f22ff7fb2c4c82cb94c96408ecc586",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "46ffdff45b4f3dbfc1accd531c25e1ea226e6a90ec1d9bba38d9048f2cee8a37",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "99722f2c737ec604cd97e54162a59c58bc9f15e687670b6afd93f9afc5069fa3"
+        },
+        "PS4/UNIFORMS/AL/LAA/AWAY/DECALS.TEX": {
+          "art": {
+            "sleeveadlogos-color": "51148e7eaaf7d77e4f767fb539255326a1db85664ccdc4f2051aca1423744383",
+            "sleeveadlogos-normal": "406b2e3689f6e9a92cba4d99e23c82909fe6a76c589e19d82821c605969de37b"
+          },
+          "sha256": "decbf97ec366a32f41841eaf46ad095b8aeeace167b8b6006ddcb102ab473a49"
+        },
+        "PS4/UNIFORMS/AL/LAA/AWAY/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "2169fee07ac4de0ddd2ecbf710a4316a1b16fd420fe9af198aad1ec2c6153228",
+            "pants-color": "c6ce19d69f51480451f791e8eab73f0e0edac8fc9d7e38dfa8f4df8bd0bec66f",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "3ff510a916d92315faf950d03a4832e07a15d01bddf103771f3bdbbd109174d3",
+            "stirrupsockslow-color": "3ff510a916d92315faf950d03a4832e07a15d01bddf103771f3bdbbd109174d3"
+          },
+          "sha256": "2f102ec67ba2501b922b6565c4e2d25184449c21e9623bf244b2cc4420a93833"
+        },
+        "PS4/UNIFORMS/AL/LAA/AWAY/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "5bb60a6164dc1bbeae2d577eed92c796429d1934c6515cefbd4d19a95700318e",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "a359f21dce8818e390ee81076031c81cf993975eb58977dd84ebb34423ccfd8a",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "ba8f0e7a63cd57ba1a6e70113db2c9659757e6a890f38c622024fcf484bd8b1d",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "5b984788bfd27476b7c1eba76dc71450b8b6cfde0e2d27b0a39e40f0e51da1c3",
+            "numbers-color": "e345cc846c5171bc083cee920e22e7945354e807e12cdff622fa241b9b505e65",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "3e2509896b10cd38bffcb6fb612dcfb8a8ba1b60d34ce1e4681176045de8b64d",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "c9a1c24f0c466ba85da7831560ee983d39e99cca859d071deedbef770309f0a6",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "b51032",
+            "39172a",
+            "b51032",
+            "fff8ee",
+            "fff8ee",
+            "fff8ee",
+            "fff8ee",
+            "39172a",
+            "b51032",
+            "b51032",
+            "39172a",
+            null,
+            "b51032",
+            "39172a",
+            null,
+            "b51032",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "b51032",
+            "39172a",
+            "d0c3c6",
+            null
+          ],
+          "sha256": "95bb658b96a826acdbb1086ce7e08c4df56d39f02bf3e09c5f17f5fa426d31a2"
+        },
+        "PS4/UNIFORMS/AL/LAA/HOME/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "5cf030d4edd5a6e3b69edd3dccba875eda2877193e91da2d49ca13f493331b18",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "7e6fa819ebe985b2c2eea505f061565779c77badc80d67a45e186660dd7cabff",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "cfa73188712e5f2f3c90b2c1df2cdc661762797fdc447740f217bc4795314a8a",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "b0ca649f77767b4e6636c1db0569db09b80058099afc603a495e396af900445b",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "46ffdff45b4f3dbfc1accd531c25e1ea226e6a90ec1d9bba38d9048f2cee8a37",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "fedd52e791ad88c1bf0f8e6ef3044eaddeab254cf6e60bf23fdb659b7b7facab"
+        },
+        "PS4/UNIFORMS/AL/LAA/HOME/DECALS.TEX": {
+          "art": {
+            "sleeveadlogos-color": "51148e7eaaf7d77e4f767fb539255326a1db85664ccdc4f2051aca1423744383",
+            "sleeveadlogos-normal": "406b2e3689f6e9a92cba4d99e23c82909fe6a76c589e19d82821c605969de37b"
+          },
+          "sha256": "44cdab4b899490f357f4f92d0a79aa12a8caed7a7b464a225fd3c22189df7217"
+        },
+        "PS4/UNIFORMS/AL/LAA/HOME/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "89692af73697f7307fd399490e512d7635da9e0a0fe889ddefe219394a04dd16",
+            "pants-color": "098b1f8300d46c5d7d9e3f1398d4139158b3099b57060fb024a9bd9195bc2bc5",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "4079d1eb9b8d3c81d3142256be08f4d9a7516b2f94b583e1d3798ab16b194b9d",
+            "stirrupsockslow-color": "4079d1eb9b8d3c81d3142256be08f4d9a7516b2f94b583e1d3798ab16b194b9d"
+          },
+          "sha256": "1556312852164b3f736fc6210feaf016491b4239f13afe9e8ba47c5562047486"
+        },
+        "PS4/UNIFORMS/AL/LAA/HOME/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "50ac42fa0a73ceef0e19c0dd1bf0dc1953678311fa01e0ce82cb31cf5dc0836a",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "e2fbcfa21fe3de5a56ec51702307cd9aaa1fe179f47d4f776ccab57fc96284c9",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "f39e65970a0e4de81e32f2b24de8d4335e2e5746c267c7eb93178dbb775eb7b7",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "fa2409b1f8926f9b443a03f745c7823204d09fcdcb79e652701114f9ce89b730",
+            "numbers-color": "6a52ffd9798f2425f0464e30404e053bd1f4f64a626b948dfc073f0d68f8a326",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "59a8a1d49657028a51a18e42242c0f24e3e6dc2ede24e3d0024e27293832a7bd",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "bd3b5f37fbbbf4a7e568a3344a2f4aa1e97faed401abe407e0b527723242d519",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "39172a",
+            "b51032",
+            "fff8ee",
+            "b51032",
+            "b51032",
+            "b51032",
+            "b51032",
+            "39172a",
+            "39172a",
+            "39172a",
+            "b51032",
+            null,
+            "39172a",
+            "b51032",
+            null,
+            "39172a",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "39172a",
+            "b51032",
+            "fff8ee",
+            null
+          ],
+          "sha256": "1450543d2f3a256a77e0e5886a95943e14f4fc6026f9c8f26c09d4690c431902"
+        }
+      },
+      "commit": "1e0b3bbc71acc53e6744217ce946fd15c6278fb6",
+      "ids": {
+        "AWAY": 106,
+        "HOME": 101
+      },
+      "name": "Canada"
+    },
+    "COL": {
+      "archive": "feddd21f357cb9da2302e2a22299d1b25a86c30403043a3bd83b65130d58c9bf",
+      "banks": {
+        "PS4/UNIFORMS/AL/TEX/AWAY/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "27a94eee5f862085070abea3f274a23c153cc7f5ae6e24dbc073e54bb9b2baeb",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "82e11936bd709c218bc0fdf69989be149907ab020201513b198ad5c3a483455f",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "023a4c2ebddd59fd546d064b700ecdaebdd4e41438face6d1519e43f1eb02d84",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "959670b3b43c4c7798e6c8bcf37aa02de4c95c11e6b7e3e6649b4bdcc0e54194",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "71732beeb2aadecf5db8f9e5fb28b122202d9b5c62fba2273eeab83023fc01c1",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "51fbcc1d785427744fe56d302dcd86cda94576b59146bcfe2f10a6b28b7630b5"
+        },
+        "PS4/UNIFORMS/AL/TEX/AWAY/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "b188c93a632bbbab2f103079d8b9c7acc039d36d9220f136405c62b1a3ad4c39",
+            "pants-color": "b337c2ed6f24a228dbf8a1cfaca36c2d9fdcc140080f729e375f6f000ee32770",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "28cbb74f09624e5aa700d8db819a3ce1f9a7772b4c14db38321adcb6ac654b5f",
+            "stirrupsockslow-color": "28cbb74f09624e5aa700d8db819a3ce1f9a7772b4c14db38321adcb6ac654b5f"
+          },
+          "sha256": "d5d26757294308c145d05bfac6abde56c691d6412fe8ceabb18c6e9a32240bd2"
+        },
+        "PS4/UNIFORMS/AL/TEX/AWAY/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "f67e54e013eee1f364c45fdee1e0b61d2e6b8305cbc6d6ddb19e6f43ed0ce68d",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "3c88ff6d331be4a6c5a8f993fc9a0729dece004539719d7af5ac8a6e167e0762",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "64706617157276b67a2985be08adab1732b8619822979ec93c3e728631fdd318",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "ea49e329e104cbcdfee27202fab34742f5667c26ccce5823344c99937beecebe",
+            "numbers-color": "beb94a976427c23b86351bb0f0e3432a1207defe3752c29d21e1015ca6be417a",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "7b94e5f4e6ccb177734291f8ea2898971be722578242e899bc1e217947d9c255",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "a6a3f33a2f1f23f9018e44d333e5747565a331a808124d4df1f9765900125840",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "132e69",
+            "ffdc29",
+            "ae1631",
+            "ffdc29",
+            "ffdc29",
+            "ffdc29",
+            "ffdc29",
+            "132e69",
+            "132e69",
+            "132e69",
+            "ffdc29",
+            null,
+            "132e69",
+            "ffdc29",
+            null,
+            "132e69",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "132e69",
+            "ffdc29",
+            "bbcae1",
+            null
+          ],
+          "sha256": "17b4099737b8295e493c79ef068046d59e0caa1d157e80debcdad419c201e395"
+        },
+        "PS4/UNIFORMS/AL/TEX/HOME/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "4e8e87991d6b51c9cfa1e4b0dfe707148ac2bd61219b42d5e8894a3500867454",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "82e11936bd709c218bc0fdf69989be149907ab020201513b198ad5c3a483455f",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "023a4c2ebddd59fd546d064b700ecdaebdd4e41438face6d1519e43f1eb02d84",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "959670b3b43c4c7798e6c8bcf37aa02de4c95c11e6b7e3e6649b4bdcc0e54194",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "71732beeb2aadecf5db8f9e5fb28b122202d9b5c62fba2273eeab83023fc01c1",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "c8122001c414cf34f64714af5abb6cec216b3deddb487e4ea7466f1b8d6bf020"
+        },
+        "PS4/UNIFORMS/AL/TEX/HOME/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "10c209be893dbb5fabfea0cbf97922e4379e6d209b2a68ed2861ce5fcb20ef74",
+            "pants-color": "c700e968a466cb87b55e47dbf06bbd8496298dc52005386fb9cc2659d4075ff0",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "90667a98e48b2ad127fa07ee968b48181ebfbdc40c84b69d705f378edc5595c0",
+            "stirrupsockslow-color": "90667a98e48b2ad127fa07ee968b48181ebfbdc40c84b69d705f378edc5595c0"
+          },
+          "sha256": "4b1c98878032b8756056a20957b1f1b981a954bce9b169078529b3619a9dc5ca"
+        },
+        "PS4/UNIFORMS/AL/TEX/HOME/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "f67e54e013eee1f364c45fdee1e0b61d2e6b8305cbc6d6ddb19e6f43ed0ce68d",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "1fa7ac4387c8e56ebf35bf644cff49f363ad06d16e7595f7efb39265c4655559",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "980ff7b5cceece002c4128eee7fa2050979c8177afcc7e85de854625095fb459",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "ea49e329e104cbcdfee27202fab34742f5667c26ccce5823344c99937beecebe",
+            "numbers-color": "44c5ea8fd0907f1210edd7cf238f09fa0d550e8f1a29f4f3db0300bb11ee3db8",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "d3bcc804d48b0182087db2e8d32f81ded4879d76a0925a864923a0309d5e169b",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "a6a3f33a2f1f23f9018e44d333e5747565a331a808124d4df1f9765900125840",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "132e69",
+            "132e69",
+            "ffdc29",
+            "132e69",
+            "132e69",
+            "132e69",
+            "132e69",
+            "eb2140",
+            "132e69",
+            "132e69",
+            "132e69",
+            null,
+            "132e69",
+            "132e69",
+            null,
+            "132e69",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "132e69",
+            "132e69",
+            "fff9ee",
+            null
+          ],
+          "sha256": "72bc641f8d79a65db5947c8c96bf766ea06a7927b4f9393578b5e7849651f963"
+        }
+      },
+      "commit": "1e0b3bbc71acc53e6744217ce946fd15c6278fb6",
+      "ids": {
+        "AWAY": 136,
+        "HOME": 131
+      },
+      "name": "Colombia"
+    },
+    "CUB": {
+      "banks": {
+        "PS4/UNIFORMS/AL/BAL/AWAY/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "f9809cd4de1c74adb0072621383db2468ab78b20a0d8e68191eff0dd4faa4006",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "34d4c4bebba604bf742d9b4f22daa35911c3720acace3c8d2d2f7121a9a80ce3",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "9368cb8695c009dd6d83e1d2fe0d739bf348b18faaa4803b3db5c21775f193b1",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "0e1886250453145e92a57794fa9b7e303f597cbf866e399893e44ca4f625e8aa",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "d3613b8ba39c1eb6d978390486ea345a19de6ef3d73b7069dbe18844ab843a43",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "4668f389e2af3982a43274521ebb398f7f3e1c35075b34f0ffdacdb4431c44bf"
+        },
+        "PS4/UNIFORMS/AL/BAL/AWAY/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "dbbeb40992870a9140842ca99a1d59f18f77941abf193b59f1606d31f7b16613",
+            "pants-color": "9c6ecded6b18b0f99786c13226cd7ca2b5a7619c97fd877b4cb3d6c0c906b6e8",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "8cbceb3208baed920938000d529c931757053d3b32f5b2d9a21974bed35e5a3f",
+            "stirrupsockslow-color": "deb708de1e106bd8b0c4b97a75b3980a9377e6c711af94c0e2cd0609094d8a09"
+          },
+          "sha256": "f168c25662b414e747ca1cb6243454b419ec556400cb9d3d28f8f8a85db98901"
+        },
+        "PS4/UNIFORMS/AL/BAL/AWAY/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "033f77495070138f866178b7bd0e4d128365fea6115a2edb2e2f434627f1619b",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "acbe331e62e259b07f4eb2405e887ed4bca9bb2fbfd1ee8c650b9941c6787d78",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "d58ae37b0ff3854099c5e2769e075f743c31b454eb81c3eb236b40443e935c1d",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "38ea4a2f7fc27cb2e3337b12e7cccc0b412a390f0368c6ad796c2cb62527b558",
+            "numbers-color": "a5c767f6a168e27e126aacf671638b7f0df6ed543f930a7f5b4aff1a48d4179f",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "6b90b75496b99240c0946e3a4dd6a627c9eb984d302cf3fd894576284e51c143",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "62ca6887742c02f9ef114d72306be37d51f57e74e2ab9042a5e8ed9714946197",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "sha256": "2125ff57f8fd436bf8dc2acb80b5d81a075f9dd5828a0d76f1ce1f484de4a9c5"
+        },
+        "PS4/UNIFORMS/AL/BAL/HOME/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "f9809cd4de1c74adb0072621383db2468ab78b20a0d8e68191eff0dd4faa4006",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "34d4c4bebba604bf742d9b4f22daa35911c3720acace3c8d2d2f7121a9a80ce3",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "9368cb8695c009dd6d83e1d2fe0d739bf348b18faaa4803b3db5c21775f193b1",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "0e1886250453145e92a57794fa9b7e303f597cbf866e399893e44ca4f625e8aa",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "d3613b8ba39c1eb6d978390486ea345a19de6ef3d73b7069dbe18844ab843a43",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "21915aa04d960b13d928c78e2345fa4d2bee4c00d551a21e8786b1c7b974fa33"
+        },
+        "PS4/UNIFORMS/AL/BAL/HOME/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "dbbeb40992870a9140842ca99a1d59f18f77941abf193b59f1606d31f7b16613",
+            "pants-color": "ca2fbfd3ad20c864f5f8915fc0025ed5bf2eeb4d50a45dfbfb3387f7e7844cde",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "8cbceb3208baed920938000d529c931757053d3b32f5b2d9a21974bed35e5a3f",
+            "stirrupsockslow-color": "deb708de1e106bd8b0c4b97a75b3980a9377e6c711af94c0e2cd0609094d8a09"
+          },
+          "sha256": "56bf85c7acfe6787e0e2ae762722ae42426a0bf0c9760add1c754d04c3a77949"
+        },
+        "PS4/UNIFORMS/AL/BAL/HOME/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "033f77495070138f866178b7bd0e4d128365fea6115a2edb2e2f434627f1619b",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "ac0f041ea92b2035855da1f9f795a16f3c8c7297d1c6197f778e397443a3ebef",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "6cdc035897cb0d0063ea32f80eb7411fe5d20a461fc2daeed8ff5bacc9d7b78a",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "38ea4a2f7fc27cb2e3337b12e7cccc0b412a390f0368c6ad796c2cb62527b558",
+            "numbers-color": "f3e23df0c2c51bd755ff6144f9335fc8c189a1598a30cfcc72e1f9388e0da674",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "85bb217fd63b70e51fc5ca90ecd665e9ef43d0a35b757a3ad9899738daf473fd",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "62ca6887742c02f9ef114d72306be37d51f57e74e2ab9042a5e8ed9714946197",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "sha256": "86d98d74daceb3cfb044646c5d0f03c30b45820aac78e0aa4690355508d1159d"
+        }
+      },
+      "ids": {
+        "AWAY": 6,
+        "HOME": 1
+      },
+      "name": "Cuba"
+    },
+    "DOM": {
+      "archive": "23b6ae564bee996740a5215a64fb4354346e91a73ac9527b5879e103fd3c2098",
+      "banks": {
+        "PS4/UNIFORMS/AL/TOR/AWAY/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "cdb6054e86ecab5a7d4b9c71d90dfec1f0c9c274899f5f748544dda5122d4649",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "ec35e35a2bf9e400751686267bc05144b5d59fde3c60da3be22d03bcfa010470",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "f5cc95cc95406e375a17e486dcd0c139a7096ef78ebdc107e74b53fd684c7513",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "ac32d86cc554c73fbcb3ffabacfa9d2f2365f457e842cba226d4427d9fc7c9e7",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "80d61e27a17dd522b51c33d82605ed9f4d99516d991c75f36097eb62de8f6815",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "e32dae3bf36468f861058a2d1f7bed05d75569cc140ccd3d3ad9593a498a67e0"
+        },
+        "PS4/UNIFORMS/AL/TOR/AWAY/DECALS.TEX": {
+          "art": {
+            "sleeveadlogos-color": "51148e7eaaf7d77e4f767fb539255326a1db85664ccdc4f2051aca1423744383",
+            "sleeveadlogos-normal": "406b2e3689f6e9a92cba4d99e23c82909fe6a76c589e19d82821c605969de37b"
+          },
+          "sha256": "55b84d3d9597f6f96c3b77451f73cd68f81f2f9c592fd48dec41c114c9b43f7a"
+        },
+        "PS4/UNIFORMS/AL/TOR/AWAY/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "0a09a5436b65ab940575393dad23c04fb381e632e97d3b503bc9958c8a2022fe",
+            "pants-color": "f699570f4c6b02f06981b601506e51c284ffa8cef8a7cb1e5f58c48261f44dee",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "f35055394fc3ab0c97ede1ab369f1f168c28de7c77427f6871fae27fa4639335",
+            "stirrupsockslow-color": "f35055394fc3ab0c97ede1ab369f1f168c28de7c77427f6871fae27fa4639335"
+          },
+          "sha256": "4c52b6bf781fec95325695515158c470825be252f8d2b7606f72f85729a7dd8c"
+        },
+        "PS4/UNIFORMS/AL/TOR/AWAY/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "24428e8a6b2426f2421c4255d2ad13855341fb028ea8214fe3a0b9fcb9e1108d",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "acd6c7396a03c9ff478af094fc3caac21941abdce5df16ded143ccdc62a7e59e",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "8d052125adf355af6403df64ed86c6e00dc8dd0aa94ba344093cf1efe83aa92b",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "b751345a965453e7cd9a9419585e19c507fc46c01decb8962db69ff39535b609",
+            "numbers-color": "19df419639754f0c6075cee55f713451dfb925338b3492089074086050a4ac18",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "c956451728f8822d3f8c8fac8348d6edd4734a9475b61c91981c7fc52a8d4e44",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "1b92735c0ffc8fbe66e126801ba35aa42820ba20876c111bc69290fcffdb0755",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "172e72",
+            "ec283f",
+            "172e72",
+            "f7f8ff",
+            "f7f8ff",
+            "f7f8ff",
+            "f7f8ff",
+            "172e72",
+            "172e72",
+            "172e72",
+            "ec283f",
+            null,
+            "172e72",
+            "ec283f",
+            null,
+            "172e72",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "172e72",
+            "ec283f",
+            "c2cce7",
+            null
+          ],
+          "sha256": "a69f76c89ec98ee94f4e9d2867b2d896a1653518aac6889911c1661d0bdb68e2"
+        },
+        "PS4/UNIFORMS/AL/TOR/HOME/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "84fb160b1ae9635bf0633239a7f231ea26762b0a23c920e260d85861b3c363b9",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "333c4fc12a05ba3cd494d65016edd55e97672faa0b7d58007562a6b976ce3dbb",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "f5cc95cc95406e375a17e486dcd0c139a7096ef78ebdc107e74b53fd684c7513",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "cf9eee48194930eea4a790a4deaab461a4846f9043c881e9da64cf95be874699",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "80d61e27a17dd522b51c33d82605ed9f4d99516d991c75f36097eb62de8f6815",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "cc3b7e36fd703072491bb24053c1c09dccadf5800935453c61ee36b787579936"
+        },
+        "PS4/UNIFORMS/AL/TOR/HOME/DECALS.TEX": {
+          "art": {
+            "sleeveadlogos-color": "51148e7eaaf7d77e4f767fb539255326a1db85664ccdc4f2051aca1423744383",
+            "sleeveadlogos-normal": "406b2e3689f6e9a92cba4d99e23c82909fe6a76c589e19d82821c605969de37b"
+          },
+          "sha256": "7327aa01d787792157899537fd2c6d445403db56243214c8b2ca5c82a29c94ed"
+        },
+        "PS4/UNIFORMS/AL/TOR/HOME/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "86da25624c8737dd2b5ffbc896f8401b4cf198904ad5e015f5931b8967029070",
+            "pants-color": "9da983a4b7c933d9d23e5a7b520053f96378882f7cf3c1de231f267724ce4867",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "fcce4a36c6d8300a3874738bc73ac6e43dcd0ba0f83392acc11a3d9691a4fdb4",
+            "stirrupsockslow-color": "fcce4a36c6d8300a3874738bc73ac6e43dcd0ba0f83392acc11a3d9691a4fdb4"
+          },
+          "sha256": "32a85510894dffb0e8a175c71fdfb9a2d38e365839491eb6f9f92452405616cd"
+        },
+        "PS4/UNIFORMS/AL/TOR/HOME/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "2ca9f1b977b8c1aea73b96a130cb35347c417296a0673b83b0f383edb1bb2339",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "bf3b0c4cde40b2b2b131aeb8151a2475cebef88c67dfebdca76f406e172c736c",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "0f3a655be63aa8bd8711829950b0fde8212acd577e61ed1a01010c37194d1553",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "4fdea30a7f5d21ca1932c9ed81f7d2d50220053403e9f78c7a78b6ff44cf9521",
+            "numbers-color": "3a719cb6871050df705978252046b804294476d5f972f5ba086d1c286bbba3fc",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "90e50552078efa91256ac4cee966e1f546993571c33b419c34a0600a2f43a376",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "669ac75e840bf22b0fe7171179a2826a43339a2ebed86de8a30fbbd1d2f1fa18",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "ec283f",
+            "172e72",
+            "f7f8ff",
+            "172e72",
+            "172e72",
+            "172e72",
+            "172e72",
+            "f7f8ff",
+            "ec283f",
+            "ec283f",
+            "172e72",
+            null,
+            "ec283f",
+            "172e72",
+            null,
+            "ec283f",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "ec283f",
+            "172e72",
+            "f7f8ff",
+            null
+          ],
+          "sha256": "0c5dbd07847a2affff1f62641cf78bdc9e6c3a9db5a8d8f867dd879f96dcde9d"
+        }
+      },
+      "commit": "1e0b3bbc71acc53e6744217ce946fd15c6278fb6",
+      "ids": {
+        "AWAY": 46,
+        "HOME": 41
+      },
+      "name": "Dominican Republic"
+    },
+    "ISR": {
+      "archive": "7e6645917563f1df12a349ae30186c2eb60f915bf9576527aa4b3dadf638949e",
+      "banks": {
+        "PS4/UNIFORMS/NL/ATL/AWAY/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "94ec23cadcbc6c1efe2915e6553106ad65c8f78762bcc5e3d4ba6ef422408e44",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "63606a853d937db8441b38059ad03eb5f3500e9b034b4c3f56a4b58c5b712dc7",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "26dc777c47e6888b63ec340fd3c16434411aa0eb4e5212f04e418b28217314db",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "f0f3574a6e841f8098bdd928b35e16b6bd13e4abe9dd5ddf8922c4db05496cd5",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "e568397b915d9715fbd6a5722bea295af31d83ecc9d0fd2843a0480df6e7b2c6",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "66c8df1b2cdcf35efd5b2f8eb6519de335293d3b40a845bdc1f2ce1e7ae415ef"
+        },
+        "PS4/UNIFORMS/NL/ATL/AWAY/DECALS.TEX": {
+          "art": {
+            "sleeveadlogos-color": "51148e7eaaf7d77e4f767fb539255326a1db85664ccdc4f2051aca1423744383",
+            "sleeveadlogos-normal": "406b2e3689f6e9a92cba4d99e23c82909fe6a76c589e19d82821c605969de37b"
+          },
+          "sha256": "bc0fd583a271f3833945e1dd25e151b8ede009ca69e3c4b2a87d1348a25c208c"
+        },
+        "PS4/UNIFORMS/NL/ATL/AWAY/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "227bb7b88128d149c599a87a9d0385f365718b2de893673ff84f9a2d5e67122e",
+            "pants-color": "fd87ddf53e776e502aad9ab1699bcab79893b9a07e5a9066f7c1fe86d06ed4f3",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "a3cfbe9099252c274e166e46ee520b3aeac245b938f2aa72d1a7da462e91a3f3",
+            "stirrupsockslow-color": "a3cfbe9099252c274e166e46ee520b3aeac245b938f2aa72d1a7da462e91a3f3"
+          },
+          "sha256": "a5c541574469ee4ea6c63f1f783596555d7edfbcacfbe3298940635bdc767d3f"
+        },
+        "PS4/UNIFORMS/NL/ATL/AWAY/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "79997b6ce32780954bf5eaa78654eca8f7a8536d7ff4ba1936d72c16e4e572c4",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "3aa2b4bc24aab0a35c5fefa62596817996dcfbfab8bbe30fa1b5d1185d283e31",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "5eaef2d9f49091bc5b66cc982a0e0133e494f13833890bd3fe8967512ee602fc",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "e70fda29b1a6547efe27ad6625defc27d2001356314810d937835cd8a9eab40e",
+            "numbers-color": "5db6b5d69629180d006cdb3e8957bb0c2c5ef064a5225af61b4ea9f67c01d454",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "e9c0106ceb78629ea808fff37b72b7edd6e7b19196e9a371fa9de793e2874873",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "c62c62d38b58a90bf5de971be0dfa1e4b37e00e187f1b9776046b2b2c4fc4f8b",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "104bb7",
+            "104bb7",
+            "104bb7",
+            "f6fcff",
+            "f6fcff",
+            "f6fcff",
+            "f6fcff",
+            "104bb7",
+            "104bb7",
+            "104bb7",
+            "104bb7",
+            null,
+            "104bb7",
+            "104bb7",
+            null,
+            "104bb7",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "104bb7",
+            "104bb7",
+            "bfdaed",
+            null
+          ],
+          "sha256": "ca9f96581b3dd3c974812499497da3ddc444d93aa5f5feadeadcc9d660d2ac3b"
+        },
+        "PS4/UNIFORMS/NL/ATL/HOME/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "2c2f241b2c39d0c660bfac4f5bccd56f549f2de74b71bfb5408142bfbd8e95ee",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "63606a853d937db8441b38059ad03eb5f3500e9b034b4c3f56a4b58c5b712dc7",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "26dc777c47e6888b63ec340fd3c16434411aa0eb4e5212f04e418b28217314db",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "f0f3574a6e841f8098bdd928b35e16b6bd13e4abe9dd5ddf8922c4db05496cd5",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "e568397b915d9715fbd6a5722bea295af31d83ecc9d0fd2843a0480df6e7b2c6",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "6903c233053a4b5bc4ad2110bb349e046e00b4711ecc391c9695f0cfd606053f"
+        },
+        "PS4/UNIFORMS/NL/ATL/HOME/DECALS.TEX": {
+          "art": {
+            "sleeveadlogos-color": "51148e7eaaf7d77e4f767fb539255326a1db85664ccdc4f2051aca1423744383",
+            "sleeveadlogos-normal": "406b2e3689f6e9a92cba4d99e23c82909fe6a76c589e19d82821c605969de37b"
+          },
+          "sha256": "be358c3225b4325c65dae191194a6bd66a0d5fa85484b72dd6395763ba51e1ee"
+        },
+        "PS4/UNIFORMS/NL/ATL/HOME/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "3008a6480f7a5f997a153671f20fbe19694d00a8d7943160ac384cdc3f3d287c",
+            "pants-color": "d571dae3ab7a119653e48adb8744adbcf9e328ced9d0f6a1e39bd1fd47db353c",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "f02e928225f176f97e61ccd99d55feceb4ce6b3be79b55fa9d63e63ee421b521",
+            "stirrupsockslow-color": "f02e928225f176f97e61ccd99d55feceb4ce6b3be79b55fa9d63e63ee421b521"
+          },
+          "sha256": "4f8c0f567bb603c6b797d60cc471b0d36a321042046058fed7911ecc325f5070"
+        },
+        "PS4/UNIFORMS/NL/ATL/HOME/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "79997b6ce32780954bf5eaa78654eca8f7a8536d7ff4ba1936d72c16e4e572c4",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "acbf282ce194e3e20dc8b9bed6a309f38ca348815da90843a7e530a1efc534b0",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "6dbd1fc2c12aeae5525cda0a1c4e2660df3c307fe7a07d881e61a091b31ae8b1",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "e70fda29b1a6547efe27ad6625defc27d2001356314810d937835cd8a9eab40e",
+            "numbers-color": "5803b210f5327f3163180357a35c4b9a152f7af79261d6baffd4316cc07f517a",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "bd98952fb27711e22a8032c7008c702ff6ed25e2f872bb3df580dc90265d8981",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "c62c62d38b58a90bf5de971be0dfa1e4b37e00e187f1b9776046b2b2c4fc4f8b",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "104bb7",
+            "112c63",
+            "f6fcff",
+            "104bb7",
+            "104bb7",
+            "104bb7",
+            "104bb7",
+            "f6fcff",
+            "104bb7",
+            "104bb7",
+            "112c63",
+            null,
+            "104bb7",
+            "112c63",
+            null,
+            "104bb7",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "104bb7",
+            "112c63",
+            "f6fcff",
+            null
+          ],
+          "sha256": "a9cacc49764ea5dd03fb26c77ac853a23131c5a97e16dae4c74969b8b26a24ea"
+        }
+      },
+      "commit": "1e0b3bbc71acc53e6744217ce946fd15c6278fb6",
+      "ids": {
+        "AWAY": 146,
+        "HOME": 141
+      },
+      "name": "Israel"
+    },
+    "ITA": {
+      "archive": "2aa40a0d4042f696c381ac27f78ca6bb92233e58a3280a677c62c75b21980736",
+      "banks": {
+        "PS4/UNIFORMS/AL/HOU/AWAY/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "92e5ab202952f1205bb711a3882f080ad88ff82942b9811f7c7210f4c2bed0f4",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "6649577bfdb77edc54b0e5b93ca4732158882243043df46b53627886708cc065",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "edfc019abec550488877497b4bd664b4658022bb24fcf7536ebc9cfb89dee38c",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "71b7d73724ce8b4b0d3dbcd570017bdad46ce1f1cb026b0c40353ee8b68cbde5",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "78f3cf760b61347b6d44251f468b71a9acf6d5627a576ba02da54278ed040503",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "2ee1e900b1ce177ff23af4673057aacc7af2765a4a959d4880a6fd6cf55827c2"
+        },
+        "PS4/UNIFORMS/AL/HOU/AWAY/DECALS.TEX": {
+          "art": {
+            "sleeveadlogos-color": "51148e7eaaf7d77e4f767fb539255326a1db85664ccdc4f2051aca1423744383",
+            "sleeveadlogos-normal": "406b2e3689f6e9a92cba4d99e23c82909fe6a76c589e19d82821c605969de37b"
+          },
+          "sha256": "4301dd0c7e6d10859d3d3756a470ac6a16a3ebcc621e4d80913112f49f50b6b0"
+        },
+        "PS4/UNIFORMS/AL/HOU/AWAY/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "167b9902877bf822288b4729172873b6033824593d5207040b8387af220d8ff6",
+            "pants-color": "71ccd33fc8727a24bda3098881ba3a50f951fcf9af51c8f2e9bec0277590ef6b",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "f31579f2b8fe9092ed6b8c0b847274bad10d150ea31edb620c210684f111b3aa",
+            "stirrupsockslow-color": "f31579f2b8fe9092ed6b8c0b847274bad10d150ea31edb620c210684f111b3aa"
+          },
+          "sha256": "f5e378e474d82489e340382ea86a74fb0ad3448537e6924315c3acda3974e128"
+        },
+        "PS4/UNIFORMS/AL/HOU/AWAY/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "7dd8a03631963f771884721850282c7a0743ae25a313b54b30cf97ae12fe2713",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "eeacdb36b5d0a60b62d74b3fa4140dd0a648e232e6bcb459e04e530055c51067",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "d7cf766c4baa7367e7e50070ec8691ad95abd77850247c2332fda37439e04e1e",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "0fc70a64bba4daccde4434fd2299673964979057b3bceec6fdf8b0737e0710a2",
+            "numbers-color": "f53812519dd01724387cd7796cd44f304e6af193ea581fa8704d905498ad3d9c",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "d34a698b52e9c4996852818e21223bb59be3a66b99bc470d38f30bb8ec4630c3",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "ab7babbfbe5ed0b3ecb7a385da984451d19ece67f6a9fcdccdabdd9d030552ff",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "0955ae",
+            "0955ae",
+            "0955ae",
+            "faf9ef",
+            "faf9ef",
+            "faf9ef",
+            "faf9ef",
+            "0955ae",
+            "0955ae",
+            "0955ae",
+            "0955ae",
+            null,
+            "0955ae",
+            "0955ae",
+            null,
+            "0955ae",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "0955ae",
+            "0955ae",
+            "b7cde1",
+            null
+          ],
+          "sha256": "383adbafbc50819ef4884643ce45f3c3b7d2df02788323674af4c3a0d2a6122a"
+        },
+        "PS4/UNIFORMS/AL/HOU/HOME/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "081afbe917c3d60abc741965327bdab4da2289bdd3ae7dab151935c25a7b26d5",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "6649577bfdb77edc54b0e5b93ca4732158882243043df46b53627886708cc065",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "edfc019abec550488877497b4bd664b4658022bb24fcf7536ebc9cfb89dee38c",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "71b7d73724ce8b4b0d3dbcd570017bdad46ce1f1cb026b0c40353ee8b68cbde5",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "78f3cf760b61347b6d44251f468b71a9acf6d5627a576ba02da54278ed040503",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "edf65f1856dd2720735cf2d4338a3c43951316b457883dec631ac2bf35026e75"
+        },
+        "PS4/UNIFORMS/AL/HOU/HOME/DECALS.TEX": {
+          "art": {
+            "sleeveadlogos-color": "51148e7eaaf7d77e4f767fb539255326a1db85664ccdc4f2051aca1423744383",
+            "sleeveadlogos-normal": "406b2e3689f6e9a92cba4d99e23c82909fe6a76c589e19d82821c605969de37b"
+          },
+          "sha256": "421154a5b66fde75b42dac7385573c4574880b73a035f17b21d63f69e682c693"
+        },
+        "PS4/UNIFORMS/AL/HOU/HOME/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "167b9902877bf822288b4729172873b6033824593d5207040b8387af220d8ff6",
+            "pants-color": "0322a7b8e17dfe6de2fc2804db261ccfd4d6bc4efeb99861f9257d61cd1bb34a",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "f31579f2b8fe9092ed6b8c0b847274bad10d150ea31edb620c210684f111b3aa",
+            "stirrupsockslow-color": "f31579f2b8fe9092ed6b8c0b847274bad10d150ea31edb620c210684f111b3aa"
+          },
+          "sha256": "28ddbf74096022e953c74e1e976e4e6f10ed6d685ab7746fac45ca9c0c9cb69a"
+        },
+        "PS4/UNIFORMS/AL/HOU/HOME/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "7dd8a03631963f771884721850282c7a0743ae25a313b54b30cf97ae12fe2713",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "cb9deec3df45735d598e4dddb8ba48bc64edc46b5249132b8b346218bd580636",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "93dd972cee65839c66be6aa3a6de24d45daab7e774ad01b781cf1b19b4bd6fd9",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "0fc70a64bba4daccde4434fd2299673964979057b3bceec6fdf8b0737e0710a2",
+            "numbers-color": "a01a464f8913b51a305015269dbca8a8976bf25feeca181a570cfb20919c075e",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "e9bc9edeb67e13d4580e9bf64ebcc70f23c12a70faa16953c2050dfab6342b78",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "ab7babbfbe5ed0b3ecb7a385da984451d19ece67f6a9fcdccdabdd9d030552ff",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "0955ae",
+            "00875d",
+            "faf9ef",
+            "0955ae",
+            "0955ae",
+            "0955ae",
+            "0955ae",
+            "faf9ef",
+            "0955ae",
+            "0955ae",
+            "00875d",
+            null,
+            "0955ae",
+            "00875d",
+            null,
+            "0955ae",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "0955ae",
+            "00875d",
+            "faf9ef",
+            null
+          ],
+          "sha256": "0df73664d06b2f80a2602eea41e6de41aa0f3eeac3357bed95195e15e8c48f62"
+        }
+      },
+      "commit": "1e0b3bbc71acc53e6744217ce946fd15c6278fb6",
+      "ids": {
+        "AWAY": 216,
+        "HOME": 211
+      },
+      "name": "Italy"
+    },
+    "JPN": {
+      "archive": "ed5d5dba79c61e923ce01a44f1107700a792248515a58e3763ccad743a2027e6",
+      "banks": {
+        "PS4/UNIFORMS/AL/BOS/AWAY/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "c9f2f3d2bdcc3ed615938bd5b31f733f626899ffe38059b568fb4e7bab1724a2",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "1224c14000446b3d786bde7f494aa0f67ecb0c9f2f6907a75a6f9817c87d8a05",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "c61d652e961115d359a95b12bf96388f875887ac04fc176a5197203fd79981cc",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "6b0933c59f776bed278f219bce8d0d5d3c26b0bcad307169fbca64a6b627bef5",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "1ee34bf7a557c3cbe763f0702e9a462659e094d5a518442a2cfca04809b1a4b3",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "6a8d66d27ae36e54b22b520860f350bd431dbb4d63a9a88d77b44bc94ea777b1"
+        },
+        "PS4/UNIFORMS/AL/BOS/AWAY/DECALS.TEX": {
+          "art": {
+            "sleeveadlogos-color": "51148e7eaaf7d77e4f767fb539255326a1db85664ccdc4f2051aca1423744383",
+            "sleeveadlogos-normal": "406b2e3689f6e9a92cba4d99e23c82909fe6a76c589e19d82821c605969de37b"
+          },
+          "sha256": "9bc8937f4db9621d65bce6a4f9c107f87540391917dd0f08b9dad3aa7f8017ad"
+        },
+        "PS4/UNIFORMS/AL/BOS/AWAY/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "133407edc8ed217311cf03af109fbc00fa2ea4f276690c7089fda90d962a649e",
+            "pants-color": "da990bb2ccc38506a45fd8af99c8e7dccc9d17ed207372a27b9b27f8603d6107",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "1ccc40cb658c2768bf103a39216ed8c1175b0229dab095cc8194f85e7d309750",
+            "stirrupsockslow-color": "1ccc40cb658c2768bf103a39216ed8c1175b0229dab095cc8194f85e7d309750"
+          },
+          "sha256": "e97fda9f3cbe2dff1af73604596de10c37e673a4a0f0e70f5d047060cf32b8bc"
+        },
+        "PS4/UNIFORMS/AL/BOS/AWAY/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "0a1e15f8f9a92772a07723d15be25f32d965ac732d8f97050c70dd17d35080ca",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "abb763b71ccbdaf8b038527ff009c90d85bb438e211dec7c4ac08113ba000795",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "97ad7c798399d5440854e24a65fb6dd8a95bba99b0e7833d0f5e01726e9896a9",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "4d2874e5395ddb68ce08d6d7210eb4a2c543bfdee888a18412812f971418291f",
+            "numbers-color": "c70c2c548be20d0900ad7835fb4ae89becfff4dd1708ad712e8f82cfd36d03e9",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "03f1fbdeb01e6f373f4f166834cc7022ccba6d6c1a30b35c54424736dfebf513",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "62d0574284bfe79d394f06884b6c1e75e02734765807aeeb3ee75acad01b6d2f",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "171e37",
+            "171e37",
+            "171e37",
+            "fff9ef",
+            "fff9ef",
+            "fff9ef",
+            "fff9ef",
+            "df143e",
+            "171e37",
+            "171e37",
+            "171e37",
+            null,
+            "171e37",
+            "171e37",
+            null,
+            "171e37",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "171e37",
+            "171e37",
+            "cbd0dc",
+            null
+          ],
+          "sha256": "83a750bb245b28a35c9c4a05a96de0f587c749432f0b15b513ff6324b7e2c888"
+        },
+        "PS4/UNIFORMS/AL/BOS/HOME/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "9b2660e28cc2f2bc405636ebc3d104b8aa2a705b37ff0272052db96415c409c0",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "1224c14000446b3d786bde7f494aa0f67ecb0c9f2f6907a75a6f9817c87d8a05",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "c61d652e961115d359a95b12bf96388f875887ac04fc176a5197203fd79981cc",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "6b0933c59f776bed278f219bce8d0d5d3c26b0bcad307169fbca64a6b627bef5",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "1ee34bf7a557c3cbe763f0702e9a462659e094d5a518442a2cfca04809b1a4b3",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "5b71457fe8fd72811b21d1fd2fbe33962b4a42d5225526f75db67f38c356eb8b"
+        },
+        "PS4/UNIFORMS/AL/BOS/HOME/DECALS.TEX": {
+          "art": {
+            "sleeveadlogos-color": "51148e7eaaf7d77e4f767fb539255326a1db85664ccdc4f2051aca1423744383",
+            "sleeveadlogos-normal": "406b2e3689f6e9a92cba4d99e23c82909fe6a76c589e19d82821c605969de37b"
+          },
+          "sha256": "4858c9db17fe373ad10f9de9bf26b0b694b4bce09697c7617660405aaed3608e"
+        },
+        "PS4/UNIFORMS/AL/BOS/HOME/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "133407edc8ed217311cf03af109fbc00fa2ea4f276690c7089fda90d962a649e",
+            "pants-color": "49524ad5e2a8c1a3e1f963b8132c88b3a283f8b1be1a1798198061c8ed802f37",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "1ccc40cb658c2768bf103a39216ed8c1175b0229dab095cc8194f85e7d309750",
+            "stirrupsockslow-color": "1ccc40cb658c2768bf103a39216ed8c1175b0229dab095cc8194f85e7d309750"
+          },
+          "sha256": "0ffce2243c06ecd524ada029a4932c356b27b3e9132543966c298994adf22350"
+        },
+        "PS4/UNIFORMS/AL/BOS/HOME/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "0a1e15f8f9a92772a07723d15be25f32d965ac732d8f97050c70dd17d35080ca",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "68f4cf59d9bff406cb67a379ead9a2fec7a392167e5868c2454a752ebbe0f405",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "f9673e650cfbbcf4503e390edc1264bb3bdefd5df6e145c89e51863da21e9c6e",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "4d2874e5395ddb68ce08d6d7210eb4a2c543bfdee888a18412812f971418291f",
+            "numbers-color": "af828d95208e97a415a59605453e487b01e7bf7055d8fdee655110e82cea9f1a",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "e8f10aa103ec61feeaddd989125346e40243f627cd039a2f3348fe6e55a5b629",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "62d0574284bfe79d394f06884b6c1e75e02734765807aeeb3ee75acad01b6d2f",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "171e37",
+            "df143e",
+            "fff9ef",
+            "171e37",
+            "171e37",
+            "171e37",
+            "171e37",
+            "df143e",
+            "171e37",
+            "171e37",
+            "df143e",
+            null,
+            "171e37",
+            "df143e",
+            null,
+            "171e37",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "171e37",
+            "df143e",
+            "fff9ef",
+            null
+          ],
+          "sha256": "e9ce5e8b0ee73a6d6db41a5b25f73e1527b6a4882fd49739f11d10ea10d64c48"
+        }
+      },
+      "commit": "1e0b3bbc71acc53e6744217ce946fd15c6278fb6",
+      "ids": {
+        "AWAY": 16,
+        "HOME": 11
+      },
+      "name": "Japan"
+    },
+    "KOR": {
+      "archive": "5b03b742ffa91327a454ae1b8c73fa9166455146bdb03155e5bab6b1f7bcb239",
+      "banks": {
+        "PS4/UNIFORMS/AL/DET/AWAY/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "083a10c5c443431d935f5b9ddf65c4e4a34e72190cd525f8c3b65b9146529cf6",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "25fe3058c96abe9ddae5fc14c089cff3533673babc1a5f07a8dbadb31d5dd119",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "6d06c436c68ddccd0897a4bd3f4d5c52f005c4bb8f49fa65292ad173b1f38b13",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "827d89281c446718fc4e75d43a80c23bcf7ed02e4d977f9e367b9d946ef325ed",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "8e920b8b392f7d35766a5e1a31d45e81f4fdcef1cb71f85a9c75a4c34070d040",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "0602820bbd40c248ce5c43d3b91f26ebb685a1fee0742c9e375180ff79d0e3ea"
+        },
+        "PS4/UNIFORMS/AL/DET/AWAY/DECALS.TEX": {
+          "art": {
+            "sleeveadlogos-color": "51148e7eaaf7d77e4f767fb539255326a1db85664ccdc4f2051aca1423744383",
+            "sleeveadlogos-normal": "406b2e3689f6e9a92cba4d99e23c82909fe6a76c589e19d82821c605969de37b"
+          },
+          "sha256": "835a04c76d7c10c46a2c7cafc31086f546d41964a241d7e7b144a86ecfe4c918"
+        },
+        "PS4/UNIFORMS/AL/DET/AWAY/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "a796fe008914f7556391a46813f81b6acf5d0ec5fbf2cb3c63bbfced0d431fa6",
+            "pants-color": "d533b93bd02b655517fb046dbde0ab359e758fb7b0d26f0a862572adcae57b47",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "672968114726ed49ada119d6a1cb7c303aa2fcacd409dbd7aed15641127a17c0",
+            "stirrupsockslow-color": "672968114726ed49ada119d6a1cb7c303aa2fcacd409dbd7aed15641127a17c0"
+          },
+          "sha256": "d154c6b7a4933f74cf24ecae99ab14212e316574c15bcd25444a16a4af1db163"
+        },
+        "PS4/UNIFORMS/AL/DET/AWAY/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "a066e23b7453a95e87eebe1f2bb26a3d8cb883c7210c69e5f9eb7232c7960dec",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "3f8b9bf14c7044911af40549ab61da2642ec6f4b3b90b2fc73f56110b5c4a42b",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "b667e932ad03aef1f0ae444b817af8afd8fc1af975b866d9a1029b53d5ed4b61",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "787950930f279f2d638a87e6211500276f8f458bd45a36b93438e7a01b341d9a",
+            "numbers-color": "0c6a25e9dd5730e732ce8dee371877fadf0766fb337166d92d0c580dcace4e91",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "b2bc95903dfdd36ca17f70a6b086e92b4d14b6d1e4bbb0000bff8dae7c9d4ecc",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "be472fdb1b4e0d1278e26aa27981e7297106df3f4d1b98f11b9452bdf218d807",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "102458",
+            "f43247",
+            "102458",
+            "fcfcff",
+            "fcfcff",
+            "fcfcff",
+            "fcfcff",
+            "102458",
+            "102458",
+            "102458",
+            "f43247",
+            null,
+            "102458",
+            "f43247",
+            null,
+            "102458",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "102458",
+            "f43247",
+            "c3cdea",
+            null
+          ],
+          "sha256": "097269ae980193a180821b7e1b14837fdebf1d6f460d995373d5bc6b357686a8"
+        },
+        "PS4/UNIFORMS/AL/DET/HOME/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "ecdccd77ee9c5a03286fe86f035ff018c1bf2550d7b9504bd35d93ee96d2aebf",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "074120dacc2ee988771d91ea4cf3b558296cc550e21fa1e9154bf8f250798512",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "6d06c436c68ddccd0897a4bd3f4d5c52f005c4bb8f49fa65292ad173b1f38b13",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "54a9f7dfde2bc4992a79f08e0df291153e97120bb1fe0f9db87355b2b22ca06d",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "8e920b8b392f7d35766a5e1a31d45e81f4fdcef1cb71f85a9c75a4c34070d040",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "9d87bfb940f3a8f7de973c91bb3e2562c2af8e2a5145c8682251414350844d1c"
+        },
+        "PS4/UNIFORMS/AL/DET/HOME/DECALS.TEX": {
+          "art": {
+            "sleeveadlogos-color": "51148e7eaaf7d77e4f767fb539255326a1db85664ccdc4f2051aca1423744383",
+            "sleeveadlogos-normal": "406b2e3689f6e9a92cba4d99e23c82909fe6a76c589e19d82821c605969de37b"
+          },
+          "sha256": "a1739ac91950a9d4515f6570a9a45ce514164e1e7f5f37fc75c38c917a5942bc"
+        },
+        "PS4/UNIFORMS/AL/DET/HOME/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "2ba37a9774385c86d9a2b34f6f5c96404a07c2f3a949877c642ecde75cddbdf4",
+            "pants-color": "d6833d235d594c84e5cf953d59360edcf793528604b9d16593f0a8d54853cc8c",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "2c991637d824ad1a3beb4493faa3c941b93f2dfeb377c6f9257421f0ee62db2c",
+            "stirrupsockslow-color": "2c991637d824ad1a3beb4493faa3c941b93f2dfeb377c6f9257421f0ee62db2c"
+          },
+          "sha256": "fb89875c67ca9068d3fb6629144befa06c71e42aa17b9f057b04336006e58c5f"
+        },
+        "PS4/UNIFORMS/AL/DET/HOME/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "2269599d328b9119d3c04119e7fa8fd18f8362875593fbac16ff23f1df90c8bb",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "9f4564b79bebe483321133b7bb0354c4202ef2e8d59a2a7cf5bc0c9e5e69fa50",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "b16b40b6391a04e7fc42f12b41155a3aa2dafb1225a0451faeff2b3bfdb23485",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "c73173f73f7d7dccbe3b23c11b438891307fbd50001e15a528a563107b6bcb02",
+            "numbers-color": "0a74677c59e586874816532063a215ea7b436574ec9202b906af476631af9918",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "f1cec368342198edb51bf704afe86b1cf7d3a28c1524d43b3d411bcb8ea985f4",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "33271bfffd42560b5e1ee32c876b63b13483ccb0e91b0d4889b1f259c2649e2a",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "f43247",
+            "102458",
+            "fcfcff",
+            "102458",
+            "102458",
+            "102458",
+            "102458",
+            "fcfcff",
+            "f43247",
+            "f43247",
+            "102458",
+            null,
+            "f43247",
+            "102458",
+            null,
+            "f43247",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "f43247",
+            "102458",
+            "fcfcff",
+            null
+          ],
+          "sha256": "c4f9ef0c9f461e808c6464c61d3a30b13cc3f0a6ffa5115b853493c871dd4b5a"
+        }
+      },
+      "commit": "1e0b3bbc71acc53e6744217ce946fd15c6278fb6",
+      "ids": {
+        "AWAY": 76,
+        "HOME": 71
+      },
+      "name": "Korea"
+    },
+    "MEX": {
+      "archive": "54156f63410e97761d77b56ecc1ea9163b6ce1ac366423e8d3bf4734b5dbf1de",
+      "banks": {
+        "PS4/UNIFORMS/AL/NYY/AWAY/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "bf78f9c78203b8ae2a4c8924a1ee702094e17e0baa5ac388d0599d27f743d6b7",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "ddfc27e28812db3119bf7a9e6968b2b9bd760deafd8d6fa980301bf42dd5d911",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "b1e7c43077ebc7edfd89d8924c73fb6156d36a3bc8222e93f19fe19f995d2544",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "98d00f2a50bb60e3347cc9bfada49b942fd50f0a74be087cc4ec2293601b0d0e",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "e47fe27c2445ad4a7d20b5d028ee5726e76894d32e8e93107c7524bd0b356b7c",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "b1cb50af7868f632689e288d62f89042d3548f110c6d9f461e12e6f2eec15e60"
+        },
+        "PS4/UNIFORMS/AL/NYY/AWAY/DECALS.TEX": {
+          "art": {
+            "sleeveadlogos-color": "51148e7eaaf7d77e4f767fb539255326a1db85664ccdc4f2051aca1423744383",
+            "sleeveadlogos-normal": "406b2e3689f6e9a92cba4d99e23c82909fe6a76c589e19d82821c605969de37b"
+          },
+          "sha256": "37b064b8a3bb9fb753e382cae8e0d4aac7f926fbd574ba9035d38c6cace3d4e1"
+        },
+        "PS4/UNIFORMS/AL/NYY/AWAY/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "ebf31dbfe3780bf47198d5f51768658e338d082933e5dc911cef428a1128e748",
+            "pants-color": "9a0da790fb61b06ea016aa0431bab8f5b6448495b6ae5ba5d6618d513c1d812a",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "f77d618b57c4a0fd879751de0953511ef2e16752fd7b9a774d45a0838733051e",
+            "stirrupsockslow-color": "f77d618b57c4a0fd879751de0953511ef2e16752fd7b9a774d45a0838733051e"
+          },
+          "sha256": "edfe59e3d7f4e83594fb15626c200546e02298804129dc3f1f190ed8a1a27221"
+        },
+        "PS4/UNIFORMS/AL/NYY/AWAY/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "435a81db430f28dbcd23bafbf1919b7f86b882b449363ed00a3d065ed409cd5f",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "1a8c1e90fd7b061fafe9c46a3c3394678c66f53bc9c8cb017badcd0da3c37221",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "653927206ec80893f775878cfe5c42eec6f11e5528669e9d20acbe2a0c86f405",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "4c636b7baec1900bd5ccfc657fc6f3f7c74fd4496e73794d90b3848b3a75bb2b",
+            "numbers-color": "7de81b38c4bb457e4c1aba48e4108087ede0633ef944798a3b33477c080f9c50",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "4462c2049c6078dedc4a4f2de2c72df5eb1695e799d6b34a4ae9690ed79e1bc2",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "40994cbaa583f1d538b47c5bdd95ca1df937ac60161522b90bb699141c285b49",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "005340",
+            "d92b3b",
+            "005340",
+            "fff3d6",
+            "fff3d6",
+            "fff3d6",
+            "fff3d6",
+            "005340",
+            "005340",
+            "005340",
+            "d92b3b",
+            null,
+            "005340",
+            "d92b3b",
+            null,
+            "005340",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "005340",
+            "d92b3b",
+            "d6cdb3",
+            null
+          ],
+          "sha256": "040bd616cb6556a6a3df8aa6666ad984ae7b4f037656c9134923dc8d51e1e3cb"
+        },
+        "PS4/UNIFORMS/AL/NYY/HOME/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "bf78f9c78203b8ae2a4c8924a1ee702094e17e0baa5ac388d0599d27f743d6b7",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "ddfc27e28812db3119bf7a9e6968b2b9bd760deafd8d6fa980301bf42dd5d911",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "b1e7c43077ebc7edfd89d8924c73fb6156d36a3bc8222e93f19fe19f995d2544",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "98d00f2a50bb60e3347cc9bfada49b942fd50f0a74be087cc4ec2293601b0d0e",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "e47fe27c2445ad4a7d20b5d028ee5726e76894d32e8e93107c7524bd0b356b7c",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "a5efe9394d677162ebc66a67050b01c595c26e8ab60e151c457de98aee14dcba"
+        },
+        "PS4/UNIFORMS/AL/NYY/HOME/DECALS.TEX": {
+          "art": {
+            "sleeveadlogos-color": "51148e7eaaf7d77e4f767fb539255326a1db85664ccdc4f2051aca1423744383",
+            "sleeveadlogos-normal": "406b2e3689f6e9a92cba4d99e23c82909fe6a76c589e19d82821c605969de37b"
+          },
+          "sha256": "81d0a257a6f38a458930f5d7e81ace710389b28ee4f33b42dde010f0ec10fd9e"
+        },
+        "PS4/UNIFORMS/AL/NYY/HOME/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "ebf31dbfe3780bf47198d5f51768658e338d082933e5dc911cef428a1128e748",
+            "pants-color": "673479806c4041264b1481e239da16a1169b06be1bf1c9e5a7aa8a3376a110c7",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "f77d618b57c4a0fd879751de0953511ef2e16752fd7b9a774d45a0838733051e",
+            "stirrupsockslow-color": "f77d618b57c4a0fd879751de0953511ef2e16752fd7b9a774d45a0838733051e"
+          },
+          "sha256": "57c8ff607f8edbc57323c8ab9d7b1084fb34bac6b98e37f8f34871588faef925"
+        },
+        "PS4/UNIFORMS/AL/NYY/HOME/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "435a81db430f28dbcd23bafbf1919b7f86b882b449363ed00a3d065ed409cd5f",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "e60c03c4bf11cc0090ed1e756c2b79d34043d214f6d2b9bcc71a8ca23ff38799",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "350b8a9f341e48fd0c5897c15bdd6b9877f6f8125f07931a7bcc4c28a9092c92",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "4c636b7baec1900bd5ccfc657fc6f3f7c74fd4496e73794d90b3848b3a75bb2b",
+            "numbers-color": "70f6cf00fd1f65e68ee66b35b08d0f0c570d52e3810635a86f986efa6b010219",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "e1ebd96adab87e29164e6de1c5f5e74b7d9e24ab1156db2a3acc27afe36d0641",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "40994cbaa583f1d538b47c5bdd95ca1df937ac60161522b90bb699141c285b49",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "005340",
+            "d92b3b",
+            "fff3d6",
+            "005340",
+            "005340",
+            "005340",
+            "005340",
+            "fff3d6",
+            "005340",
+            "005340",
+            "d92b3b",
+            null,
+            "005340",
+            "d92b3b",
+            null,
+            "005340",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "005340",
+            "d92b3b",
+            "fff3d6",
+            null
+          ],
+          "sha256": "e6767249984ad0e14190bc71e4c456c890f68a59bf1016ceb1ea5f989633e0cf"
+        }
+      },
+      "commit": "1e0b3bbc71acc53e6744217ce946fd15c6278fb6",
+      "ids": {
+        "AWAY": 26,
+        "HOME": 21
+      },
+      "name": "Mexico"
+    },
+    "NED": {
+      "archive": "4c04b72a6bebf5f9428634078e33c80fa98db6d26f9410f91fdc525f2d1d0729",
+      "banks": {
+        "PS4/UNIFORMS/AL/MIN/AWAY/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "ba286a94172d301a6f43f0899ccf663ef226005090065f1d7aceccef5dc99d5e",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "eb1ef2b0f0b9a72b512c07a78562240aa49f588229503ee943761e4d482cf1db",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "882fcc1479915980fa6cc24176b33e8bf1a18772c693ac677880bad4e15446bd",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "3ff5c23218369c0d93fd48ebf7f2414d8ce3825ce4f8544ecc9bb867d474d6d6",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "696d52bd9ca9e7e379963727e0ff54fc1cfdfcb3884002f3ab0a02dbafffb6e2",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "2503eee1af1e6256f55922ea0682349cf0d96b23355aebf56cf910fb14cac2b4"
+        },
+        "PS4/UNIFORMS/AL/MIN/AWAY/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "1d48171f97ef6962a39368b9878b623d96b763801d8678cfcaa2a06b32ffffce",
+            "pants-color": "7c19988d09e12a5d5cdeaa06af9c571f7af2e8e8de250df2aa3cdd342921f74d",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "639513214d1f365acbf29bb501d071e272a53a97a10302f2a4bb3d12cbe8d921",
+            "stirrupsockslow-color": "639513214d1f365acbf29bb501d071e272a53a97a10302f2a4bb3d12cbe8d921"
+          },
+          "sha256": "3c1a74e3939b30560715c279a9b4231290f4fa6851373f621faf52e5f55ecf9b"
+        },
+        "PS4/UNIFORMS/AL/MIN/AWAY/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "ee3a19fbb2ad6ef44a8216bda533b3fd144a4828784dde58776047de7e440ecb",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "868ffb28c078d1106dca08d203ab6d7f5720cfcf6c4ce3b2db25a1f2886aa8ad",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "2f9fcaf19f6b4c531ea5d4f82a2a9a5a3bb9e22fd2cfb1d9b3c39ddaaa4f66dd",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "43c0ef012060fc604833d22897fd533f266d6c4c8901bfa66bb7ffc516ba1195",
+            "numbers-color": "eecdb192f30e363ec282d7723bf19950d398dd7c541c20d67f2d6dee84b26102",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "26c77151ee0e4aa8884134d6b590a6b4bb8ca41d61c1988bec7a179485575169",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "abff1d91e92f1e04b484b06244a238ccdca9ebd17b9ad77e7fb489089ad7ff71",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "171d33",
+            "ff842e",
+            "171d33",
+            "ff842e",
+            "ff842e",
+            "ff842e",
+            "ff842e",
+            "171d33",
+            "171d33",
+            "171d33",
+            "ff842e",
+            null,
+            "171d33",
+            "ff842e",
+            null,
+            "171d33",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "171d33",
+            "ff842e",
+            "b2b2c1",
+            null
+          ],
+          "sha256": "362247349f1b23ffec7e508ba52fe058034c411698a9e3be9c542c27451383c9"
+        },
+        "PS4/UNIFORMS/AL/MIN/HOME/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "636f7007a9afb4bd2a180dd10a8b155b5124eec834616650bb02a94535dfff57",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "eb1ef2b0f0b9a72b512c07a78562240aa49f588229503ee943761e4d482cf1db",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "882fcc1479915980fa6cc24176b33e8bf1a18772c693ac677880bad4e15446bd",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "3ff5c23218369c0d93fd48ebf7f2414d8ce3825ce4f8544ecc9bb867d474d6d6",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "696d52bd9ca9e7e379963727e0ff54fc1cfdfcb3884002f3ab0a02dbafffb6e2",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "025d26908f68a57782dc451f6e1cce031304976254f2058bfe3e3c363576c334"
+        },
+        "PS4/UNIFORMS/AL/MIN/HOME/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "9a5be87e18459864141b7a0b810794a4a29332c4978cc61492d42081e72f9990",
+            "pants-color": "0cd47e1af2ce12f369858ea73227e5d36b4bea76aa530ced83a30b5ae9f0fc01",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "db69d1f40e04371e877846b1e4deb16e03abe5993dddec5d0acefb0cc5e963f7",
+            "stirrupsockslow-color": "db69d1f40e04371e877846b1e4deb16e03abe5993dddec5d0acefb0cc5e963f7"
+          },
+          "sha256": "3d87652579808cbdf9455e19e4f6f0c90d7b54a9e356d73a8ced2785a423cb4c"
+        },
+        "PS4/UNIFORMS/AL/MIN/HOME/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "ee3a19fbb2ad6ef44a8216bda533b3fd144a4828784dde58776047de7e440ecb",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "9cda79b3df6b11b9c7001eb874f40252469f4202ae73353abd43f78c33224754",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "ef170a65d78ee2d96d54b19ff78b51240a934fcdd54925a3f1e55756ff0d5367",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "43c0ef012060fc604833d22897fd533f266d6c4c8901bfa66bb7ffc516ba1195",
+            "numbers-color": "1dbd4663f530bac5972e51ef432fea819d6dc3b29f99cef7482a59d43b9fe260",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "664f9756c6925305fbe0cf4d7686f0dc1fb492ec7d3c637f1749341357c09a5b",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "abff1d91e92f1e04b484b06244a238ccdca9ebd17b9ad77e7fb489089ad7ff71",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "171d33",
+            "171d33",
+            "ff842e",
+            "171d33",
+            "171d33",
+            "171d33",
+            "171d33",
+            "fffaf0",
+            "171d33",
+            "171d33",
+            "171d33",
+            null,
+            "171d33",
+            "171d33",
+            null,
+            "171d33",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "171d33",
+            "171d33",
+            "fff9ee",
+            null
+          ],
+          "sha256": "0c8d4d5b88ddb961e2c758baca91d4b37929e3d988e728cf009bb02328aa8222"
+        }
+      },
+      "commit": "1e0b3bbc71acc53e6744217ce946fd15c6278fb6",
+      "ids": {
+        "AWAY": 96,
+        "HOME": 91
+      },
+      "name": "Netherlands"
+    },
+    "PAN": {
+      "archive": "b1e1d15ca6186aed3cce6865745a86b248bf8b8f142fa8cd6bc1070d27002628",
+      "banks": {
+        "PS4/UNIFORMS/AL/SEA/AWAY/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "f175b530b21f7397425b8b6843e776e157ddcaa47b32962fe48789496e6d976e",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "be2ee65934e22f99470237edd30e9aebe932b7c8243b283894963c5783899adf",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "97c7e0d3d1a3de9e3547be23a9aebf7c6004cd5123ecb70081d10ae71186fc6a",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "93af7cf0f1fffc54419cf9b7f497b70353551b02431d1a24adfaf280c25da4c4",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "4ba49c4c4947d57c485cf4d5c129df164739682371fe06fac8807a377402e778",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "b0bc90b48eecf638c9c22d2aaf0a2b148fc8220ffb2e0581add510eff8864ab6"
+        },
+        "PS4/UNIFORMS/AL/SEA/AWAY/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "a2e4511ca7260dc767b9f4a1c97a0878e6ea148d1e2c5ff911a57195464bc1aa",
+            "pants-color": "d772139bf541b75ed59618a46bc8d008ae942f58fc0a0f83aee041115e63ce30",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "b7fc881af553099992aa6cb7b8378aba0d0c9e6f2256bf863c554a833cd79ccf",
+            "stirrupsockslow-color": "b7fc881af553099992aa6cb7b8378aba0d0c9e6f2256bf863c554a833cd79ccf"
+          },
+          "sha256": "cf30e1ea58b91e429e5b7b5049a70261098b87f858759156d28e4129ba44168d"
+        },
+        "PS4/UNIFORMS/AL/SEA/AWAY/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "ab04d292817e6dea73140ea3c2dbf60ea479ce3e69660f69f263556ea2b9abb5",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "45bea122623dcbb5acaf98f19f034acfbd7b9e9421ffb0e6c7647a4e933369d9",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "faf5e3f02626106cd2f247edd3680426838092a27603400f46365422be303e7d",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "ac644c3f9f5d4fb8bb725fb075e16f7516afbef0846b0d4d745e76fe022b87c8",
+            "numbers-color": "2be8608eae57e4d3b69d97917100f9011ecb5e8525affd799d25a761930cf7a8",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "4fbf0aaf1e098c6960c36e391e3c39e68c8f19fa52565b26f70443b9c32db2a1",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "b9c367b3d98d53b047bd0da2d34ea7048e540aabee5b653655e77247194f114c",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "0b3b84",
+            "e12337",
+            "0b3b84",
+            "fffaf4",
+            "fffaf4",
+            "fffaf4",
+            "fffaf4",
+            "0b3b84",
+            "0b3b84",
+            "0b3b84",
+            "e12337",
+            null,
+            "0b3b84",
+            "e12337",
+            null,
+            "0b3b84",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "0b3b84",
+            "e12337",
+            "bed2e2",
+            null
+          ],
+          "sha256": "96e42ec780e2f65f89ca4e183aa59ed91227f4d2748787e1b2bf8991854d1338"
+        },
+        "PS4/UNIFORMS/AL/SEA/HOME/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "282d093d07b16d87e5a3b06bf7afb2c3339ffd930769dac9bf847b0624bc1d2b",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "1e9465b027c84c4be638afaf18eaacf7f6254828fe93461d6c8b2eb9cb25b55a",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "97c7e0d3d1a3de9e3547be23a9aebf7c6004cd5123ecb70081d10ae71186fc6a",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "7e3a091ad085d499c81879a39a259fdb35ae6eaa36ec4336fa1585711327104d",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "4ba49c4c4947d57c485cf4d5c129df164739682371fe06fac8807a377402e778",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "b5cc8a3a364d10a60f5d31bba9d49dd6f78d1446b0f45afdba38d07c9cd41d08"
+        },
+        "PS4/UNIFORMS/AL/SEA/HOME/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "cf544979e5586f144e1c56df2de7a8355dac6e4daea851f5ded641ea1572b1a6",
+            "pants-color": "f43cbac29d4e3d8c45d274dec97592e9d9f1cd781ee2be341dbcee1f93b42f63",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "c4180fe87a303f40b84b44516173b84b5774b06d846ec6a5be4f8735b6a20d56",
+            "stirrupsockslow-color": "c4180fe87a303f40b84b44516173b84b5774b06d846ec6a5be4f8735b6a20d56"
+          },
+          "sha256": "0c1cd43d88d3d68be027d7bea46df825b45732984f035d7f05a46b87b1aff1ed"
+        },
+        "PS4/UNIFORMS/AL/SEA/HOME/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "b84c4c4e6d007a4820bafc9e06c69b5c662e7e8fad778e55720300894ada4dd5",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "1682fb4ca6c7199e1409382fb3594c21b5d50fb1235c56d8a824c7abdaf62343",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "9fde5d6d4a2a0e7fdcc4598f02b58dca8f4584b0be1d69b94e2b57c6e8cc44a5",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "4edcd24842a980395661f0dc4af6b53982669fa0b40403f50c8c3ce84b846868",
+            "numbers-color": "9c087558d09ddb6a7b970ba2be215831dc76a2e6c2b40e67b240e33521cae9d2",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "037d699cdc7fa6bbd3f470d163da4ae9c8dbe1ce0c54b4c505728bc14ed6035b",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "806a855dcb21f113d1c8c56b9a943910cca9415bd0477c6d204d712ac8dd13e6",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "e12337",
+            "0b3b84",
+            "fffaf4",
+            "0b3b84",
+            "0b3b84",
+            "0b3b84",
+            "0b3b84",
+            "fffaf4",
+            "e12337",
+            "e12337",
+            "0b3b84",
+            null,
+            "e12337",
+            "0b3b84",
+            null,
+            "e12337",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "e12337",
+            "0b3b84",
+            "fffaf4",
+            null
+          ],
+          "sha256": "86f69d17cdbddcb62aacd652902ea942b6dbe6d6165ffe53fa3e031796e6201f"
+        }
+      },
+      "commit": "1e0b3bbc71acc53e6744217ce946fd15c6278fb6",
+      "ids": {
+        "AWAY": 126,
+        "HOME": 121
+      },
+      "name": "Panama"
+    },
+    "PUR": {
+      "archive": "65264da52620a07303bd92735e55d6a1a9ae14ae795a543a6bdc9b264db747ef",
+      "banks": {
+        "PS4/UNIFORMS/AL/CWS/AWAY/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "94faa01988686d68660182c0725bf448b568159fdd8482209320308d361eb854",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "6fd77a5a931456292f7b43621f4400a0478f8f6d94a72649916143f5900f93d1",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "4c252e75b70e51ebaab688371d1bc02ab77045dfddfe6d4b248e987d12263fdf",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "529177f8e9af8f75809c1b78dee017c41f0e8dbfc9fd42373a50c58215d572d0",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "bb007a2ffbb8a1f02fd28ae22623d20d8b73d4393e46608c43feace01590e27c",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "1f7b61af087f0700f35424e5602566fc0aaedc5056eede73325e28b6cb036975"
+        },
+        "PS4/UNIFORMS/AL/CWS/AWAY/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "440612af091fb6c8538cd54c95d997d137591d0c0e98c40e4e14646ec0455c86",
+            "pants-color": "336dcc915650203a13f31dc30bb8587076627fb4acbb911fb1ec7d4e6c686a4d",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "9624004b5330e4ce5cdc5a627f7c429eb225313ace5ddae4b6eb8dceb36b7169",
+            "stirrupsockslow-color": "9624004b5330e4ce5cdc5a627f7c429eb225313ace5ddae4b6eb8dceb36b7169"
+          },
+          "sha256": "e9683b1941a1e76ecdcda224434e9f38c284b4437693ce3c92c3b81a75d93cf6"
+        },
+        "PS4/UNIFORMS/AL/CWS/AWAY/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "be52d518e13439d40d2cc05216b1c71774fb70fa49be59f1e0d932576e7c6ee5",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "f4c5b11dad4ad5d9df305f3309544931b1d6fbd356296b1663321487bc36d769",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "8c5b3009c1049f5205a215f73a58f0b782c0ebb96f9675b57e01485bc81bc132",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "50c6e719a18d0c09d030de449f5ef34649f0d6d4ceb2d34c556044fb4e2a2763",
+            "numbers-color": "a3915e229ddf08f6c58a73850e6a5ced50aec9c0fc447b8a0208a3f1f46dae2c",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "6772fd616cf360356020571251c3c75c71cf54122403a23e6b786f77bef9e942",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "3a809d8e18835ffa49b0107df942c22d581abc3957d50c05ba1d46bb006e94c9",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "bb103b",
+            "0051af",
+            "bb103b",
+            "effaff",
+            "effaff",
+            "effaff",
+            "effaff",
+            "bb103b",
+            "bb103b",
+            "bb103b",
+            "0051af",
+            null,
+            "bb103b",
+            "0051af",
+            null,
+            "bb103b",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "bb103b",
+            "0051af",
+            "b5d7ef",
+            null
+          ],
+          "sha256": "f1c5df4b71229e1e2b08c3391e6de820edb6a7524413364a2c60db8df1fdbe68"
+        },
+        "PS4/UNIFORMS/AL/CWS/HOME/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "9b43b185af50c61fb2fd9dc87557e58779d4f862dcdafcf8051c1e9ca6007bf8",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "5c5b40d71e9e2567865f5a4c454f66fc2e62b13c76c4102ae54f896ec4709233",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "4c252e75b70e51ebaab688371d1bc02ab77045dfddfe6d4b248e987d12263fdf",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "49b8cb0df2a78cad3055049ece757f54fd44d74849308475a016252a9d5cb14d",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "bb007a2ffbb8a1f02fd28ae22623d20d8b73d4393e46608c43feace01590e27c",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "9caf7c0849272fc9e6307f05a1d6f07b75ff85447d2d12b01895ff10b3237039"
+        },
+        "PS4/UNIFORMS/AL/CWS/HOME/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "9d2f490f584a4d3670ddc3ccb56d6181a112850488914b86db07aae237b1849a",
+            "pants-color": "5050a75fd6ec8a1469a1ecdd4d4c213c44ff48f7af3aad636693bf6d1f1a7a6b",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "a2608c07cb098de609ec6ac96b27c0579672f068541647cc210324692fa05bcd",
+            "stirrupsockslow-color": "a2608c07cb098de609ec6ac96b27c0579672f068541647cc210324692fa05bcd"
+          },
+          "sha256": "37209b7c3c2841ae7dd4089b473b5a7849496da49b7baede0908fe670193f043"
+        },
+        "PS4/UNIFORMS/AL/CWS/HOME/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "ad001c5cdf7dc9d33221b9821278bc80090e6c66e1776fe61b09ec0b81d34406",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "f879a1b99464abfeb1fce7306861203eec63f5e7ac0e6191f69ef10d7ebc3bbd",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "e1bf79beb64bbb31a27978e9b7a39fa82329575d3ad5d35450cc3888fb0b7946",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "7fe4e837621548f8659fadde79d448bd65a412f2ed4a9373ffa57ac79f6f052a",
+            "numbers-color": "f281192d4d8902555e54ae32e0eea9e4925ad06c994c82039bdd0d5b473e9747",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "11bfdfb404be9b4d8e4bf557d6f6436c7c96a58574bf58835f7b98d000ce7e53",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "6dfdc08edc12aab8c6cd1c52d47443ae3b50e2d59798a623a2f0b4ed3dbd5e87",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "0051af",
+            "bb103b",
+            "effaff",
+            "bb103b",
+            "bb103b",
+            "bb103b",
+            "bb103b",
+            "effaff",
+            "0051af",
+            "0051af",
+            "bb103b",
+            null,
+            "0051af",
+            "bb103b",
+            null,
+            "0051af",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "0051af",
+            "bb103b",
+            "effaff",
+            null
+          ],
+          "sha256": "211389eac96da807fff88b20f9a4b535c382ac253e6a83ceda8f508d403e89f5"
+        }
+      },
+      "commit": "1e0b3bbc71acc53e6744217ce946fd15c6278fb6",
+      "ids": {
+        "AWAY": 56,
+        "HOME": 51
+      },
+      "name": "Puerto Rico"
+    },
+    "TPE": {
+      "archive": "64077d745a8c374d9f56a992bf66fdb37809868c51db8ad765e3fbde17baae44",
+      "banks": {
+        "PS4/UNIFORMS/AL/KC/AWAY/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "b7672ee6c5f8fae73747218a697ccfd7fb906c41bce86b79131cc0872e27c06c",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "c8769e061f99d5b66a5d0370e5ca5b0b3ad5b05021fcdd071105b2e2467c565a",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "f3ab79e72c76de42ff8b885ad5db455ddee31ad603c51a7a026c46ef1209f922",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "fb777ed47fbbba564ec9122ff2cc8bd0e96fa92e791c3ad0895e15583251a090",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "b93d71afec4d24f4232aa7b04661794ff0584af956babe99aa19d5d6921431d9",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "fe73fa32966c41d28c3cdec4a3960f2523dec5eaf9d1695f35bf46e6c2df2ec9"
+        },
+        "PS4/UNIFORMS/AL/KC/AWAY/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "028149f2a4e5534e6e73fb558e487961d31e0e1b31a93908a04184bb5024680b",
+            "pants-color": "e5c0bd4d1615115edbc94dfef5d97257b8d64597eb5004c5a92eb1432b924bf2",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "93f28e0f8bd1458cfed2213699aa07d9fe2052053f32a3bc1a7a3f925080f31b",
+            "stirrupsockslow-color": "93f28e0f8bd1458cfed2213699aa07d9fe2052053f32a3bc1a7a3f925080f31b"
+          },
+          "sha256": "f1c389d6b0114e07fff8a355a3ff1c1dd5f5e4a3a42638464a0121070d0d0bd5"
+        },
+        "PS4/UNIFORMS/AL/KC/AWAY/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "a1346136c7b3332f1836a05838e9693cd0704a2048f8b53dbbb4ec60bf949b0d",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "94b2f0fd2730b74513820c85b2aa38bcf805e013346a66f6cf9ac2ed0f84adb5",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "1edd83f5985ad1602f4dfdc5b1cbb3a515c28d71d22ffaa7422b9a34776005ab",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "930cf08c85146a58bd4aba6cdd4434a0fa53262df6e90d394212a08d3fda28ec",
+            "numbers-color": "265071dbf06879ccba7e57b6c8935974a36bebb33d2c084102dd8f8471c15cb1",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "e28077a5264d6cf19072be7b5b41fbed41f7700d840a5f88ae2e2a6da4372d99",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "5e4a0cd0fc6323907ee4277ad28b9fe052868cef4794f9c20a8c2eef58f96bf0",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "1a4097",
+            "1a4097",
+            "1a4097",
+            "e4f4ff",
+            "e4f4ff",
+            "e4f4ff",
+            "e4f4ff",
+            "fe3c5a",
+            "1a4097",
+            "1a4097",
+            "1a4097",
+            null,
+            "1a4097",
+            "1a4097",
+            null,
+            "1a4097",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "1a4097",
+            "1a4097",
+            "bacceb",
+            null
+          ],
+          "sha256": "3a0b6d877c4cabc4ed8a8d6168c6488c78f74e082a2880e6381ab3c6849b2c72"
+        },
+        "PS4/UNIFORMS/AL/KC/HOME/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "072408dbf2fa5517aa4fcb52b90068ba60e3279e22302d19ea07e897bf0ef32f",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "c8769e061f99d5b66a5d0370e5ca5b0b3ad5b05021fcdd071105b2e2467c565a",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "f3ab79e72c76de42ff8b885ad5db455ddee31ad603c51a7a026c46ef1209f922",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "fb777ed47fbbba564ec9122ff2cc8bd0e96fa92e791c3ad0895e15583251a090",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "b93d71afec4d24f4232aa7b04661794ff0584af956babe99aa19d5d6921431d9",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "b25379a3ea6818df0c1f98c620e46a06b94aeb70dbb1a40004cc2a2270ca30d4"
+        },
+        "PS4/UNIFORMS/AL/KC/HOME/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "028149f2a4e5534e6e73fb558e487961d31e0e1b31a93908a04184bb5024680b",
+            "pants-color": "049724c8da27a0dcf07346592d9c3f1616fdca2287a29fbabca63df08d336c35",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "93f28e0f8bd1458cfed2213699aa07d9fe2052053f32a3bc1a7a3f925080f31b",
+            "stirrupsockslow-color": "93f28e0f8bd1458cfed2213699aa07d9fe2052053f32a3bc1a7a3f925080f31b"
+          },
+          "sha256": "3297551186f0497aa365095ec9e5f49e9d6323291df54d43296ef3601a244e7e"
+        },
+        "PS4/UNIFORMS/AL/KC/HOME/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "a1346136c7b3332f1836a05838e9693cd0704a2048f8b53dbbb4ec60bf949b0d",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "2c3a17766616f6e786ccdaf24b01a01eec98b92e674940bb1275f67ed154ac8e",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "25f9a538f39e81f67f5acae51ec93bd928483dc7c5928456f4ad376897029fc3",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "930cf08c85146a58bd4aba6cdd4434a0fa53262df6e90d394212a08d3fda28ec",
+            "numbers-color": "0b1f156b0909c62bef1dbc24dc4f671a5d74d9efc6e4e74bf8a9a829ac3ad0c4",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "609133b3d3688fbd46508f8b42783a71abe22d34f2f5099328ddad8520ff102f",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "5e4a0cd0fc6323907ee4277ad28b9fe052868cef4794f9c20a8c2eef58f96bf0",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "1a4097",
+            "fe3c5a",
+            "e4f4ff",
+            "1a4097",
+            "1a4097",
+            "1a4097",
+            "1a4097",
+            "fe3c5a",
+            "1a4097",
+            "1a4097",
+            "fe3c5a",
+            null,
+            "1a4097",
+            "fe3c5a",
+            null,
+            "1a4097",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "1a4097",
+            "fe3c5a",
+            "e4f4ff",
+            null
+          ],
+          "sha256": "8e787d18dfcadac50a99b29b837340f45e06e8583d4377a1458647019b87c6fd"
+        }
+      },
+      "commit": "1e0b3bbc71acc53e6744217ce946fd15c6278fb6",
+      "ids": {
+        "AWAY": 86,
+        "HOME": 81
+      },
+      "name": "Chinese Taipei"
+    },
+    "USA": {
+      "archive": "d78132807c929e427da071264aec84bcc432c9196d6f4a99a665bc3f62db9216",
+      "banks": {
+        "PS4/UNIFORMS/AL/CLE/AWAY/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "5291d255e7d281495331c83b1d1552c51ca8e55874af7998b72c87b8f43fbc72",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "e001574a60f7fea5c9e3afef711356bd32f8a9ca1867329d3a61a8e651d35f49",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "0b32d71b841e0a9acd0252156525e4fb49840dc3e1b8146777a9e16d5436888b",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "5429f6a5d6b6e7d2e5614ec5914142242b57990dbbcaa66f69b7b3ca013b7361",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "721eaf24b069c58f45b0d5897cbeec9c4176d01ceabedc11f76d9c5f581d56b6",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "e15625b473003b869dbc067bed47f529544dbc2955663f52b900e0c0032b04f5"
+        },
+        "PS4/UNIFORMS/AL/CLE/AWAY/DECALS.TEX": {
+          "art": {
+            "sleeveadlogos-color": "51148e7eaaf7d77e4f767fb539255326a1db85664ccdc4f2051aca1423744383",
+            "sleeveadlogos-normal": "406b2e3689f6e9a92cba4d99e23c82909fe6a76c589e19d82821c605969de37b"
+          },
+          "sha256": "2b3e552310c3e6c50e9babd96dce1c295653fa733a2e1f02c9c72d447b77adcc"
+        },
+        "PS4/UNIFORMS/AL/CLE/AWAY/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "047fd08749e6256317eec52f9a74b16b94dc80f1d7dff75871605e559db717dd",
+            "pants-color": "6242bd2289962e0caa48bc1e7619755c32abfd9d879305ef8579a96930c3d598",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "4554af787c6a7e6f2e7bc6175f7657f8055d848b4590eaf07ecb4b0410e7fd61",
+            "stirrupsockslow-color": "4554af787c6a7e6f2e7bc6175f7657f8055d848b4590eaf07ecb4b0410e7fd61"
+          },
+          "sha256": "da45058881c23df140700ef4fc80c601db4b7c3f4cd31fc5b4fc5750a017418c"
+        },
+        "PS4/UNIFORMS/AL/CLE/AWAY/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "90a23b38bbfcaaf41c0f8c35329b1197b6bf985ae9881a04d9eb4cb7c77ba506",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "cccdeefbab554b34ef5b004ef6ae57203c336cbd053fb02d3208b514723a393c",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "ce48eb0f0d9c8d6ec6106c9086ecae7fd06451a173d547a8ff776951b46d7b98",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "1f136f3bdee5c363dc1b82d3f15523c72af235ab18531a872b0c25429152c123",
+            "numbers-color": "27a0aa3f6748a4b26441e6c694f7e628220aaa64e6b3054a5dcd37669104450d",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "150c529831d903506a2466e801c576a1a1c39aae66d748628723968f554a60ca",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "fb7132ece1209a443148b21e698d62597d76d6537fe71481700c12969169b99b",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "102e49",
+            "cb374c",
+            "102e49",
+            "f7efe1",
+            "f7efe1",
+            "f7efe1",
+            "f7efe1",
+            "cb374c",
+            "102e49",
+            "102e49",
+            "cb374c",
+            null,
+            "102e49",
+            "cb374c",
+            null,
+            "102e49",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "102e49",
+            "cb374c",
+            "b4c3cd",
+            null
+          ],
+          "sha256": "a2359990b59a58ab364236b713841552e0972c264a99e751b5acef861fba09c0"
+        },
+        "PS4/UNIFORMS/AL/CLE/HOME/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "5291d255e7d281495331c83b1d1552c51ca8e55874af7998b72c87b8f43fbc72",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "e001574a60f7fea5c9e3afef711356bd32f8a9ca1867329d3a61a8e651d35f49",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "0b32d71b841e0a9acd0252156525e4fb49840dc3e1b8146777a9e16d5436888b",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "5429f6a5d6b6e7d2e5614ec5914142242b57990dbbcaa66f69b7b3ca013b7361",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "721eaf24b069c58f45b0d5897cbeec9c4176d01ceabedc11f76d9c5f581d56b6",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "4c491b204d4d5ab73ddc2becbacd10e9c4b21ef9f2bc32d283617ecb85ca5ec4"
+        },
+        "PS4/UNIFORMS/AL/CLE/HOME/DECALS.TEX": {
+          "art": {
+            "sleeveadlogos-color": "51148e7eaaf7d77e4f767fb539255326a1db85664ccdc4f2051aca1423744383",
+            "sleeveadlogos-normal": "406b2e3689f6e9a92cba4d99e23c82909fe6a76c589e19d82821c605969de37b"
+          },
+          "sha256": "bb081a994d4b3ba90551242d23edf8159c477cf8031180aad61e2ad34f8a84b3"
+        },
+        "PS4/UNIFORMS/AL/CLE/HOME/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "047fd08749e6256317eec52f9a74b16b94dc80f1d7dff75871605e559db717dd",
+            "pants-color": "dc338f67c5c2b9b8892deb1c98f7441d26db85934bbaeadbbf64340684065a07",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "4554af787c6a7e6f2e7bc6175f7657f8055d848b4590eaf07ecb4b0410e7fd61",
+            "stirrupsockslow-color": "4554af787c6a7e6f2e7bc6175f7657f8055d848b4590eaf07ecb4b0410e7fd61"
+          },
+          "sha256": "97eb96586a32099c57ee9fe3936b5d3177bcd0254932b2659f74044b178b29dc"
+        },
+        "PS4/UNIFORMS/AL/CLE/HOME/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "90a23b38bbfcaaf41c0f8c35329b1197b6bf985ae9881a04d9eb4cb7c77ba506",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "3451cf6904245407b25e2e8ec2c23b955def8df3e8336e5297ee853a47fecadd",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "52bf08e48756e310dc3ad162e8fef4da49d56d1d9a0a6983742b6f46d358c54a",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "1f136f3bdee5c363dc1b82d3f15523c72af235ab18531a872b0c25429152c123",
+            "numbers-color": "61b8953c2a0e4600ef059028484b0dc59b214676d025461eaf8d10ab8bf85f10",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "e3d07a840dfec13cba0c6dd2eecf9211d24506e293ef188e678ae6e54d7d138b",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "fb7132ece1209a443148b21e698d62597d76d6537fe71481700c12969169b99b",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "102e49",
+            "cb374c",
+            "f7efe1",
+            "102e49",
+            "102e49",
+            "102e49",
+            "102e49",
+            "cb374c",
+            "102e49",
+            "102e49",
+            "cb374c",
+            null,
+            "102e49",
+            "cb374c",
+            null,
+            "102e49",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "102e49",
+            "cb374c",
+            "f7efe1",
+            null
+          ],
+          "sha256": "51700cba8df90ce476b711588f268eecc59228365420fb42b6be108c56488cec"
+        }
+      },
+      "commit": "1e0b3bbc71acc53e6744217ce946fd15c6278fb6",
+      "ids": {
+        "AWAY": 66,
+        "HOME": 61
+      },
+      "name": "USA"
+    },
+    "VEN": {
+      "archive": "9f1c97fe1c0d3f25788465de2a5ab432e68d2551a03e772555c5c02f10b159b8",
+      "banks": {
+        "PS4/UNIFORMS/AL/TB/AWAY/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "372e8d6579c88f831f97d080c939c23ee8b3503089118c0d369cb10fa8580db1",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "9898d60c551bb8c94208d3a9832e5abfd4c0556fe696073d6ec007ed3b07dc02",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "e55d37e18bf69665dd51f7b0f7de540f21caf2c66a25553d79b7b7bacaf7a353",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "5085a92b593081a93fe927829238f5121851a796fbea98d7e7d413b9ec8d096e",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "f17ec423cdbf627191abf6b19108b7927c24609a91baebe4346c80556ac3cdae",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "19d4213a6ac4c7e7fa07c2e28aefe9a432366352de66702ad0bebcab98f3e200"
+        },
+        "PS4/UNIFORMS/AL/TB/AWAY/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "96d9c92dfb61e990584ee9962fd0b2c25bbc3e0972a1f7588fbf8dd29831f54e",
+            "pants-color": "ae8778750b07ee609734ead9d9104834540233e20deacfe80b52899ab523457f",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "51bc0a8091112ba530df2a8bd7df3ee0207dbe0369f4906d974c95d3ca5c804d",
+            "stirrupsockslow-color": "51bc0a8091112ba530df2a8bd7df3ee0207dbe0369f4906d974c95d3ca5c804d"
+          },
+          "sha256": "9fac3db8f786ace56bffb317ba2182e5392eb5565b643a2aa3c7ad284568f0e2"
+        },
+        "PS4/UNIFORMS/AL/TB/AWAY/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "1fa7fc00afe95553f16ca5b9986381f58669d459ee3a9037e42e2b853bc18169",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "aca426a589bf89d1f86448abcccde4107fa9d3d06b01a2a2b1e6867ab6945c35",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "aa65a4ec059b6a1551afc74b41294ffed93ecacb61421c3a92eba1337f299447",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "2871c8837fe55319ceaeefabe7f49b258d1f0cc28e0d70250b4e87374f5a7784",
+            "numbers-color": "a58a23c84496fbd6814860825900a8dd5789a5da75111ce51592a51905f02ea0",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "2914c3f4c8435c5d22d512c3ceac8804050cf402c9b1dac56dabb8be024b1582",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "049c674e10c231fd280ee2cd1d1dd6cb9a6c34d0e51b8e199514042832dbd53d",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "163781",
+            "ffce37",
+            "163781",
+            "ffce37",
+            "ffce37",
+            "ffce37",
+            "ffce37",
+            "cf153c",
+            "163781",
+            "163781",
+            "ffce37",
+            null,
+            "163781",
+            "ffce37",
+            null,
+            "163781",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "163781",
+            "ffce37",
+            "c1cdea",
+            null
+          ],
+          "sha256": "034b627e521bccc1b0589a7e1403efee221aab77c59771fb26961d9637672d81"
+        },
+        "PS4/UNIFORMS/AL/TB/HOME/CAPHELMET.TEX": {
+          "art": {
+            "cap-color": "aaeabdf1290d4394de3be47ec22f0b287bf21ed41a94cf6b7e0cf77c9b1a6958",
+            "cap-normal": "fd54a135504c3e3277791bf6634bc9bd45789b3f45c29db34ab1214d7a3bc632",
+            "helmet-color": "9898d60c551bb8c94208d3a9832e5abfd4c0556fe696073d6ec007ed3b07dc02",
+            "helmet-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetletters-color": "e55d37e18bf69665dd51f7b0f7de540f21caf2c66a25553d79b7b7bacaf7a353",
+            "helmetletters-normal": "c8ca25d5fe996aa2ec9c8c4d4952fc14d399c5504f2eb2db29c401e7745b67d3",
+            "helmetnew-color": "5085a92b593081a93fe927829238f5121851a796fbea98d7e7d413b9ec8d096e",
+            "helmetnew-roughness": "295636374c5d1f60e8cd28194542c37ed31423664318498cd4637fd2fad79771",
+            "helmetnumbers-color": "f17ec423cdbf627191abf6b19108b7927c24609a91baebe4346c80556ac3cdae",
+            "helmetnumbers-normal": "29e89c3b5a0358cdacf7d14861746aa5b89c990b4a5dd5654ce6b605974641a7"
+          },
+          "sha256": "2a6d4f7da881337758ef44e9b39d7f2ec964a28c756a365a528b213982d07265"
+        },
+        "PS4/UNIFORMS/AL/TB/HOME/PANTS.TEX": {
+          "art": {
+            "highsocks-color": "7bcd622b39f739654bb280a7a368129ba7c515fc7727a18ade7badafcc854e8b",
+            "pants-color": "6bdacae2a189652f98c99a22ab7ef76b5e89dd1336a637d5aa73ea297fd0a43b",
+            "pants-normal": "19d9d1dd76689ed2b45f9f778c72493ca3452b4b422e027f5ae7f8c900b83c16",
+            "stirrupsocks-color": "ec1166f78d49227d73de364fd054aae8ef157964d780a34978dd3b853cba50f2",
+            "stirrupsockslow-color": "ec1166f78d49227d73de364fd054aae8ef157964d780a34978dd3b853cba50f2"
+          },
+          "sha256": "92b9f421e8fbb7a095bc740c07fd68e229627ba968385ed1f87149cba488da74"
+        },
+        "PS4/UNIFORMS/AL/TB/HOME/UNIFORM.TEX": {
+          "art": {
+            "jacket-color": "1fa7fc00afe95553f16ca5b9986381f58669d459ee3a9037e42e2b853bc18169",
+            "jacket-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "jersey-color": "0da0b6b07559c14424c521b559406897a44b47641c46651e97c883e577878aaa",
+            "jersey-normal": "985f5bd240fb7872f312874fb59adbea0e2e7e3de274139cd6420280fbc32397",
+            "letters-color": "594c7ce2336c58e7a46ab871f381b2a05e5e643bd07a1eb06460411277a218c0",
+            "letters-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "longsleeves-color": "2871c8837fe55319ceaeefabe7f49b258d1f0cc28e0d70250b4e87374f5a7784",
+            "numbers-color": "4cc83646748ddb60be10c6da2e40c26ca0ebc2dbf3a78c761f14ad4f8c8f563c",
+            "numbers-normal": "d23e8765f4bd0be47fc3e8cecdd997464a0a5d087ec59e3c1af7c3518c355963",
+            "sleeves-color": "6790642bbae011464d0b120466e16925b4515f32778c31a637f9712372925220",
+            "sleeves-normal": "2f79ed8a50d7f3be3afa861ff8058900b1cf499c106ae4455952ed1992a88fd0",
+            "tshirt-color": "049c674e10c231fd280ee2cd1d1dd6cb9a6c34d0e51b8e199514042832dbd53d",
+            "tshirt-normal": "33f890f98f55c12e6adffa44581a649e38bba904c5e0f0ea88b4fb8bc41df2f1"
+          },
+          "palette": [
+            "163781",
+            "163781",
+            "ffce37",
+            "163781",
+            "163781",
+            "163781",
+            "163781",
+            "cf153c",
+            "163781",
+            "163781",
+            "163781",
+            null,
+            "163781",
+            "163781",
+            null,
+            "163781",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "163781",
+            "163781",
+            "fff9ee",
+            null
+          ],
+          "sha256": "a001939c5505de013a1027551dd2e68632529593af52e2bd3053713a23aa5a04"
+        }
+      },
+      "commit": "1e0b3bbc71acc53e6744217ce946fd15c6278fb6",
+      "ids": {
+        "AWAY": 36,
+        "HOME": 31
+      },
+      "name": "Venezuela"
+    }
+  }
+}

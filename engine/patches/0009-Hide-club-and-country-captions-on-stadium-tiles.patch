@@ -1,0 +1,55 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ChronoRixun <174843372+ChronoRixun@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 00:09:49 -0600
+Subject: [PATCH 09/11] Hide club and country captions on stadium tiles
+
+---
+ src/runtime_edition.c | 4 ++++
+ tests/test_edition.c  | 6 ++++--
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/src/runtime_edition.c b/src/runtime_edition.c
+index d746783..4b464f1 100644
+--- a/src/runtime_edition.c
++++ b/src/runtime_edition.c
+@@ -21,6 +21,10 @@ static const struct {
+     unsigned asset, offset, length;
+     const char *before, *after;
+ } presentation[]={
++    /* StadiumSelect switches between a single park name and a two-line club
++     * caption. Hide only the city/name group in each tile style. */
++    {UI_FRONTEND,0x57456b,1,"\xff","\0"}, {UI_FRONTEND,0x57490b,1,"\xff","\0"},
++    {UI_FRONTEND,0x574c4b,1,"\xff","\0"},
+     /* PresIntroMatchup uses separate record widgets in both broadcast layouts. */
+     {UI_BROADCAST1,0x2909b,1,"\xff","\0"}, {UI_BROADCAST1,0x294a3,1,"\xff","\0"},
+     {UI_BROADCAST2,0x2094b,1,"\xff","\0"}, {UI_BROADCAST2,0x20db3,1,"\xff","\0"},
+diff --git a/tests/test_edition.c b/tests/test_edition.c
+index 0bea91a..e09aa2d 100644
+--- a/tests/test_edition.c
++++ b/tests/test_edition.c
+@@ -24,7 +24,8 @@ static const struct { unsigned file,offset; } broadcast[]={
+ };
+ static unsigned char loading[EDITION_LOADING_SIZE], saved_loading[EDITION_LOADING_SIZE];
+ static const unsigned records[]={0x15171,0x152bd};
+-static const unsigned opacity[]={0x1b457b,0x1b4c03,0x5c152b,0x20d15b,0x20f313,0x20ce33,0x20efeb,0x213bd2,0x213c72,0x213d42,0x213d72};
++static const unsigned opacity[]={0x57456b,0x57490b,0x574c4b,
++    0x1b457b,0x1b4c03,0x5c152b,0x20d15b,0x20f313,0x20ce33,0x20efeb,0x213bd2,0x213c72,0x213d42,0x213d72};
+ static const struct { unsigned file, offset; uint64_t before, after; } pointers[]={
+     {UI_LANGUAGE,0x19e40,0xe3ee1,0xe36fa},
+     {UI_LANGUAGE,0xfd8,0xbf3f1,0xe3649},
+@@ -288,6 +289,7 @@ int main(int argc,char **argv) {
+     memcpy(menu,original,EDITION_FRONTEND_SIZE);
+     setting("BB_EDITION","");
+     assert(apply(hash)==0 && !memcmp(image,stock,IMAGE_BYTES));
++    check_ui();
+     setting("BB_EDITION","unknown");
+     assert(apply(hash)==0 && !memcmp(image,stock,IMAGE_BYTES));
+     setting("BB_EDITION","intl-classic");
+@@ -357,6 +359,6 @@ int main(int argc,char **argv) {
+     memcpy(image,stock,IMAGE_BYTES);
+     setting("BB_EDITION_TEAMS","3"); exercise(16);
+     free(original); free(menu); free(stock);
+-    printf("Edition: 27 code sites, 32 menu events, 24 presentation sites, refusal, defaults and guest thunks passed (%s)\n",argc>1?"1.00":"synthetic");
++    printf("Edition: 27 code sites, 32 menu events, 27 presentation sites, refusal, defaults and guest thunks passed (%s)\n",argc>1?"1.00":"synthetic");
+     return 0;
+ }

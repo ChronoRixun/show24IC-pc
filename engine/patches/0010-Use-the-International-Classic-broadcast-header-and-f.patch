@@ -1,0 +1,116 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ChronoRixun <174843372+ChronoRixun@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 00:43:15 -0600
+Subject: [PATCH 10/11] Use the International Classic broadcast header and fit
+ long country names
+
+---
+ src/runtime_edition.c | 10 +++++++++-
+ tests/test_edition.c  | 25 +++++++++++++++++++++++--
+ 2 files changed, 32 insertions(+), 3 deletions(-)
+
+diff --git a/src/runtime_edition.c b/src/runtime_edition.c
+index 4b464f1..d053c81 100644
+--- a/src/runtime_edition.c
++++ b/src/runtime_edition.c
+@@ -21,6 +21,12 @@ static const struct {
+     unsigned asset, offset, length;
+     const char *before, *after;
+ } presentation[]={
++    /* PresIntroMatchup: allow the home and away names to shrink to fit.
++     * Keep the normal sizes and alignment for shorter names. */
++    {UI_BROADCAST1,0x2914e,2,"\x80\x01","\x20\x01"},
++    {UI_BROADCAST1,0x29556,2,"\x80\x01","\x20\x01"},
++    {UI_BROADCAST2,0x20ba6,2,"\xe0\x01","\x40\x01"},
++    {UI_BROADCAST2,0x2100e,2,"\xe0\x01","\x40\x01"},
+     /* StadiumSelect switches between a single park name and a two-line club
+      * caption. Hide only the city/name group in each tile style. */
+     {UI_FRONTEND,0x57456b,1,"\xff","\0"}, {UI_FRONTEND,0x57490b,1,"\xff","\0"},
+@@ -83,7 +89,7 @@ static int enabled(void) {
+ 
+ typedef struct {
+     uint32_t offset, length;
+-    unsigned char original[14], replacement[14];
++    unsigned char original[22], replacement[22];
+ } Edit;
+ 
+ static int relative(unsigned char *operand, const unsigned char *target) {
+@@ -128,6 +134,8 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+     const char *teams=getenv("BB_EDITION_TEAMS");
+     const unsigned char n=teams && !strcmp(teams,"2") ? 2 : 16;
+     Edit edits[]={
++        /* Same length including NUL. Both broadcast header branches use this literal. */
++        {0x2188e44,22,"MAJOR LEAGUE BASEBALL","INTERNATIONAL CLASSIC"},
+         /* BootFlowConfig builds IDs 0..29, then sorts them by name. Only sort the
+          * allowed prefix. The cursor at +0xc6 indexes that array at +0xa8. */
+         {0x1e6d4af,5,{0xbe,30,0,0,0},{0xbe,n,0,0,0}},
+diff --git a/tests/test_edition.c b/tests/test_edition.c
+index e09aa2d..5bb7e5b 100644
+--- a/tests/test_edition.c
++++ b/tests/test_edition.c
+@@ -23,6 +23,10 @@ static const struct { unsigned file,offset; } broadcast[]={
+     {UI_BROADCAST2,0x2094b},{UI_BROADCAST2,0x20db3}
+ };
+ static unsigned char loading[EDITION_LOADING_SIZE], saved_loading[EDITION_LOADING_SIZE];
++static const struct { unsigned file,offset; uint16_t before,after; } caption_sizes[]={
++    {UI_BROADCAST1,0x2914e,24*16,18*16}, {UI_BROADCAST1,0x29556,24*16,18*16},
++    {UI_BROADCAST2,0x20ba6,30*16,20*16}, {UI_BROADCAST2,0x2100e,30*16,20*16}
++};
+ static const unsigned records[]={0x15171,0x152bd};
+ static const unsigned opacity[]={0x57456b,0x57490b,0x574c4b,
+     0x1b457b,0x1b4c03,0x5c152b,0x20d15b,0x20f313,0x20ce33,0x20efeb,0x213bd2,0x213c72,0x213d42,0x213d72};
+@@ -75,7 +79,8 @@ static const struct { unsigned at; const char *bytes; size_t len; } sites[]={
+     SITE(0x1e6c560,"\x48\x83\xf8\x1e\x75\xea\xb0\x1e\xeb\x06"),
+     SITE(0x1e6cc88,"\x48\x83\xf8\x1d"), SITE(0x1e6d577,"\x48\x83\xf8\x1d"),
+     SITE(0x19da82b,"\x48\x89\x06\xb0\x01\xb1\x01\xc3"),
+-    SITE(0x19da86b,"\x48\x89\x06\xb0\x01\xb1\x01\xc3")
++    SITE(0x19da86b,"\x48\x89\x06\xb0\x01\xb1\x01\xc3"),
++    SITE(0x2188e44,"MAJOR LEAGUE BASEBALL\0")
+ };
+ static void setting(const char *key,const char *value) {
+ #ifdef _WIN32
+@@ -101,6 +106,12 @@ static Guest target(unsigned at) {
+ }
+ static void exercise(int n) {
+     assert(apply(hash)==n);
++    assert(!memcmp(image+0x2188e44,"INTERNATIONAL CLASSIC",22));
++    for (size_t i=0;i<sizeof(caption_sizes)/sizeof(*caption_sizes);++i) {
++        unsigned char *field=ui[caption_sizes[i].file].data+caption_sizes[i].offset;
++        assert(!memcmp(field,&caption_sizes[i].after,2));
++        memcpy(field,&caption_sizes[i].before,2);
++    }
+     for (size_t i=0;i<sizeof(broadcast)/sizeof(*broadcast);++i) {
+         unsigned char *alpha=ui[broadcast[i].file].data+broadcast[i].offset;
+         assert(*alpha==0);
+@@ -264,6 +275,8 @@ int main(int argc,char **argv) {
+         load_asset(UI_BROADCAST1,argv[6]);
+         load_asset(UI_BROADCAST2,argv[7]);
+     } else {
++        for (size_t i=0;i<sizeof(caption_sizes)/sizeof(*caption_sizes);++i)
++            memcpy(ui[caption_sizes[i].file].data+caption_sizes[i].offset,&caption_sizes[i].before,2);
+         for (size_t i=0;i<sizeof(broadcast)/sizeof(*broadcast);++i)
+             ui[broadcast[i].file].data[broadcast[i].offset]=0xff;
+     }
+@@ -342,6 +355,14 @@ int main(int argc,char **argv) {
+         check_ui();
+         assert(!memcmp(image,stock,IMAGE_BYTES));
+     }
++    for (size_t i=0;i<sizeof(caption_sizes)/sizeof(*caption_sizes);++i) {
++        unsigned char *field=ui[caption_sizes[i].file].data+caption_sizes[i].offset;
++        field[0]^=1;
++        assert(apply(hash)==-1);
++        field[0]^=1;
++        check_ui();
++        assert(!memcmp(image,stock,IMAGE_BYTES));
++    }
+     language[0xbf3f1+21]^=1;
+     assert(apply(hash)==-1);
+     language[0xbf3f1+21]^=1;
+@@ -359,6 +380,6 @@ int main(int argc,char **argv) {
+     memcpy(image,stock,IMAGE_BYTES);
+     setting("BB_EDITION_TEAMS","3"); exercise(16);
+     free(original); free(menu); free(stock);
+-    printf("Edition: 27 code sites, 32 menu events, 27 presentation sites, refusal, defaults and guest thunks passed (%s)\n",argc>1?"1.00":"synthetic");
++    printf("Edition: 28 image sites, 32 menu events, 31 presentation sites, refusal, defaults and guest thunks passed (%s)\n",argc>1?"1.00":"synthetic");
+     return 0;
+ }

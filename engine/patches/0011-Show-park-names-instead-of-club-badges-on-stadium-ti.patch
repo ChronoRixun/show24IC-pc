@@ -1,0 +1,117 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ChronoRixun <174843372+ChronoRixun@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 01:15:56 -0600
+Subject: [PATCH 11/11] Show park names instead of club badges on stadium tiles
+
+---
+ src/runtime_edition.c | 16 ++++++++++++----
+ tests/test_edition.c  | 19 ++++++++++++++++---
+ 2 files changed, 28 insertions(+), 7 deletions(-)
+
+diff --git a/src/runtime_edition.c b/src/runtime_edition.c
+index d053c81..0d397ce 100644
+--- a/src/runtime_edition.c
++++ b/src/runtime_edition.c
+@@ -27,10 +27,13 @@ static const struct {
+     {UI_BROADCAST1,0x29556,2,"\x80\x01","\x20\x01"},
+     {UI_BROADCAST2,0x20ba6,2,"\xe0\x01","\x40\x01"},
+     {UI_BROADCAST2,0x2100e,2,"\xe0\x01","\x40\x01"},
+-    /* StadiumSelect switches between a single park name and a two-line club
+-     * caption. Hide only the city/name group in each tile style. */
+-    {UI_FRONTEND,0x57456b,1,"\xff","\0"}, {UI_FRONTEND,0x57490b,1,"\xff","\0"},
+-    {UI_FRONTEND,0x574c4b,1,"\xff","\0"},
++    /* Use the existing constant-zero expression (+0x7650 in StadiumSelect)
++     * instead of IS_TEAM_STADIUM for all three caption switches. This picks
++     * the wrapping venue label. The small logo is separate from the park art. */
++    {UI_FRONTEND,0x5743b0,8,"\xf0\x77\0\0\0\0\0\0","\x50\x76\0\0\0\0\0\0"},
++    {UI_FRONTEND,0x574750,8,"\x10\x78\0\0\0\0\0\0","\x50\x76\0\0\0\0\0\0"},
++    {UI_FRONTEND,0x574a90,8,"\x00\x78\0\0\0\0\0\0","\x50\x76\0\0\0\0\0\0"},
++    {UI_FRONTEND,0x574143,1,"\xff","\0"},
+     /* PresIntroMatchup uses separate record widgets in both broadcast layouts. */
+     {UI_BROADCAST1,0x2909b,1,"\xff","\0"}, {UI_BROADCAST1,0x294a3,1,"\xff","\0"},
+     {UI_BROADCAST2,0x2094b,1,"\xff","\0"}, {UI_BROADCAST2,0x20db3,1,"\xff","\0"},
+@@ -134,6 +137,11 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+     const char *teams=getenv("BB_EDITION_TEAMS");
+     const unsigned char n=teams && !strcmp(teams,"2") ? 2 : 16;
+     Edit edits[]={
++        /* Both team-park paths copy the park at 0x77fe80 and then replace its
++         * name with the club nickname via 0x77ff60. Keep the original name.
++         * Leave the separate sort city, park ID and selected park art alone. */
++        {0x4f7b24,5,{0xe8,0x37,0x84,0x28,0},{0x90,0x90,0x90,0x90,0x90}},
++        {0x4f7bfa,5,{0xe8,0x61,0x83,0x28,0},{0x90,0x90,0x90,0x90,0x90}},
+         /* Same length including NUL. Both broadcast header branches use this literal. */
+         {0x2188e44,22,"MAJOR LEAGUE BASEBALL","INTERNATIONAL CLASSIC"},
+         /* BootFlowConfig builds IDs 0..29, then sorts them by name. Only sort the
+diff --git a/tests/test_edition.c b/tests/test_edition.c
+index 5bb7e5b..50d64d8 100644
+--- a/tests/test_edition.c
++++ b/tests/test_edition.c
+@@ -28,9 +28,12 @@ static const struct { unsigned file,offset; uint16_t before,after; } caption_siz
+     {UI_BROADCAST2,0x20ba6,30*16,20*16}, {UI_BROADCAST2,0x2100e,30*16,20*16}
+ };
+ static const unsigned records[]={0x15171,0x152bd};
+-static const unsigned opacity[]={0x57456b,0x57490b,0x574c4b,
++static const unsigned opacity[]={0x574143,
+     0x1b457b,0x1b4c03,0x5c152b,0x20d15b,0x20f313,0x20ce33,0x20efeb,0x213bd2,0x213c72,0x213d42,0x213d72};
+ static const struct { unsigned file, offset; uint64_t before, after; } pointers[]={
++    {UI_FRONTEND,0x5743b0,0x77f0,0x7650},
++    {UI_FRONTEND,0x574750,0x7810,0x7650},
++    {UI_FRONTEND,0x574a90,0x7800,0x7650},
+     {UI_LANGUAGE,0x19e40,0xe3ee1,0xe36fa},
+     {UI_LANGUAGE,0xfd8,0xbf3f1,0xe3649},
+     {UI_LANGUAGE,0x23fb0,0xe36fa,0xbf3f1},
+@@ -80,6 +83,7 @@ static const struct { unsigned at; const char *bytes; size_t len; } sites[]={
+     SITE(0x1e6cc88,"\x48\x83\xf8\x1d"), SITE(0x1e6d577,"\x48\x83\xf8\x1d"),
+     SITE(0x19da82b,"\x48\x89\x06\xb0\x01\xb1\x01\xc3"),
+     SITE(0x19da86b,"\x48\x89\x06\xb0\x01\xb1\x01\xc3"),
++    SITE(0x4f7b24,"\xe8\x37\x84\x28\0"), SITE(0x4f7bfa,"\xe8\x61\x83\x28\0"),
+     SITE(0x2188e44,"MAJOR LEAGUE BASEBALL\0")
+ };
+ static void setting(const char *key,const char *value) {
+@@ -106,6 +110,8 @@ static Guest target(unsigned at) {
+ }
+ static void exercise(int n) {
+     assert(apply(hash)==n);
++    assert(!memcmp(image+0x4f7b24,"\x90\x90\x90\x90\x90",5));
++    assert(!memcmp(image+0x4f7bfa,"\x90\x90\x90\x90\x90",5));
+     assert(!memcmp(image+0x2188e44,"INTERNATIONAL CLASSIC",22));
+     for (size_t i=0;i<sizeof(caption_sizes)/sizeof(*caption_sizes);++i) {
+         unsigned char *field=ui[caption_sizes[i].file].data+caption_sizes[i].offset;
+@@ -244,6 +250,9 @@ int main(int argc,char **argv) {
+         fclose(ui);
+         runtime_sha256_bytes(original,EDITION_FRONTEND_SIZE,actual);
+         assert(!strcmp(actual,menu_hash));
++        /* All three switches must resolve to the same constant-zero program. */
++        assert(!memcmp(original+0x573770+0x7650,"\x78\x78\0\0\0\0\0\0\x03\0\0\0",12));
++        assert(!memcmp(original+0x57afe8,"\x5d\0\0\x80\0\0\0\0\x5b\0\0\x80",12));
+     } else {
+         for (size_t i=0;i<sizeof(counts)/sizeof(*counts);++i) original[counts[i]]=2;
+         original[0x543492]=original[0x543a7a]=original[0x5441fa]=3;
+@@ -251,6 +260,9 @@ int main(int argc,char **argv) {
+         original[0x54440a]=7;
+         original[0x4be3ca]=original[0x4be4a2]=original[0x4be57a]=1;
+         original[0x4be8da]=4; original[0x4be9fa]=3;
++        for (size_t i=0;i<sizeof(pointers)/sizeof(*pointers);++i)
++            if (pointers[i].file==UI_FRONTEND)
++                memcpy(original+pointers[i].offset,&pointers[i].before,8);
+         original[0x54377a]=original[0x543cba]=3; /* Practice, Classic */
+     }
+     ui[UI_FRONTEND].data=menu;
+@@ -294,7 +306,8 @@ int main(int argc,char **argv) {
+         assert(!help[0x4048] && !strcmp((char *)help+0x102c8,"^b18^ Change Grip/Order"));
+     } else {
+         for (size_t i=0;i<sizeof(pointers)/sizeof(*pointers);++i)
+-            memcpy(ui[pointers[i].file].data+pointers[i].offset,&pointers[i].before,8);
++            if (pointers[i].file!=UI_FRONTEND)
++                memcpy(ui[pointers[i].file].data+pointers[i].offset,&pointers[i].before,8);
+         memcpy(language+0xbf3f1,"CHALLENGE OF THE WEEK",22);
+     }
+     memcpy(saved_language,language,sizeof(language));
+@@ -380,6 +393,6 @@ int main(int argc,char **argv) {
+     memcpy(image,stock,IMAGE_BYTES);
+     setting("BB_EDITION_TEAMS","3"); exercise(16);
+     free(original); free(menu); free(stock);
+-    printf("Edition: 28 image sites, 32 menu events, 31 presentation sites, refusal, defaults and guest thunks passed (%s)\n",argc>1?"1.00":"synthetic");
++    printf("Edition: 30 image sites, 32 menu events, 32 presentation sites, refusal, defaults and guest thunks passed (%s)\n",argc>1?"1.00":"synthetic");
+     return 0;
+ }

@@ -43,7 +43,12 @@ class TextureTests(unittest.TestCase):
 
     def test_manifest(self):
         manifest = json.loads((ART / "manifest.json").read_text())
-        self.assertEqual(len(manifest), 149)
+        self.assertEqual(len(manifest), 152)
+        self.assertEqual({name for name in manifest if name.startswith("menu_")},
+                         {f"menu_shield_nyy_{w}.bc7" for w in (32, 256, 512)})
+        for w in (32, 256, 512):
+            key = f"shield_nyy_{w}.bc7"
+            self.assertNotEqual(manifest[key], manifest["menu_" + key])
         for name, digest in manifest.items():
             data = (ART / name).read_bytes()
             self.assertEqual(hashlib.sha256(data).hexdigest(), digest)
@@ -103,7 +108,7 @@ class DiscTests(unittest.TestCase):
                                    ignore=shutil.ignore_patterns("__pycache__"))
             self.assertEqual({p.name for p in copy.iterdir()}, {
                 "build_overlay.py", "players.py", "ovr.py", "rosterpack.py", "texbank.py",
-                "recipe.json", "rosters-r2.json", "birthplaces.json", ".gitattributes", "art"})
+                "recipe.json", "rosters-r2.json", "birthplaces.json", ".gitattributes", "art", "uniforms"})
             cwd = Path(tmp) / "launcher"
             cwd.mkdir()
             result = subprocess.run([sys.executable, "-I", "-B", str(copy / "build_overlay.py"),
@@ -113,7 +118,7 @@ class DiscTests(unittest.TestCase):
             self.assertEqual((a / "pack.json").read_bytes(), (b / "pack.json").read_bytes())
             pack = json.loads((a / "pack.json").read_bytes())
             self.assertEqual(set(pack), {"edition", "revision", "base", "files"})
-            self.assertEqual(pack["revision"], "r7")
+            self.assertEqual(pack["revision"], "r8")
             self.assertEqual(pack["edition"], "intl-classic")
             paths = sorted(json.loads((ART.parent / "recipe.json").read_bytes())["base"])
             self.assertEqual(len(paths), 40)
@@ -121,8 +126,17 @@ class DiscTests(unittest.TestCase):
             self.assertEqual({p for p in paths if p.startswith("PS4/UI/GAME/")},
                              {f"PS4/UI/GAME/{name}.TEX{suffix}" for name in broadcast
                               for suffix in ("", "_SMALL")})
+            teams = json.loads((RUNTIME / "uniforms/teams/manifest.json").read_bytes())
+            uniform_paths = set(teams["base"])
+            for team in teams["teams"].values():
+                uniform_paths.update(team["banks"])
+            self.assertEqual(len(uniform_paths), 114)
+            combined = sorted(set(paths) | uniform_paths)
+            self.assertEqual(len(combined), 154)
             for key in ("files", "base"):
-                self.assertEqual([x["path"] for x in pack[key]], paths)
+                self.assertEqual([x["path"] for x in pack[key]], combined)
+            for item in pack["base"]:
+                self.assertEqual(item["sha256"], overlay.sha256((GAME / item["path"]).read_bytes()))
             counts = {"main": 0, "small": 0}
             art = overlay.load_art()
             for item in pack["files"]:
@@ -131,6 +145,8 @@ class DiscTests(unittest.TestCase):
                 self.assertEqual(data, (b / "files" / path).read_bytes())
                 self.assertEqual(len(data), item["size"])
                 self.assertEqual(overlay.sha256(data), item["sha256"])
+                if path in uniform_paths:
+                    continue  # Surface-level checks are in test_teams.
                 if path == overlay.ROSTERS:
                     self.assertIn(b"Cuba\0", data)
                     self.assertIn(b"Japan\0", data)
@@ -142,7 +158,11 @@ class DiscTests(unittest.TestCase):
                 parent = path[:-6] if small else path
                 original = (GAME / path).read_bytes()
                 old = bank.parse((GAME / parent).read_bytes())
-                targets = bank.slots(old, small)
+                targets = bank.slots(old, small, path=parent)
+                for name, (key, art_spec) in targets.items():
+                    separate = ("/ART/TEXTURES/" in path and art_spec.club == "nyy"
+                                and name.startswith(("logo2_", "logo3_", "logo5_")))
+                    self.assertEqual(key.startswith("menu_"), separate)
                 counts["small" if small else "main"] += len(targets)
                 if "/ART/TEXTURES/" in path:
                     num = parent[-5]

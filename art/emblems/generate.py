@@ -91,7 +91,19 @@ def japan(canvas, size):
 
 
 def mexico(canvas, size):
-    canvas.vertical(("#006847", "#ffffff", "#ce1126"))
+    # Woven diamond from the IC cap. Broad, flat steps survive the small tile.
+    canvas.box(0,0,160,100,"#006847")
+    for direction in (1,-1):
+        def band(points,col):
+            canvas.poly([(x,50+direction*(y-50)) for x,y in points],col)
+        band([(61,5),(99,5),(99,15),(112,15),(112,26),(125,26),
+              (125,39),(106,39),(106,32),(94,32),(94,24),(66,24),
+              (66,32),(54,32),(54,39),(35,39),(35,26),(48,26),
+              (48,15),(61,15)],"#ffffff")
+    for x in (20,140):
+        canvas.poly([(x,29),(x+17,50),(x,71),(x-17,50)],"#ffffff")
+        canvas.poly([(x,35),(x+12,50),(x,65),(x-12,50)],"#ce1126")
+    canvas.poly([(80,30),(99,50),(80,70),(61,50)],GOLD)
 
 
 def venezuela(canvas, size):
@@ -255,7 +267,7 @@ def centered_code(code, font_path, pixels, compact):
     return glyphs.resize((width, height), Image.Resampling.LANCZOS)
 
 
-def shield(team, size, font_path):
+def shield(team, size, font_path, *, field=False):
     pixels = DIAMETERS[size] * SAMPLES
     dimensions = (pixels, pixels)
     ink = Image.new("RGB", dimensions, "#031c17")
@@ -272,7 +284,11 @@ def shield(team, size, font_path):
         left, top = canvas.point(3.5, 3.5)
         right, bottom = canvas.point(96.5, 57)
     flag = Image.new("RGB", (right - left, bottom - top), WHITE)
-    FLAG_DRAWINGS[team](Canvas(flag, 160, 100), size)
+    panel = Canvas(flag, 160, 100)
+    if field and CODES[team] == "MEX":
+        panel.vertical(("#006847", "#ffffff", "#ce1126"))
+    else:
+        FLAG_DRAWINGS[team](panel, size)
     inner_mask = Image.new("L", dimensions)
     Canvas(inner_mask, 100, 100).poly(INSET, 255)
     ink.paste(flag, (left, top), inner_mask.crop((left, top, right, bottom)))
@@ -312,8 +328,8 @@ def tile_background():
     return image
 
 
-def render(team, size, font_path):
-    badge = shield(team, size, font_path)
+def render(team, size, font_path, *, field=False):
+    badge = shield(team, size, font_path, field=field)
     canvas = tile_background() if size == 128 else Image.new("RGBA", (size, size))
     margin = (size - badge.width) // 2
     canvas.alpha_composite(badge, (margin, margin))
@@ -362,6 +378,8 @@ def main():
         for size in DIAMETERS:
             image = render(team, size, args.font)
             image.save(args.output / f"{team}-{code}-{size}.png")
+            if code == "MEX" and size != 128:
+                render(team, size, args.font, field=True).save(args.output / f"field-{team}-{code}-{size}.png")
             if size in (128, 32):
                 thumbnails[size] = image
         samples.append((thumbnails[128], thumbnails[32]))

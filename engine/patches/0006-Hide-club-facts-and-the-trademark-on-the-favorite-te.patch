@@ -1,0 +1,58 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ChronoRixun <174843372+ChronoRixun@users.noreply.github.com>
+Date: Fri, 18 Dec 2026 23:23:39 -0600
+Subject: [PATCH 06/11] Hide club facts and the trademark on the favorite team
+ screen
+
+---
+ src/runtime_edition.c | 4 ++++
+ tests/test_edition.c  | 7 +++++--
+ 2 files changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/src/runtime_edition.c b/src/runtime_edition.c
+index f2a1e77..346b876 100644
+--- a/src/runtime_edition.c
++++ b/src/runtime_edition.c
+@@ -18,6 +18,10 @@ static const struct {
+     unsigned asset, offset, length;
+     const char *before, *after;
+ } presentation[]={
++    /* BootFlowConfig. Hide the four facts together. Its three favorite-name
++     * widgets share a private format key. Reuse the plain name without the mark. */
++    {UI_FRONTEND,0x5c152b,1,"\xff","\0"},
++    {UI_LANGUAGE,0x19e40,8,"\xe1\x3e\x0e\0\0\0\0\0","\xfa\x36\x0e\0\0\0\0\0"},
+     /* Record, Finish, AVG, ERA: alpha of the two parent groups at y=853. */
+     {UI_FRONTEND,0x20d15b,1,"\xff","\0"}, {UI_FRONTEND,0x20f313,1,"\xff","\0"},
+     /* Category tabs: starting alpha and the four keys that reveal them on side changes. */
+diff --git a/tests/test_edition.c b/tests/test_edition.c
+index 39c7d07..77e52c4 100644
+--- a/tests/test_edition.c
++++ b/tests/test_edition.c
+@@ -16,8 +16,9 @@ static unsigned char *image, *menu, *original;
+ static unsigned char language[EDITION_LANGUAGE_SIZE], help[EDITION_HELP_SIZE];
+ static unsigned char saved_language[EDITION_LANGUAGE_SIZE], saved_help[EDITION_HELP_SIZE];
+ static EditionAsset ui[UI_COUNT];
+-static const unsigned opacity[]={0x20d15b,0x20f313,0x20ce33,0x20efeb,0x213bd2,0x213c72,0x213d42,0x213d72};
++static const unsigned opacity[]={0x5c152b,0x20d15b,0x20f313,0x20ce33,0x20efeb,0x213bd2,0x213c72,0x213d42,0x213d72};
+ static const struct { unsigned file, offset; uint64_t before, after; } pointers[]={
++    {UI_LANGUAGE,0x19e40,0xe3ee1,0xe36fa},
+     {UI_LANGUAGE,0xfd8,0xbf3f1,0xe3649},
+     {UI_LANGUAGE,0x23fb0,0xe36fa,0xbf3f1},
+     {UI_LANGUAGE,0x3af18,0xe36fa,0xbf3f1},
+@@ -204,6 +205,8 @@ int main(int argc,char **argv) {
+     if (argc>4) {
+         load_asset(UI_LANGUAGE,argv[3]);
+         load_asset(UI_HELP,argv[4]);
++        assert(!strcmp((char *)language+0xe36fa,"^d0^"));
++        assert(!strcmp((char *)language+0xe3ee1,"^d0^^e^"));
+         assert(!strcmp((char *)language+0xe3649,"CHALLENGE OF THE WEEK"));
+         assert(!help[0x4048] && !strcmp((char *)help+0x102c8,"^b18^ Change Grip/Order"));
+     } else {
+@@ -270,6 +273,6 @@ int main(int argc,char **argv) {
+     memcpy(image,stock,IMAGE_BYTES);
+     setting("BB_EDITION_TEAMS","3"); exercise(16);
+     free(original); free(menu); free(stock);
+-    printf("Edition: 16 code sites, 32 menu events, 14 presentation sites, refusal, defaults and guest thunks passed (%s)\n",argc>1?"1.00":"synthetic");
++    printf("Edition: 16 code sites, 32 menu events, 16 presentation sites, refusal, defaults and guest thunks passed (%s)\n",argc>1?"1.00":"synthetic");
+     return 0;
+ }

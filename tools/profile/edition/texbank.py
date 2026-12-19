@@ -1,4 +1,4 @@
-"""Read and repack the single-surface PS4 logo banks using only the standard library."""
+"""Read and repack PS4 logo and uniform mip chains with the standard library."""
 import re
 import struct
 from dataclasses import dataclass
@@ -8,7 +8,7 @@ SMALL = LOGO + "_SMALL"
 SCORE = "PS4/STADIUMS/COMMON/SCOREBOARD/SCOREBOARDIMAGES.TEX"
 CLUBS = "bal bos nyy tb tor cws cle det kc min hou laa oak sea tex atl".split()
 RECORD = 1024
-BC1, BC7 = 0x0d, 0x16
+BC1, BC3, BC7 = 0x0d, 7, 0x16
 CLUB_IMAGE = re.compile(r"(logo[1-5]|network_icon|regional_logo|stroke_logo)_([a-z]+)(?:_cc)?(_n)?")
 
 
@@ -95,6 +95,16 @@ def compress(data):
 
 
 @dataclass(frozen=True)
+class Level:
+    offset: int
+    size: int
+    width: int
+    height: int
+    padded_width: int
+    padded_height: int
+
+
+@dataclass(frozen=True)
 class Entry:
     index: int
     width: int
@@ -105,6 +115,7 @@ class Entry:
     block: bytes
     small_width: int
     small_height: int
+    levels: tuple
 
     @property
     def descriptor(self):
@@ -115,18 +126,18 @@ class Entry:
 
 
 def parse(data):
-    """Validate the 1.00 single-surface layout, including mixed broadcast banks."""
+    """Validate the directory and every surface before reading pixel blocks."""
     if len(data) < 48 or data[:8] != b"TXSTPS4\0":
         raise ValueError("invalid texture header")
     version, stored, unpacked, count, surfaces = struct.unpack_from("<5I", data, 8)
     base = len(data) - stored
-    if version != 8 or not count or surfaces != count or base != 48 + count * 240:
+    surf = 48 + count * 208
+    if version != 8 or not count or surfaces < count or base != surf + surfaces * 32:
         raise ValueError("unsupported texture directory")
     entries = {}
     offset = total = 0
     for i in range(count):
         desc = 48 + i * 208
-        surf = 48 + count * 208 + i * 32
         name = data[desc:desc + 64].split(b"\0", 1)[0].decode("ascii")
         # CHW and the broadcast libraries repeat unrelated primitives.
         # Keep every record in physical order. Club slots must be unambiguous.
@@ -137,14 +148,30 @@ def parse(data):
         rel, size, length = struct.unpack_from("<III", data, desc + 0xa8)
         fmt, w, h = struct.unpack_from("<HHH", data, desc + 0xbc)
         mips = data[desc + 0xc6]
-        tiles = ((w + 31) // 32) * ((h + 31) // 32)
-        # GAME's format 7 icons use 1024 bytes per tile. Only copy them.
-        if (mips != 1 or data[desc + 0x6b] != mips or fmt not in (BC1, BC7, 7)
-                or not tiles or size != tiles * (512 if fmt == BC1 else 1024)
-                or struct.unpack_from("<IIHH", data, surf) != (0, size, w, h)
+        palette = fmt == 2 and name == "colorpalette" and (w, h, mips) == (32, 1, 1)
+        if (not w or not h or not 1 <= mips <= max(w, h).bit_length()
+                or data[desc + 0x6b] != mips or surf + mips * 32 > base
+                or (not palette and fmt not in (BC1, BC7, BC3))
                 or struct.unpack_from("<I", data, desc + 0x44)[0] != size
                 or struct.unpack_from("<I", data, desc + 0x50)[0] != length):
             raise ValueError(f"{name}: inconsistent or unsupported surface")
+        levels = []
+        cursor = 0
+        for mip in range(mips):
+            mw, mh = max(1, w >> mip), max(1, h >> mip)
+            pw, ph = (mw + 31) & ~31, (mh + 31) & ~31
+            if palette:
+                pw, ph, length_bytes = 32, 8, 1024
+            else:
+                length_bytes = pw * ph // (2 if fmt == BC1 else 1)
+            expected = (cursor, length_bytes, mw, mh, 1, 1, pw, ph, length_bytes, 13, 0)
+            if struct.unpack_from("<II6HIII", data, surf) != expected:
+                raise ValueError(f"{name}: inconsistent mip {mip}")
+            levels.append(Level(cursor, length_bytes, mw, mh, pw, ph))
+            cursor += length_bytes
+            surf += 32
+        if cursor != size:
+            raise ValueError(f"{name}: wrong mip chain length")
         if rel != offset or not length or rel + length > stored:
             raise ValueError(f"{name}: invalid block range")
         start = base + rel
@@ -152,24 +179,25 @@ def parse(data):
         if any(data[start + length:base + offset]):
             raise ValueError(f"{name}: unexpected block padding")
         entries[name] = Entry(i, w, h, mips, fmt, size, data[start:start + length],
-                              data[desc + 0xc8], data[desc + 0xc9])
+                              data[desc + 0xc8], data[desc + 0xc9], tuple(levels))
         total += size
-    if offset != stored or total != unpacked:
+    if surf != base or offset != stored or total != unpacked:
         raise ValueError("texture bank size mismatch")
     return entries
 
 
-def rewrite(data, replacements, cache=None):
+def rewrite(data, replacements, cache=None, *, uniform_palette=False):
     entries = parse(data)
     unknown = replacements.keys() - entries.keys()
     if unknown:
         raise ValueError(f"unknown textures: {sorted(unknown)}")
-    base = 48 + len(entries) * 240
+    base = len(data) - struct.unpack_from("<I", data, 12)[0]
     out = bytearray(data[:base])
     for name, entry in entries.items():
         block = entry.block
         if name in replacements:
-            if entry.format_id not in (BC1, BC7):
+            palette = uniform_palette and name == "colorpalette" and entry.format_id == 2
+            if not palette and entry.format_id not in (BC1, BC7) and not (entry.format_id == BC3 and entry.mips > 1):
                 raise ValueError(f"{name}: copy-only surface")
             pixels = replacements[name]
             if len(pixels) != entry.size:
@@ -221,7 +249,7 @@ class Art:
     mips: int
 
 
-def slots(entries, small=False):
+def slots(entries, small=False, *, path=""):
     """Map actual directory names to shared art. City Connect uses the same country."""
     result = {}
     for name, entry in entries.items():
@@ -253,6 +281,11 @@ def slots(entries, small=False):
             master = min(w, 512)
         else:
             raise ValueError(f"{name}: unsupported club texture dimensions")
+        # Mexico has a separate menu shield. These three sizes would otherwise
+        # also replace the original stadium and broadcast surfaces.
+        if (club == CLUBS[2] and path.startswith("PS4/UI/ART/TEXTURES/") and
+                key.startswith("shield_")):
+            key = "menu_" + key
         result[name] = (key, Art(club, w, h, master, entry.mips))
     if not result:
         raise ValueError("bank contains no club slots")

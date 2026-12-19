@@ -1,6 +1,6 @@
 # International Classic for MLB The Show 24 on PC
 
-**0.1.0 demo.** An unofficial edition of MLB The Show 24 (PS4, CUSA43942, version 1.00) for Windows PC, with 16 national teams in Exhibition.
+**0.1.1 demo.** An unofficial edition of MLB The Show 24 (PS4, CUSA43942, version 1.00) for Windows PC, with 16 national teams in Exhibition.
 
 You need your own copy of the game. This repository contains no game files.
 
@@ -9,6 +9,7 @@ You need your own copy of the game. This repository contains no game files.
 - **16 teams:** Australia, Canada, Chinese Taipei, Colombia, Cuba, Dominican Republic, Israel, Italy, Japan, Korea, Mexico, Netherlands, Panama, Puerto Rico, USA and Venezuela.
 - **416 players**, 26 per team. Names, positions and other facts come from public 2023 rosters. The ratings are our own and are not taken from any game or site. Faces are generic.
 - **Original team shields** in team select, on the score bug and on park scoreboards that use the shared artwork.
+- **Home and away uniforms** for all 16 countries, built locally from your own game files.
 - **Offline Exhibition.** Your normal MLB The Show 24 setup, saves and mods are separate and stay as they are.
 
 ## Set up with the launcher
@@ -17,11 +18,11 @@ You need your own copy of the game. This repository contains no game files.
 2. In [The Show PC Launcher](https://github.com/ChronoRixun/show-pc-launcher) 1.9.15-beta.3 or later (Beta update channel), open the International Classic tile and select the folder containing `eboot.bin`, `PS4/`, `sce_module/` and `sce_sys/`.
 3. Press **Play**, then choose **Exhibition**.
 
-The launcher builds the edition's files on your PC from your own game folder (about 180 MB) and leaves that folder unchanged. The game shows a network error at the title screen. Press **OK**: this is expected offline.
+The launcher builds the edition's files on your PC from your own game folder (about 206 MB) and leaves that folder unchanged. The game shows a network error at the title screen. Press **OK**: this is expected offline.
 
 ## Known limits
 
-- The teams still wear MLB uniforms: Cuba plays in Orioles kits and Japan in Red Sox kits, for example. Park signage and commentary are also still the original MLB ones.
+- Park signs and commentary still use MLB names. Some equipment retains club colors, and rear helmet numbers can be hard to read.
 - Franchise, Road to the Show, March to October, Home Run Derby, Diamond Dynasty and online play are switched off. Their tiles are still visible.
 - Practice opens, but only its team select has been tested.
 - Two-way players are pitchers only. Generic portraits can repeat.
@@ -33,7 +34,7 @@ The launcher builds the edition's files on your PC from your own game folder (ab
 - `engine/BASE` pins the public engine source and `engine/patches/` holds the edition's changes. `engine/build.sh` fetches, patches and builds it.
 - `tools/profile/edition/` is what the launcher runs to build the edition's files. `tools/profile/edition-dev/` has the authoring tools and tests.
 - `data/rosters/` has the rosters, their sources and the rating formula ([readable list](data/rosters/ROSTERS.md)).
-- `art/emblems/` has the shields and the script that draws them.
+- `art/emblems/` has the menu and field shields. `designs/` and `uniforms.py` contain the original panels and generator for 15 teams. Cuba uses [Coastline](art/uniforms/CUB/NOTES.md).
 
 ## Build the engine
 

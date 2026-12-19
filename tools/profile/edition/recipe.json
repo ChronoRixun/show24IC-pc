@@ -1,6 +1,6 @@
 {
   "edition": "intl-classic",
-  "revision": "r7",
+  "revision": "r8",
   "birthplaces_sha256": "5f0afec8f4a2e512344f5e5227fdbe82d158256950355be9a101f8473b1970d8",
   "roster_sha256": "8e989adad90d8dc547ac033e9afa527ae0082ab88adc75100d8455102da1396a",
   "base": {

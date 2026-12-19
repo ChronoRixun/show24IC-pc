@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import players  # noqa: E402
 import texbank  # noqa: E402
+from uniforms import build_teams  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROSTERS = "FRONTEND/STATS/ROSTERS.BIN"
@@ -108,7 +109,7 @@ def edit_textures(sources):
             if target not in sources:
                 continue
             replacements = {}
-            for name, (key, _) in texbank.slots(entries, small).items():
+            for name, (key, _) in texbank.slots(entries, small, path=path).items():
                 if key not in payloads:
                     raise Refused(f"edition art: missing {key}")
                 replacements[name] = payloads[key]
@@ -167,6 +168,14 @@ def build(game, out):
     if outputs.keys() != sources.keys():
         raise Refused("recipe: inconsistent input and output paths")
 
+    base = {rel: sha256(data) for rel, data in sources.items()}
+    del sources
+    uniform_base, kits = build_teams.assemble(Path(game), Path(out) / "files")
+    if base.keys() & uniform_base.keys():
+        raise Refused("duplicate uniform and edition paths")
+    base.update(uniform_base)
+    outputs.update(kits)
+
     files = []
     for rel in sorted(outputs):
         data = outputs[rel]
@@ -176,7 +185,7 @@ def build(game, out):
         "edition": "intl-classic",
         "revision": revision,
         "files": files,
-        "base": [{"path": rel, "sha256": sha256(sources[rel])} for rel in sorted(sources)],
+        "base": [{"path": rel, "sha256": base[rel]} for rel in sorted(base)],
     }
     write_atomic(os.path.join(out, "pack.json"),
                  (json.dumps(pack, indent=2, sort_keys=False) + "\n").encode("utf-8"))

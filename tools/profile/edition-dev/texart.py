@@ -21,8 +21,8 @@ TRANSPARENT = b"\x40" + bytes(15)
 
 
 def tile_order(width, height):
-    """Yield linear BC7 block indices in PS4 thin tile order, including padding."""
-    cols, rows = width // 4, height // 4
+    """Yield linear BC block indices in PS4 thin tile order, including padding."""
+    cols, rows = (width + 3) // 4, (height + 3) // 4
     for y in range(0, rows, 8):
         for x in range(0, cols, 8):
             for i in range(64):
@@ -31,24 +31,63 @@ def tile_order(width, height):
                 yield (y + dy) * cols + x + dx if y + dy < rows and x + dx < cols else None
 
 
-def tile(linear, width, height):
-    if len(linear) != width * height:
-        raise ValueError("wrong BC7 image size")
+def block_size(fmt):
+    return {texbank.BC1: 8, texbank.BC3: 16, texbank.BC7: 16}[fmt]
+
+
+def linear_size(width, height, fmt):
+    return ((width + 3) // 4) * ((height + 3) // 4) * block_size(fmt)
+
+
+def tile(linear, width, height, fmt=texbank.BC7):
+    if len(linear) != linear_size(width, height, fmt):
+        raise ValueError("wrong block-compressed image size")
+    stride = block_size(fmt)
+    padding = TRANSPARENT if fmt == texbank.BC7 else bytes(stride)
     blocks = []
     for index in tile_order(width, height):
         if index is None:
-            blocks.append(TRANSPARENT)
+            blocks.append(padding)
         else:
-            blocks.append(linear[index * 16:index * 16 + 16])
+            blocks.append(linear[index * stride:(index + 1) * stride])
     return b"".join(blocks)
 
 
-def detile(tiled, width, height):
-    linear = bytearray(width * height)
+def detile(tiled, width, height, fmt=texbank.BC7):
+    stride = block_size(fmt)
+    if len(tiled) != ((width + 31) // 32) * ((height + 31) // 32) * 64 * stride:
+        raise ValueError("wrong tiled image size")
+    linear = bytearray(linear_size(width, height, fmt))
     for i, index in enumerate(tile_order(width, height)):
         if index is not None:
-            linear[index * 16:index * 16 + 16] = tiled[i * 16:i * 16 + 16]
+            linear[index * stride:(index + 1) * stride] = tiled[i * stride:(i + 1) * stride]
     return bytes(linear)
+
+
+def tile_dds(dds, entry):
+    """Convert a single 2D DX10 DDS into the exact bank surface sequence."""
+    fmt = entry.format_id
+    dxgi = {texbank.BC1: 71, texbank.BC3: 77, texbank.BC7: 98}[fmt]
+    if (len(dds) < 148 or dds[:4] != b"DDS " or dds[84:88] != b"DX10"
+            or struct.unpack_from("<II", dds, 12) != (entry.height, entry.width)
+            or struct.unpack_from("<I", dds, 28)[0] != entry.mips
+            or struct.unpack_from("<4I", dds, 128) != (dxgi, 3, 0, 1)):
+        raise ValueError("DDS layout differs from the target")
+    result = bytearray()
+    start = 148
+    for level in entry.levels:
+        w, h = level.width, level.height
+        end = start + linear_size(w, h, fmt)
+        linear = dds[start:end]
+        tiled = tile(linear, w, h, fmt)
+        if (len(result) != level.offset or len(tiled) != level.size
+                or detile(tiled, w, h, fmt) != linear):
+            raise ValueError("invalid tiled mip")
+        result.extend(tiled)
+        start = end
+    if start != len(dds) or len(result) != entry.size:
+        raise ValueError("DDS length differs from the target")
+    return bytes(result)
 
 
 def centered(dds, width, height, mips):
@@ -83,7 +122,7 @@ def generate(game, encoder, output):
         for small in (False, True):
             if small and path + "_SMALL" not in recipe["base"]:
                 continue
-            for key, art in texbank.slots(entries, small).values():
+            for key, art in texbank.slots(entries, small, path=path).values():
                 if not art.master:
                     # BC1 selector 3 interpolates RGB565 endpoints to (128,128,255).
                     # Constant blocks have the same order in every tile.
@@ -93,6 +132,8 @@ def generate(game, encoder, output):
                     continue
                 i = texbank.CLUBS.index(art.club)
                 src = MASTERS / f"{i}-{teams[i]}-{art.master}.png"
+                if teams[i] == "MEX" and not path.startswith("PS4/UI/ART/TEXTURES/"):
+                    src = src.with_name("field-" + src.name)
                 groups.setdefault((art.height, art.mips), {})[key] = (src, art.width)
 
     for (height, mips), targets in sorted(groups.items()):

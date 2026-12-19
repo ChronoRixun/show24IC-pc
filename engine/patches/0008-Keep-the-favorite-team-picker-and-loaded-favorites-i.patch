@@ -1,0 +1,178 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ChronoRixun <174843372+ChronoRixun@users.noreply.github.com>
+Date: Fri, 18 Dec 2026 23:57:49 -0600
+Subject: [PATCH 08/11] Keep the favorite team picker and loaded favorites
+ inside the edition roster
+
+---
+ src/runtime_edition.c | 53 +++++++++++++++++++++++++++++++++++++++----
+ tests/test_edition.c  | 33 +++++++++++++++++++++++++--
+ 2 files changed, 80 insertions(+), 6 deletions(-)
+
+diff --git a/src/runtime_edition.c b/src/runtime_edition.c
+index 63f1852..d746783 100644
+--- a/src/runtime_edition.c
++++ b/src/runtime_edition.c
+@@ -16,7 +16,7 @@ static const struct { const char *path; size_t size; const char *hash; } assets[
+     {EDITION_BROADCAST2,EDITION_BROADCAST2_SIZE,"c910fadfb76cc915a35f973d678a24fa2ca3425e52703a300eb6d5f850576515"}
+ };
+ 
+-/* TeamSelect only. Do not alter the shared team or league query handlers. */
++/* Presentation only. Do not alter shared team or league query handlers. */
+ static const struct {
+     unsigned asset, offset, length;
+     const char *before, *after;
+@@ -124,6 +124,20 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+     const char *teams=getenv("BB_EDITION_TEAMS");
+     const unsigned char n=teams && !strcmp(teams,"2") ? 2 : 16;
+     Edit edits[]={
++        /* BootFlowConfig builds IDs 0..29, then sorts them by name. Only sort the
++         * allowed prefix. The cursor at +0xc6 indexes that array at +0xa8. */
++        {0x1e6d4af,5,{0xbe,30,0,0,0},{0xbe,n,0,0,0}},
++        {0x1e6d51d,5,{0xbe,30,0,0,0},{0xbe,n,0,0,0}},
++        {0x1e6c380,3,{0x83,0xfa,30},{0x83,0xfa,n}},
++        {0x1e6c38a,5,{0xb8,29,0,0,0},{0xb8,n-1,0,0,0}},
++        {0x1e6c399,2,{0x3c,29},{0x3c,n-1}},
++        /* Unsigned range check on init. Keep the usual default if available. */
++        {0x1e6c4d4,11,{0x41,0x83,0xfd,0xff,0x75,13,0xbf,14,0,0,0},
++                      {0x41,0x83,0xfd,n,0x72,13,0xbf,n>14 ? 14 : 0,0,0,0}},
++        {0x1e6c560,10,{0x48,0x83,0xf8,30,0x75,0xea,0xb0,30,0xeb,6},
++                      {0x48,0x83,0xf8,n,0x75,0xea,0x31,0xc0,0x90,0x90}},
++        {0x1e6cc88,4,{0x48,0x83,0xf8,29},{0x48,0x83,0xf8,n-1}},
++        {0x1e6d577,4,{0x48,0x83,0xf8,29},{0x48,0x83,0xf8,n-1}},
+         {0xb83b20,6,{0x55,0x48,0x89,0xe5,0x41,0x56},{0xb8,n,0,0,0,0xc3}},
+         /* Return (cursor + preview offset) & (n-1) via the existing epilogue. */
+         {0xb83bbd,14,{0x83,0xbc,0x9f,0xc0,0x41,0,0,0,0x0f,0x84,0xbc,0,0,0},
+@@ -138,7 +152,7 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+         {0xb81327,5,{0xbf,14,0,0,0},{0xbf,1,0,0,0}},
+         {0xb81331,5,{0xbf,25,0,0,0},{0xbf,0,0,0,0}},
+     };
+-    enum { SETTINGS=0x3463038, INIT=36, RESTORE=52, RELOAD=68, ADVANCE=84, LABEL=108 };
++    enum { SETTINGS=0x3463038, INIT=36, RESTORE=52, RELOAD=68, ADVANCE=84, LABEL=108, FAVORITE=160 };
+     const struct { uint32_t site, thunk; unsigned char bytes[5]; } calls[]={
+         {0xb8135c,INIT,   {0xe8,0xaf,0x3b,0,0}},
+         {0xb813d6,RESTORE,{0xe8,0x05,0x9d,0xb0,0xff}},
+@@ -147,10 +161,20 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+         {0xb8169c,ADVANCE,{0xe8,0x0f,0x8a,0xb1,0xff}},
+         {0xb830c2,LABEL,  {0xe8,0x79,0x2c,0xe6,0x00}},
+     };
++    /* Success tails of the two profile accessors. RAX points at the row and
++     * RSI at the output slot. The original failure returns remain untouched. */
++    static const unsigned profiles[]={0x19da82b,0x19da86b};
++    static const unsigned char success[]={0x48,0x89,0x06,0xb0,1,0xb1,1,0xc3};
+     if (!image || size<SETTINGS+8) {
+         snprintf(why,capacity,"image too small");
+         return -1;
+     }
++    for (size_t i=0;i<sizeof(profiles)/sizeof(*profiles);++i) {
++        if (memcmp(image+profiles[i],success,sizeof(success))) {
++            snprintf(why,capacity,"profile return differs at 0x%x",profiles[i]);
++            return -1;
++        }
++    }
+     for (size_t i=0;i<sizeof(edits)/sizeof(*edits);++i) {
+         if (memcmp(image+edits[i].offset,edits[i].original,edits[i].length)) {
+             snprintf(why,capacity,"instruction differs at 0x%x",edits[i].offset);
+@@ -188,7 +212,15 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+         0xb9,2,0,0,0,0x29,0xf9,                 /* ecx = 2 - edi */
+         0x41,0x8b,0x94,0x8e,0xc8,0x41,0,0,      /* edx = cursor[ecx] */
+         0x83,0xfa,n,0x0f,0x43,0xd1,             /* if unsigned edx >= n use ecx */
+-        0x88,0x54,0x38,0x3e,0xe9,0,0,0,0
++        0x88,0x54,0x38,0x3e,0xe9,0,0,0,0,
++        /* Only a loaded profile's favorite byte may change. Skip a missing
++         * profile table (null plus row offset) and preserve the unset sentinel. */
++        [FAVORITE]=0x48,0x3d,0,0,1,0,0x72,22,   /* cmp rax,65536; jb return */
++        0x80,0x78,0x11,1,0x75,16,               /* loaded == 1 */
++        0x80,0x78,0x10,0xff,0x74,10,            /* unset */
++        0x80,0x78,0x10,n,0x72,4,                /* valid */
++        0xc6,0x40,0x10,0,                       /* favorite = first team */
++        0x48,0x89,0x06,0xb0,1,0xb1,1,0xc3       /* original success return */
+     };
+     unsigned char *t=alloc(sizeof(code));
+     if (!t) {
+@@ -205,7 +237,16 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+         snprintf(why,capacity,"thunk out of range");
+         return -1;
+     }
+-    /* Both ends of the image are in range above. Stage the five displacements too. */
++    int32_t jumps[sizeof(profiles)/sizeof(*profiles)];
++    for (size_t i=0;i<sizeof(profiles)/sizeof(*profiles);++i) {
++        int64_t delta=(int64_t)(uintptr_t)(t+FAVORITE)-(int64_t)(uintptr_t)(image+profiles[i]+5);
++        if (delta<INT32_MIN || delta>INT32_MAX) {
++            snprintf(why,capacity,"profile jump out of range");
++            return -1;
++        }
++        jumps[i]=(int32_t)delta;
++    }
++    /* Stage every displacement before changing the image. */
+     int32_t rel[sizeof(calls)/sizeof(*calls)];
+     for (size_t i=0;i<sizeof(calls)/sizeof(*calls);++i) {
+         int64_t delta=(int64_t)(uintptr_t)(t+calls[i].thunk)-(int64_t)(uintptr_t)(image+calls[i].site+5);
+@@ -215,6 +256,10 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+         }
+         rel[i]=(int32_t)delta;
+     }
++    for (size_t i=0;i<sizeof(profiles)/sizeof(*profiles);++i) {
++        image[profiles[i]]=0xe9;
++        memcpy(image+profiles[i]+1,&jumps[i],4);
++    }
+     for (size_t i=0;i<sizeof(edits)/sizeof(*edits);++i)
+         memcpy(image+edits[i].offset,edits[i].replacement,edits[i].length);
+     for (size_t i=0;i<sizeof(calls)/sizeof(*calls);++i)
+diff --git a/tests/test_edition.c b/tests/test_edition.c
+index 2e060be..0bea91a 100644
+--- a/tests/test_edition.c
++++ b/tests/test_edition.c
+@@ -67,7 +67,14 @@ static const struct { unsigned at; const char *bytes; size_t len; } sites[]={
+     SITE(0xb81327,"\xbf\x0e\0\0\0"), SITE(0xb81331,"\xbf\x19\0\0\0"),
+     SITE(0xb8135c,"\xe8\xaf\x3b\0\0"), SITE(0xb813d6,"\xe8\x05\x9d\xb0\xff"),
+     SITE(0xb84845,"\xe8\xd6\x08\0\0"), SITE(0xb815b2,"\xe8\xf9\x8a\xb1\xff"),
+-    SITE(0xb8169c,"\xe8\x0f\x8a\xb1\xff"), SITE(0xb830c2,"\xe8\x79\x2c\xe6\x00")
++    SITE(0xb8169c,"\xe8\x0f\x8a\xb1\xff"), SITE(0xb830c2,"\xe8\x79\x2c\xe6\x00"),
++    SITE(0x1e6d4af,"\xbe\x1e\0\0\0"), SITE(0x1e6d51d,"\xbe\x1e\0\0\0"),
++    SITE(0x1e6c380,"\x83\xfa\x1e"), SITE(0x1e6c38a,"\xb8\x1d\0\0\0"),
++    SITE(0x1e6c399,"\x3c\x1d"), SITE(0x1e6c4d4,"\x41\x83\xfd\xff\x75\x0d\xbf\x0e\0\0\0"),
++    SITE(0x1e6c560,"\x48\x83\xf8\x1e\x75\xea\xb0\x1e\xeb\x06"),
++    SITE(0x1e6cc88,"\x48\x83\xf8\x1d"), SITE(0x1e6d577,"\x48\x83\xf8\x1d"),
++    SITE(0x19da82b,"\x48\x89\x06\xb0\x01\xb1\x01\xc3"),
++    SITE(0x19da86b,"\x48\x89\x06\xb0\x01\xb1\x01\xc3")
+ };
+ static void setting(const char *key,const char *value) {
+ #ifdef _WIN32
+@@ -118,6 +125,28 @@ static void exercise(int n) {
+     assert(!strcmp((char *)language+0xbf3f1,"International Classic"));
+     memcpy(language+0xbf3f1,"CHALLENGE OF THE WEEK",22);
+     check_ui();
++    assert(image[0x1e6d4b0]==n && image[0x1e6d51e]==n);
++    assert(image[0x1e6c382]==n && image[0x1e6c38b]==n-1 && image[0x1e6c39a]==n-1);
++    assert(image[0x1e6c4d7]==n && image[0x1e6c4d8]==0x72 && image[0x1e6c4db]<n);
++    assert(image[0x1e6c563]==n && !memcmp(image+0x1e6c566,"\x31\xc0\x90\x90",4));
++    assert(image[0x1e6cc8b]==n-1 && image[0x1e6d57a]==n-1);
++    /* Run the two patched success paths for every possible favorite byte.
++     * Simulate the final row address calculation and compare the whole row. */
++    typedef unsigned char (__attribute__((sysv_abi)) *Profile)(unsigned char *,unsigned char **);
++    for (unsigned at=0x19da82b;at<=0x19da86b;at+=0x40) {
++        assert(image[at]==0xe9);
++        memcpy(image+at-3,"\x48\x89\xf8",3);
++        Profile get=(Profile)(image+at-3);
++        for (int loaded=0;loaded<=1;++loaded) for (int id=0;id<=255;++id) {
++            unsigned char row[0xdc], expected[0xdc], *out=NULL;
++            memset(row,0x5a,sizeof(row));
++            row[0x10]=id;
++            row[0x11]=loaded;
++            memcpy(expected,row,sizeof(row));
++            if (loaded && id>=n && id!=255) expected[0x10]=0;
++            assert(get(row,&out)==1 && out==row && !memcmp(row,expected,sizeof(row)));
++        }
++    }
+     assert(image[0xb83b21]==n && image[0xb83bc5]==n-1);
+     assert(image[0xb84b0d]==n && image[0xb84b22]==0xeb && image[0xb8468d]==n);
+     assert(image[0xb81328]==1 && image[0xb81332]==0);
+@@ -328,6 +357,6 @@ int main(int argc,char **argv) {
+     memcpy(image,stock,IMAGE_BYTES);
+     setting("BB_EDITION_TEAMS","3"); exercise(16);
+     free(original); free(menu); free(stock);
+-    printf("Edition: 16 code sites, 32 menu events, 24 presentation sites, refusal, defaults and guest thunks passed (%s)\n",argc>1?"1.00":"synthetic");
++    printf("Edition: 27 code sites, 32 menu events, 24 presentation sites, refusal, defaults and guest thunks passed (%s)\n",argc>1?"1.00":"synthetic");
+     return 0;
+ }
