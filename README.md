@@ -18,6 +18,10 @@ You need your own copy of the game. This repository contains no game files.
 2. In [The Show PC Launcher](https://github.com/ChronoRixun/show-pc-launcher) 1.9.15-beta.3 or later (Beta update channel), open the International Classic tile and select the folder containing `eboot.bin`, `PS4/`, `sce_module/` and `sce_sys/`.
 3. Press **Play**, then choose **Exhibition**.
 
+You can use the same 1.00 folder as MLB The Show 24, with no second copy, as long as its files are unchanged. Mods added on the launcher's **Mods** page are fine. If you replaced files inside the folder itself, International Classic may refuse to start: put the originals back, or choose a clean 1.00 folder.
+
+**En español:** Puedes usar la misma carpeta de la versión 1.00 que MLB The Show 24, sin hacer otra copia, siempre que sus archivos no se hayan modificado. Los mods agregados desde la página **Mods** del iniciador no causan problemas. Si reemplazaste archivos dentro de la propia carpeta, es posible que International Classic no se inicie: vuelve a poner los originales o elige una carpeta limpia de la versión 1.00.
+
 The launcher builds the edition's files on your PC from your own game folder (about 206 MB) and leaves that folder unchanged. The game shows a network error at the title screen. Press **OK**: this is expected offline.
 
 ## Known limits
