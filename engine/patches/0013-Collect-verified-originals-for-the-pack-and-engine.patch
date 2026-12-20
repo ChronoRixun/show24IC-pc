@@ -1,0 +1,94 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ChronoRixun <174843372+ChronoRixun@users.noreply.github.com>
+Date: Sun, 20 Dec 2026 13:04:41 -0600
+Subject: [PATCH 13/13] Collect verified originals for the pack and engine
+
+---
+ gpu/CMakeLists.txt        |  3 +++
+ src/runtime_edition.c     |  7 +++++--
+ tests/edition_test_win.rc |  2 ++
+ tests/test_edition.c      | 19 +++++++++++++++++++
+ 4 files changed, 29 insertions(+), 2 deletions(-)
+ create mode 100644 tests/edition_test_win.rc
+
+diff --git a/gpu/CMakeLists.txt b/gpu/CMakeLists.txt
+index 93b396d..5d61d1d 100644
+--- a/gpu/CMakeLists.txt
++++ b/gpu/CMakeLists.txt
+@@ -350,6 +350,9 @@ add_executable(edition-test EXCLUDE_FROM_ALL ../tests/test_edition.c ../src/runt
+ set_target_properties(edition-test PROPERTIES C_STANDARD 11 C_EXTENSIONS OFF)
+ target_compile_options(edition-test PRIVATE -UNDEBUG -Wall -Wextra -Werror)
+ target_include_directories(edition-test PRIVATE ../src)
++if (WIN32)
++    target_sources(edition-test PRIVATE ../tests/edition_test_win.rc)
++endif()
+ 
+ add_executable(show24-pvp-test EXCLUDE_FROM_ALL ../tests/test_show24_pvp.cpp)
+ target_compile_options(show24-pvp-test PRIVATE -UNDEBUG -Wall -Wextra -Werror)
+diff --git a/src/runtime_edition.c b/src/runtime_edition.c
+index ff61418..ec6f0a9 100644
+--- a/src/runtime_edition.c
++++ b/src/runtime_edition.c
+@@ -302,9 +302,12 @@ void runtime_edition(unsigned char *image, uint64_t size, const char *serial,
+     if (enabled() && length>0 && (size_t)length<sizeof(path)) runtime_sha256_file(path,hash);
+     static EditionAsset ui[UI_COUNT];
+     if (enabled()) {
++        /* Use the same UTF-8 paths as app0 and the mod manifest on Windows. */
++        const char *originals=getenv("BB_EDITION_ORIGINALS");
++        const char *menu_root=originals ? originals : (app0 ? app0 : ".");
+         for (unsigned i=0;i<UI_COUNT;++i) {
+-            length=snprintf(path,sizeof(path),"%s/%s",app0 ? app0 : ".",assets[i].path);
+-            FILE *file=length>0 && (size_t)length<sizeof(path) ? fopen(path,"rb") : NULL;
++            length=snprintf(path,sizeof(path),"%s/%s",menu_root,assets[i].path);
++            FILE *file=*menu_root && length>0 && (size_t)length<sizeof(path) ? fopen(path,"rb") : NULL;
+             if (!file) break;
+             ui[i].size=assets[i].size;
+             ui[i].data=malloc(ui[i].size);
+diff --git a/tests/edition_test_win.rc b/tests/edition_test_win.rc
+new file mode 100644
+index 0000000..96da5db
+--- /dev/null
++++ b/tests/edition_test_win.rc
+@@ -0,0 +1,2 @@
++/* Match the Windows loader's UTF-8 path handling. */
++1 24 "../packaging/windows/bb-probe.manifest"
+diff --git a/tests/test_edition.c b/tests/test_edition.c
+index 31a980e..0f9e9ff 100644
+--- a/tests/test_edition.c
++++ b/tests/test_edition.c
+@@ -219,6 +219,11 @@ int main(int argc,char **argv) {
+ #undef EDITION_MENU
+         return 0;
+     }
++    const char *menu_game=NULL;
++    if (argc==3 && !strcmp(argv[1],"--load-menu")) {
++        menu_game=argv[2];
++        argc=1;
++    }
+ #ifdef _WIN32
+     image=VirtualAlloc(NULL,IMAGE_BYTES+4096,MEM_RESERVE|MEM_COMMIT,PAGE_EXECUTE_READWRITE);
+     assert(image);
+@@ -245,6 +250,20 @@ int main(int argc,char **argv) {
+     }
+     if (file) fclose(file);
+     memcpy(image,stock,IMAGE_BYTES);
++    if (menu_game) {
++        const char *edition=getenv("BB_EDITION");
++        const int selected=edition && !strcmp(edition,"intl-classic");
++        runtime_edition(image,IMAGE_BYTES,"CUSA43942","01.00",menu_game,space);
++        if (selected) {
++            assert(runtime_edition_ui && image[0x4f7b24]==0x90);
++            assert(!strcmp((const char *)runtime_edition_ui[UI_LANGUAGE].data+0xbf3f1,
++                           "International Classic"));
++        } else {
++            assert(!runtime_edition_ui && !memcmp(image,stock,IMAGE_BYTES));
++        }
++        free(stock);
++        return 0;
++    }
+     original=calloc(1,EDITION_FRONTEND_SIZE);
+     menu=malloc(EDITION_FRONTEND_SIZE);
+     assert(original && menu);
+-- 
+2.50.1.windows.1
+

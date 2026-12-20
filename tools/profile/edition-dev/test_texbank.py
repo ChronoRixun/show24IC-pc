@@ -106,15 +106,17 @@ class DiscTests(unittest.TestCase):
             # from sys.path. Run the detached payload from an unrelated cwd.
             copy = shutil.copytree(RUNTIME, Path(tmp) / "runtime",
                                    ignore=shutil.ignore_patterns("__pycache__"))
-            self.assertEqual({p.name for p in copy.iterdir()}, {
+            self.assertTrue((copy / "originals-v1.json").is_file())
+            self.assertEqual({p.name for p in copy.iterdir()} - {"originals-v1.json"}, {
                 "build_overlay.py", "players.py", "ovr.py", "rosterpack.py", "texbank.py",
-                "recipe.json", "rosters-r2.json", "birthplaces.json", ".gitattributes", "art", "uniforms"})
+                "originals.py", "menu_originals.inc", "recipe.json", "rosters-r2.json", "birthplaces.json", ".gitattributes", "art", "uniforms"})
             cwd = Path(tmp) / "launcher"
             cwd.mkdir()
             result = subprocess.run([sys.executable, "-I", "-B", str(copy / "build_overlay.py"),
                                      "--game", str(GAME.resolve()), "--out", str(b)],
                                     cwd=cwd, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual((result.stdout, result.stderr), ("", ""))
             self.assertEqual((a / "pack.json").read_bytes(), (b / "pack.json").read_bytes())
             pack = json.loads((a / "pack.json").read_bytes())
             self.assertEqual(set(pack), {"edition", "revision", "base", "files"})

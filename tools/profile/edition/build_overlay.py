@@ -3,6 +3,9 @@
 Usage: build_overlay.py --game <1.00 game folder> --out <pack folder>
 
 Reads recipe.json beside this script. Every source file must match its known 1.00 SHA-256.
+Use --check --game <folder> [--originals <store>] [--source <folder>] --report <file> to check the base.
+Use --collect --game <folder> --originals <store> [--source <folder>] --report <file> to keep verified copies.
+Use --game <folder> --out <pack folder> --originals <store> to build from the store.
 Ship this folder including rosters-r2.json and birthplaces.json. Regenerate
 both in the source tree when changing the roster or its order.
 Writes <out>/files/<game-relative path> for each replaced file and <out>/pack.json.
@@ -20,6 +23,9 @@ from pathlib import Path
 # folder is not on sys.path there, so add it before importing the sibling modules.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+sys.dont_write_bytecode = True
+
+import originals  # noqa: E402
 import players  # noqa: E402
 import texbank  # noqa: E402
 from uniforms import build_teams  # noqa: E402
@@ -191,18 +197,47 @@ def build(game, out):
                  (json.dumps(pack, indent=2, sort_keys=False) + "\n").encode("utf-8"))
 
 
+class ArgumentParser(argparse.ArgumentParser):
+    def error(self, message):
+        self.exit(1, f"{message}\n")
+
+
 def main():
-    parser = argparse.ArgumentParser()
+    parser = ArgumentParser()
     parser.add_argument("--game", required=True)
-    parser.add_argument("--out", required=True)
+    parser.add_argument("--out")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--check", action="store_true")
+    modes.add_argument("--collect", action="store_true")
+    parser.add_argument("--originals", type=lambda path: Path(os.path.abspath(path)))
+    parser.add_argument("--source", type=lambda path: Path(os.path.abspath(path)))
+    parser.add_argument("--report", type=lambda path: Path(os.path.abspath(path)))
     args = parser.parse_args()
+    if args.check or args.collect:
+        if args.report is None or args.out is not None:
+            parser.error("--check and --collect require --report and do not take --out")
+        if args.collect and args.originals is None:
+            parser.error("--collect requires --originals")
+    elif args.out is None or args.report is not None or args.source is not None:
+        parser.error("build requires --out and does not take --report or --source")
     try:
-        build(os.path.abspath(args.game), os.path.abspath(args.out))
-    except Refused as error:
-        print(str(error), file=sys.stderr)
-        return 1
+        game = Path(os.path.abspath(args.game))
+        if args.check or args.collect:
+            return originals.check(game, args.originals, args.report,
+                                   collect=args.collect, source=args.source)
+        out = Path(os.path.abspath(args.out))
+        if args.originals is not None:
+            originals.verify_build_store(game, args.originals, out)
+        build(str(args.originals or game), str(out))
     except Exception as error:  # one line for the launcher, never a traceback
-        print(f"edition pack build failed: {type(error).__name__}: {error}".splitlines()[0], file=sys.stderr)
+        lines = str(error).strip().splitlines()
+        if isinstance(error, Refused) and lines:
+            reason = lines[0]
+        else:
+            reason = f"edition pack build failed: {type(error).__name__}"
+            if lines:
+                reason += f": {lines[0]}"
+        print(reason, file=sys.stderr)
         return 1
     return 0
 

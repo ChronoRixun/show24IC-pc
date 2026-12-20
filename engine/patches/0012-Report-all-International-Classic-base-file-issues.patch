@@ -1,0 +1,170 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ChronoRixun <174843372+ChronoRixun@users.noreply.github.com>
+Date: Sun, 20 Dec 2026 12:56:41 -0600
+Subject: [PATCH 12/13] Report all International Classic base file issues
+
+---
+ src/runtime_edition.c                    |  9 +++-----
+ src/runtime_edition.h                    | 20 ++++++++++--------
+ src/runtime_file.c                       |  9 +++-----
+ tests/test_edition.c                     |  6 ++++++
+ tests/test_file_mods.c                   | 26 ++++++++++++------------
+ tools/profile/edition/menu_originals.inc |  7 +++++++
+ 6 files changed, 43 insertions(+), 34 deletions(-)
+ create mode 100644 tools/profile/edition/menu_originals.inc
+
+diff --git a/src/runtime_edition.c b/src/runtime_edition.c
+index 0d397ce..ff61418 100644
+--- a/src/runtime_edition.c
++++ b/src/runtime_edition.c
+@@ -8,12 +8,9 @@
+ const EditionAsset *runtime_edition_ui;
+ 
+ static const struct { const char *path; size_t size; const char *hash; } assets[UI_COUNT]={
+-    {EDITION_FRONTEND,EDITION_FRONTEND_SIZE,"f2f04a861c8e51028f85351ef629ad00ed8db2a003e97c6cf67c002c83c2d0ad"},
+-    {EDITION_LANGUAGE,EDITION_LANGUAGE_SIZE,"4cb7a5051e7d103253c5d9c4266c01f1ba24e9c4fa990acf7146f7e60d9fe219"},
+-    {EDITION_HELP,EDITION_HELP_SIZE,"85a09efa43b180894bb7498fd499222b0f5dfb276e75cbdacdce3a3d7a4e0d28"},
+-    {EDITION_LOADING,EDITION_LOADING_SIZE,"200f176ce8787aa8a20e56dc2b59e1f244471c0516668dd7f6c9fcef7ff7c469"},
+-    {EDITION_BROADCAST1,EDITION_BROADCAST1_SIZE,"4db7402155136b865878fbcc6042ec3eed3ccf44080b3456d4333e0831742bd2"},
+-    {EDITION_BROADCAST2,EDITION_BROADCAST2_SIZE,"c910fadfb76cc915a35f973d678a24fa2ca3425e52703a300eb6d5f850576515"}
++#define EDITION_MENU(id, path, size, hash) [UI_##id]={path,size,hash},
++#include "../tools/profile/edition/menu_originals.inc"
++#undef EDITION_MENU
+ };
+ 
+ /* Presentation only. Do not alter shared team or league query handlers. */
+diff --git a/src/runtime_edition.h b/src/runtime_edition.h
+index bc0e24d..f81472f 100644
+--- a/src/runtime_edition.h
++++ b/src/runtime_edition.h
+@@ -3,15 +3,17 @@
+ #include <stddef.h>
+ #include <stdint.h>
+ 
+-#define EDITION_FRONTEND "PS4/UI/FRONTEND/FRONTEND.PS4"
+-#define EDITION_LANGUAGE "PS4/UI/FRONTEND/FRONTEND.LANG_EN"
+-#define EDITION_HELP "PS4/UI/HELP/HELP-FE.PS4_EN"
+-#define EDITION_LOADING "PS4/UI/STATS/DYNAMICLOADINGSCREENS.LANG_EN"
+-#define EDITION_BROADCAST1 "PS4/UI/GAME/PRES/PRESOSDS1.PS4"
+-#define EDITION_BROADCAST2 "PS4/UI/GAME/PRES/PRESOSDS2.PS4"
+-enum { EDITION_BROADCAST1_SIZE=1027792, EDITION_BROADCAST2_SIZE=1092848 };
+-enum { EDITION_LOADING_SIZE=86795, EDITION_FRONTEND_SIZE=8731168, EDITION_LANGUAGE_SIZE=956490, EDITION_HELP_SIZE=69488 };
+-enum { UI_FRONTEND, UI_LANGUAGE, UI_HELP, UI_LOADING, UI_BROADCAST1, UI_BROADCAST2, UI_COUNT };
++enum {
++#define EDITION_MENU(id, path, size, hash) UI_##id,
++#include "../tools/profile/edition/menu_originals.inc"
++#undef EDITION_MENU
++    UI_COUNT
++};
++enum {
++#define EDITION_MENU(id, path, size, hash) EDITION_##id##_SIZE=size,
++#include "../tools/profile/edition/menu_originals.inc"
++#undef EDITION_MENU
++};
+ typedef struct {
+     unsigned char *data;
+     size_t size;
+diff --git a/src/runtime_file.c b/src/runtime_file.c
+index a6e82ae..4e759fe 100644
+--- a/src/runtime_file.c
++++ b/src/runtime_file.c
+@@ -724,12 +724,9 @@ static int readable_mod_descendant(const char *relative,size_t length,size_t fir
+ 
+ static const EditionAsset *edition_asset(const char *relative) {
+     if (!runtime_edition_ui) return NULL;
+-    if (!strcasecmp(relative,EDITION_FRONTEND)) return &runtime_edition_ui[UI_FRONTEND];
+-    if (!strcasecmp(relative,EDITION_LANGUAGE)) return &runtime_edition_ui[UI_LANGUAGE];
+-    if (!strcasecmp(relative,EDITION_BROADCAST1)) return &runtime_edition_ui[UI_BROADCAST1];
+-    if (!strcasecmp(relative,EDITION_BROADCAST2)) return &runtime_edition_ui[UI_BROADCAST2];
+-    if (!strcasecmp(relative,EDITION_LOADING)) return &runtime_edition_ui[UI_LOADING];
+-    if (!strcasecmp(relative,EDITION_HELP)) return &runtime_edition_ui[UI_HELP];
++#define EDITION_MENU(id, path, size, hash) if (!strcasecmp(relative,path)) return &runtime_edition_ui[UI_##id];
++#include "../tools/profile/edition/menu_originals.inc"
++#undef EDITION_MENU
+     return NULL;
+ }
+ 
+diff --git a/tests/test_edition.c b/tests/test_edition.c
+index 50d64d8..31a980e 100644
+--- a/tests/test_edition.c
++++ b/tests/test_edition.c
+@@ -213,6 +213,12 @@ static void exercise(int n) {
+     }
+ }
+ int main(int argc,char **argv) {
++    if (argc==2 && !strcmp(argv[1],"--menu-inventory")) {
++#define EDITION_MENU(id, path, size, hash) printf("%s %d %s\n",path,size,hash);
++#include "../tools/profile/edition/menu_originals.inc"
++#undef EDITION_MENU
++        return 0;
++    }
+ #ifdef _WIN32
+     image=VirtualAlloc(NULL,IMAGE_BYTES+4096,MEM_RESERVE|MEM_COMMIT,PAGE_EXECUTE_READWRITE);
+     assert(image);
+diff --git a/tests/test_file_mods.c b/tests/test_file_mods.c
+index 1834e9f..129ea28 100644
+--- a/tests/test_file_mods.c
++++ b/tests/test_file_mods.c
+@@ -676,13 +676,13 @@ int main(int argc,char **argv) {
+     assert(!mkdir("game/PS4",0755) || errno==EEXIST);
+     assert(!mkdir("game/PS4/UI",0755) || errno==EEXIST);
+     assert(!mkdir("game/PS4/UI/FRONTEND",0755) || errno==EEXIST);
+-    write_file("game/" EDITION_FRONTEND,"original");
+-    expect_file("/app0/" EDITION_FRONTEND,"original");
++    write_file("game/PS4/UI/FRONTEND/FRONTEND.PS4","original");
++    expect_file("/app0/PS4/UI/FRONTEND/FRONTEND.PS4","original");
+     assert(!mkdir("game/PS4/UI/HELP",0755) || errno==EEXIST);
+-    write_file("game/" EDITION_LANGUAGE,"language");
++    write_file("game/PS4/UI/FRONTEND/FRONTEND.LANG_EN","language");
+     assert(!mkdir("game/PS4/UI/STATS",0755) || errno==EEXIST);
+-    write_file("game/" EDITION_LOADING,"stock");
+-    write_file("game/" EDITION_HELP,"help");
++    write_file("game/PS4/UI/STATS/DYNAMICLOADINGSCREENS.LANG_EN","stock");
++    write_file("game/PS4/UI/HELP/HELP-FE.PS4_EN","help");
+     const EditionAsset assets[UI_COUNT]={
+         [UI_FRONTEND]={(unsigned char *)"changed!",8,""},
+         [UI_LANGUAGE]={(unsigned char *)"subtitle",8,""},
+@@ -690,19 +690,19 @@ int main(int argc,char **argv) {
+         [UI_LOADING]={(unsigned char *)"teams",5,""}
+     };
+     runtime_edition_ui=assets;
+-    expect_file("/app0/" EDITION_LOADING,"teams");
+-    expect_file("/app0/" EDITION_LANGUAGE,"subtitle");
+-    expect_file("/hostapp/" EDITION_HELP,"tips");
+-    int menu_fd=(int)do_open("/app0/" EDITION_FRONTEND,0,0);
++    expect_file("/app0/PS4/UI/STATS/DYNAMICLOADINGSCREENS.LANG_EN","teams");
++    expect_file("/app0/PS4/UI/FRONTEND/FRONTEND.LANG_EN","subtitle");
++    expect_file("/hostapp/PS4/UI/HELP/HELP-FE.PS4_EN","tips");
++    int menu_fd=(int)do_open("/app0/PS4/UI/FRONTEND/FRONTEND.PS4",0,0);
+     char segment[4];
+     assert(menu_fd>=3 && do_read(menu_fd,segment,3)==3 && !memcmp(segment,"cha",3));
+     assert(do_pread(menu_fd,segment,2,6)==2 && !memcmp(segment,"d!",2));
+     assert(do_read(menu_fd,segment,4)==4 && !memcmp(segment,"nged",4));
+     assert(!do_close(menu_fd));
+     runtime_edition_ui=NULL;
+-    expect_file("/app0/" EDITION_LOADING,"stock");
+-    expect_file("/app0/" EDITION_LANGUAGE,"language");
+-    expect_file("/app0/" EDITION_HELP,"help");
+-    expect_file("/app0/" EDITION_FRONTEND,"original");
++    expect_file("/app0/PS4/UI/STATS/DYNAMICLOADINGSCREENS.LANG_EN","stock");
++    expect_file("/app0/PS4/UI/FRONTEND/FRONTEND.LANG_EN","language");
++    expect_file("/app0/PS4/UI/HELP/HELP-FE.PS4_EN","help");
++    expect_file("/app0/PS4/UI/FRONTEND/FRONTEND.PS4","original");
+     puts("Guest mod files: replacement, file and folder redirects, order, case, merged and virtual directories, read-only assets, writable saves, escape refusal PASS");
+ }
+diff --git a/tools/profile/edition/menu_originals.inc b/tools/profile/edition/menu_originals.inc
+new file mode 100644
+index 0000000..f578f05
+--- /dev/null
++++ b/tools/profile/edition/menu_originals.inc
+@@ -0,0 +1,7 @@
++/* Shared by the edition runtime and the overlay builder. */
++EDITION_MENU(FRONTEND, "PS4/UI/FRONTEND/FRONTEND.PS4", 8731168, "f2f04a861c8e51028f85351ef629ad00ed8db2a003e97c6cf67c002c83c2d0ad")
++EDITION_MENU(LANGUAGE, "PS4/UI/FRONTEND/FRONTEND.LANG_EN", 956490, "4cb7a5051e7d103253c5d9c4266c01f1ba24e9c4fa990acf7146f7e60d9fe219")
++EDITION_MENU(HELP, "PS4/UI/HELP/HELP-FE.PS4_EN", 69488, "85a09efa43b180894bb7498fd499222b0f5dfb276e75cbdacdce3a3d7a4e0d28")
++EDITION_MENU(LOADING, "PS4/UI/STATS/DYNAMICLOADINGSCREENS.LANG_EN", 86795, "200f176ce8787aa8a20e56dc2b59e1f244471c0516668dd7f6c9fcef7ff7c469")
++EDITION_MENU(BROADCAST1, "PS4/UI/GAME/PRES/PRESOSDS1.PS4", 1027792, "4db7402155136b865878fbcc6042ec3eed3ccf44080b3456d4333e0831742bd2")
++EDITION_MENU(BROADCAST2, "PS4/UI/GAME/PRES/PRESOSDS2.PS4", 1092848, "c910fadfb76cc915a35f973d678a24fa2ca3425e52703a300eb6d5f850576515")
+-- 
+2.50.1.windows.1
+
