@@ -1,0 +1,143 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ChronoRixun <174843372+ChronoRixun@users.noreply.github.com>
+Date: Tue, 22 Dec 2026 00:38:01 -0600
+Subject: [PATCH] Read the edition's menu files from the verified copy, not the
+ game folder
+
+---
+ src/runtime_edition.c  |  5 +++--
+ src/runtime_edition.h  |  1 +
+ src/runtime_file.c     | 10 ++++++++++
+ tests/test_edition.c   | 10 +++++-----
+ tests/test_file_mods.c | 22 ++++++++++++++++++----
+ 5 files changed, 37 insertions(+), 11 deletions(-)
+
+diff --git a/src/runtime_edition.c b/src/runtime_edition.c
+index ec6f0a9..6050eac 100644
+--- a/src/runtime_edition.c
++++ b/src/runtime_edition.c
+@@ -311,7 +311,8 @@ void runtime_edition(unsigned char *image, uint64_t size, const char *serial,
+             if (!file) break;
+             ui[i].size=assets[i].size;
+             ui[i].data=malloc(ui[i].size);
+-            if (ui[i].data && fread(ui[i].data,1,ui[i].size,file)==ui[i].size &&
++            ui[i].file=strdup(path);
++            if (ui[i].data && ui[i].file && fread(ui[i].data,1,ui[i].size,file)==ui[i].size &&
+                 fgetc(file)==EOF && !ferror(file))
+                 runtime_sha256_bytes(ui[i].data,ui[i].size,ui[i].hash);
+             fclose(file);
+@@ -322,7 +323,7 @@ void runtime_edition(unsigned char *image, uint64_t size, const char *serial,
+         runtime_edition_ui=ui;
+         printf("Edition: intl-classic applied to 01.00 TeamSelect (%d teams), restricted main menu\n",n);
+     } else {
+-        for (unsigned i=0;i<UI_COUNT;++i) free(ui[i].data);
++        for (unsigned i=0;i<UI_COUNT;++i) { free(ui[i].data); free(ui[i].file); }
+         if (enabled()) {
+             /* The edition never runs as stock Show 24: stop with the reason instead. */
+             printf("Edition: refused, %s\n",n<0 ? why : "not applied");
+diff --git a/src/runtime_edition.h b/src/runtime_edition.h
+index f81472f..ccde744 100644
+--- a/src/runtime_edition.h
++++ b/src/runtime_edition.h
+@@ -18,6 +18,7 @@ typedef struct {
+     unsigned char *data;
+     size_t size;
+     char hash[65];
++    char *file; /* host path of the verified file; NULL: the game folder's own */
+ } EditionAsset;
+ /* Private, verified copy for guest reads. NULL on stock or refusal. */
+ extern const EditionAsset *runtime_edition_ui;
+diff --git a/src/runtime_file.c b/src/runtime_file.c
+index 4e759fe..55c4fff 100644
+--- a/src/runtime_file.c
++++ b/src/runtime_file.c
+@@ -735,6 +735,16 @@ static const EditionAsset *edition_asset(const char *relative) {
+ static int lookup_read_path(const char *guest,char *out,size_t size,ModView *view,int virtual_dirs) {
+     view->first=0;
+     view->active=view->synthetic=view->redirected=view->commentary=0;
++    if (runtime_edition_ui && game_path(guest) &&
++        !mod_guest_relative(guest,view->relative,sizeof(view->relative))) {
++        /* The verified copy, not the game folder's: that one can have another length or be gone. */
++        const EditionAsset *asset=edition_asset(view->relative);
++        if (asset && asset->file) {
++            if (strlen(asset->file)>=size) return ENAMETOOLONG;
++            strcpy(out,asset->file);
++            return 0;
++        }
++    }
+     if (!mod_count || !game_path(guest)) return translate(guest,out,size);
+     int e=mod_guest_relative(guest,view->relative,sizeof(view->relative));
+     if (e) return e;
+diff --git a/tests/test_edition.c b/tests/test_edition.c
+index 0f9e9ff..c510f0e 100644
+--- a/tests/test_edition.c
++++ b/tests/test_edition.c
+@@ -294,20 +294,20 @@ int main(int argc,char **argv) {
+     ui[UI_FRONTEND].size=EDITION_FRONTEND_SIZE;
+     strcpy(ui[UI_FRONTEND].hash,menu_hash);
+     ui[UI_LANGUAGE]=(EditionAsset){language,sizeof(language),
+-        "4cb7a5051e7d103253c5d9c4266c01f1ba24e9c4fa990acf7146f7e60d9fe219"};
++        "4cb7a5051e7d103253c5d9c4266c01f1ba24e9c4fa990acf7146f7e60d9fe219",NULL};
+     ui[UI_HELP]=(EditionAsset){help,sizeof(help),
+-        "85a09efa43b180894bb7498fd499222b0f5dfb276e75cbdacdce3a3d7a4e0d28"};
++        "85a09efa43b180894bb7498fd499222b0f5dfb276e75cbdacdce3a3d7a4e0d28",NULL};
+     ui[UI_LOADING]=(EditionAsset){loading,sizeof(loading),
+-        "200f176ce8787aa8a20e56dc2b59e1f244471c0516668dd7f6c9fcef7ff7c469"};
++        "200f176ce8787aa8a20e56dc2b59e1f244471c0516668dd7f6c9fcef7ff7c469",NULL};
+     if (argc>5) load_asset(UI_LOADING,argv[5]);
+     else {
+         strcpy((char *)loading+0x1516d,"^d0^ (^d1^)");
+         strcpy((char *)loading+0x152b9,"^d0^ ^c44^(^d1^)");
+     }
+     ui[UI_BROADCAST1]=(EditionAsset){pres1,sizeof(pres1),
+-        "4db7402155136b865878fbcc6042ec3eed3ccf44080b3456d4333e0831742bd2"};
++        "4db7402155136b865878fbcc6042ec3eed3ccf44080b3456d4333e0831742bd2",NULL};
+     ui[UI_BROADCAST2]=(EditionAsset){pres2,sizeof(pres2),
+-        "c910fadfb76cc915a35f973d678a24fa2ca3425e52703a300eb6d5f850576515"};
++        "c910fadfb76cc915a35f973d678a24fa2ca3425e52703a300eb6d5f850576515",NULL};
+     if (argc>7) {
+         load_asset(UI_BROADCAST1,argv[6]);
+         load_asset(UI_BROADCAST2,argv[7]);
+diff --git a/tests/test_file_mods.c b/tests/test_file_mods.c
+index 129ea28..42fd832 100644
+--- a/tests/test_file_mods.c
++++ b/tests/test_file_mods.c
+@@ -684,10 +684,10 @@ int main(int argc,char **argv) {
+     write_file("game/PS4/UI/STATS/DYNAMICLOADINGSCREENS.LANG_EN","stock");
+     write_file("game/PS4/UI/HELP/HELP-FE.PS4_EN","help");
+     const EditionAsset assets[UI_COUNT]={
+-        [UI_FRONTEND]={(unsigned char *)"changed!",8,""},
+-        [UI_LANGUAGE]={(unsigned char *)"subtitle",8,""},
+-        [UI_HELP]={(unsigned char *)"tips",4,""},
+-        [UI_LOADING]={(unsigned char *)"teams",5,""}
++        [UI_FRONTEND]={(unsigned char *)"changed!",8,"",NULL},
++        [UI_LANGUAGE]={(unsigned char *)"subtitle",8,"",NULL},
++        [UI_HELP]={(unsigned char *)"tips",4,"",NULL},
++        [UI_LOADING]={(unsigned char *)"teams",5,"",NULL}
+     };
+     runtime_edition_ui=assets;
+     expect_file("/app0/PS4/UI/STATS/DYNAMICLOADINGSCREENS.LANG_EN","teams");
+@@ -699,6 +699,20 @@ int main(int argc,char **argv) {
+     assert(do_pread(menu_fd,segment,2,6)==2 && !memcmp(segment,"d!",2));
+     assert(do_read(menu_fd,segment,4)==4 && !memcmp(segment,"nged",4));
+     assert(!do_close(menu_fd));
++    /* A changed game folder can hold a shorter, longer or no menu file: the game must see the
++     * verified copy's length, bytes and end of file. */
++    write_file("verified-language","language");
++    EditionAsset stored[UI_COUNT];
++    memcpy(stored,assets,sizeof(stored));
++    stored[UI_LANGUAGE].file="verified-language";
++    runtime_edition_ui=stored;
++    const char *loose[]={"lang","language and more",NULL};
++    for (int i=0;i<3;++i) {
++        if (loose[i]) write_file("game/PS4/UI/FRONTEND/FRONTEND.LANG_EN",loose[i]);
++        else assert(!remove("game/PS4/UI/FRONTEND/FRONTEND.LANG_EN"));
++        expect_file("/app0/PS4/UI/FRONTEND/FRONTEND.LANG_EN","subtitle");
++    }
++    write_file("game/PS4/UI/FRONTEND/FRONTEND.LANG_EN","language");
+     runtime_edition_ui=NULL;
+     expect_file("/app0/PS4/UI/STATS/DYNAMICLOADINGSCREENS.LANG_EN","stock");
+     expect_file("/app0/PS4/UI/FRONTEND/FRONTEND.LANG_EN","language");
+-- 
+2.50.1.windows.1
+

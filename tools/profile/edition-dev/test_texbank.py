@@ -107,7 +107,7 @@ class DiscTests(unittest.TestCase):
             copy = shutil.copytree(RUNTIME, Path(tmp) / "runtime",
                                    ignore=shutil.ignore_patterns("__pycache__"))
             self.assertTrue((copy / "originals-v1.json").is_file())
-            self.assertEqual({p.name for p in copy.iterdir()} - {"originals-v1.json"}, {
+            self.assertEqual({p.name for p in copy.iterdir()} - {"originals-v1.json", "pack-size-v1.json"}, {
                 "build_overlay.py", "players.py", "ovr.py", "rosterpack.py", "texbank.py",
                 "originals.py", "menu_originals.inc", "recipe.json", "rosters-r2.json", "birthplaces.json", ".gitattributes", "art", "uniforms"})
             cwd = Path(tmp) / "launcher"
@@ -119,6 +119,12 @@ class DiscTests(unittest.TestCase):
             self.assertEqual((result.stdout, result.stderr), ("", ""))
             self.assertEqual((a / "pack.json").read_bytes(), (b / "pack.json").read_bytes())
             pack = json.loads((a / "pack.json").read_bytes())
+            # The launcher reads this size for its free-space check; its own two small files are included.
+            size = json.loads((copy / "pack-size-v1.json").read_bytes())
+            built = sum(file["size"] for file in pack["files"]) + (a / "pack.json").stat().st_size
+            self.assertEqual(set(size), {"schema", "bytes"})
+            self.assertEqual(size["schema"], 1)
+            self.assertIn(size["bytes"] - built, range(65536))
             self.assertEqual(set(pack), {"edition", "revision", "base", "files"})
             self.assertEqual(pack["revision"], "r8")
             self.assertEqual(pack["edition"], "intl-classic")

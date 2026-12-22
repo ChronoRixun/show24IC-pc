@@ -1,0 +1,63 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ChronoRixun <174843372+ChronoRixun@users.noreply.github.com>
+Date: Tue, 22 Dec 2026 00:31:12 -0600
+Subject: [PATCH] End the process at once after an International Classic
+ refusal
+
+---
+ src/runtime_edition.c | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/src/runtime_edition.c b/src/runtime_edition.c
+index 6050eac..ae798e9 100644
+--- a/src/runtime_edition.c
++++ b/src/runtime_edition.c
+@@ -4,6 +4,12 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
++#ifdef _WIN32
++#ifndef WIN32_LEAN_AND_MEAN
++#define WIN32_LEAN_AND_MEAN
++#endif
++#include <windows.h>
++#endif
+ 
+ const EditionAsset *runtime_edition_ui;
+ 
+@@ -288,12 +294,22 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+     return n;
+ }
+ 
++/* The video threads already run here, so exit() would take the GPU down under them and fault.
++ * Write everything out, then end the process at once. */
++static _Noreturn void refuse(void) {
++    fflush(NULL);
++#ifdef _WIN32
++    TerminateProcess(GetCurrentProcess(),1);
++#endif
++    _Exit(1);
++}
++
+ void runtime_edition(unsigned char *image, uint64_t size, const char *serial,
+                      const char *version, const char *app0, EditionAlloc alloc) {
+     if (!serial || strcmp(serial,"CUSA43942")) {
+         if (enabled()) {
+             fprintf(stderr,"ERROR: International Classic needs MLB The Show 24 (CUSA43942)\n");
+-            exit(1);
++            refuse();
+         }
+         return;
+     }
+@@ -329,7 +345,7 @@ void runtime_edition(unsigned char *image, uint64_t size, const char *serial,
+             printf("Edition: refused, %s\n",n<0 ? why : "not applied");
+             fflush(stdout);
+             fprintf(stderr,"ERROR: International Classic needs MLB The Show 24 version 1.00 (%s)\n",n<0 ? why : "not applied");
+-            exit(1);
++            refuse();
+         }
+         puts("Edition: disabled, stock TeamSelect");
+     }
+-- 
+2.50.1.windows.1
+
