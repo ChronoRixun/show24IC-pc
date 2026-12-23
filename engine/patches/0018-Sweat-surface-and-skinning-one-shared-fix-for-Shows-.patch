@@ -1,0 +1,481 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ChronoRixun <174843372+ChronoRixun@users.noreply.github.com>
+Date: Tue, 22 Dec 2026 14:21:18 -0600
+Subject: [PATCH 18/20] Sweat surface and skinning: one shared fix for Shows 20
+ to 24, reported at every start
+
+---
+ gpu/CMakeLists.txt                            |  10 +-
+ .../backend/spirv/emit_spirv_atomic.cpp       |  21 +++-
+ .../backend/spirv/spirv_emit_context.cpp      |   6 +
+ .../vk_pipeline_serialization.cpp             |  23 +++-
+ gpu/shim/bbgpu.cpp                            |   2 +
+ gpu/shim/core/surface_fixes.h                 | 106 ++++++++++++++++++
+ tests/test_show23_skinning.cpp                |  84 ++++++++++++++
+ tests/test_surface_fixes.cpp                  |  73 ++++++++++++
+ 8 files changed, 312 insertions(+), 13 deletions(-)
+ create mode 100644 gpu/shim/core/surface_fixes.h
+ create mode 100644 tests/test_show23_skinning.cpp
+ create mode 100644 tests/test_surface_fixes.cpp
+
+diff --git a/gpu/CMakeLists.txt b/gpu/CMakeLists.txt
+index cf1759e..975c409 100644
+--- a/gpu/CMakeLists.txt
++++ b/gpu/CMakeLists.txt
+@@ -394,6 +394,10 @@ target_compile_options(camera-motion-test PRIVATE -UNDEBUG -fPIC)
+ target_link_libraries(camera-motion-test PRIVATE bbgpu)
+ add_dependencies(camera-motion-test host_shaders)
+ 
++add_executable(show23-skinning-test EXCLUDE_FROM_ALL ../tests/test_show23_skinning.cpp ../tests/test_gpu_runtime_stubs.cpp)
++target_include_directories(show23-skinning-test PRIVATE shim shadps4 third_party/gcn/include)
++target_link_libraries(show23-skinning-test PRIVATE bbgpu)
++
+ add_executable(image-limits-test EXCLUDE_FROM_ALL ../tests/test_image_limits.cpp ../tests/test_gpu_runtime_stubs.cpp)
+ target_include_directories(image-limits-test PRIVATE shim shadps4 third_party/gcn/include)
+ target_link_libraries(image-limits-test PRIVATE bbgpu)
+@@ -404,7 +408,7 @@ target_include_directories(pascal-interp-test PRIVATE shim shadps4 third_party/g
+ target_link_libraries(pascal-interp-test PRIVATE bbgpu)
+ 
+ if (WIN32)
+-    foreach(renderer_test motion-shader-test scene-resolution-test taa-shader-test camera-motion-test pascal-interp-test image-limits-test)
++    foreach(renderer_test motion-shader-test scene-resolution-test taa-shader-test camera-motion-test pascal-interp-test image-limits-test show23-skinning-test)
+         target_link_libraries(${renderer_test} PRIVATE onecore)
+     endforeach()
+ endif()
+@@ -419,3 +423,7 @@ add_executable(fsr4-bench EXCLUDE_FROM_ALL tools/fsr4_bench.cpp
+     shadps4/video_core/renderer_vulkan/fsr411/fsr411.cpp)
+ target_include_directories(fsr4-bench PRIVATE shadps4/video_core/renderer_vulkan/fsr411)
+ target_link_libraries(fsr4-bench PRIVATE ffx-vulkan::fsr4-v07-vulkan ffx-vulkan::fsr4-v07-assets Vulkan::Vulkan)
++
++add_executable(surface-fixes-test EXCLUDE_FROM_ALL ../tests/test_surface_fixes.cpp)
++target_include_directories(surface-fixes-test PRIVATE shim shadps4)
++target_compile_options(surface-fixes-test PRIVATE -UNDEBUG -Wall -Wextra -Werror)
+diff --git a/gpu/shadps4/shader_recompiler/backend/spirv/emit_spirv_atomic.cpp b/gpu/shadps4/shader_recompiler/backend/spirv/emit_spirv_atomic.cpp
+index b2938a3..5f81ef1 100644
+--- a/gpu/shadps4/shader_recompiler/backend/spirv/emit_spirv_atomic.cpp
++++ b/gpu/shadps4/shader_recompiler/backend/spirv/emit_spirv_atomic.cpp
+@@ -1,9 +1,10 @@
+ // SPDX-FileCopyrightText: Copyright 2021 yuzu Emulator Project
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ 
+-#include "core/show23_gfx.h"
++#include "core/surface_fixes.h"
+ #include "shader_recompiler/backend/spirv/emit_spirv_instructions.h"
+ #include "shader_recompiler/backend/spirv/spirv_emit_context.h"
++#include "shader_recompiler/ir/microinstruction.h"
+ 
+ namespace Shader::Backend::SPIRV {
+ 
+@@ -253,14 +254,22 @@ Id EmitSharedAtomicDec64(EmitContext& ctx, Id offset) {
+ // lost their triangles and some counted slots were never written (reports/bbport/distortion/
+ // rootcause/REPORT.md: the formula reproduces 18 of 18 counters, 465 of 465 holes). A
+ // compare-exchange loop gives every invocation its own exclusive range whatever the driver
+-// assumes about the addend. On for that shader in Show 23 (BB_SHOW23_ATOMIC_CAS=0 turns it
+-// off).
+-static bool AtomicAddAsCas(u64 pgm_hash) {
+-    return Show23Gfx::AtomicCas() && u32(pgm_hash) == Show23Gfx::SurfaceShader;
++// assumes about the addend. On in every title, see core/surface_fixes.h.
++static bool AtomicAddAsCas(const EmitContext& ctx, const IR::Inst* inst) {
++    if (SurfaceFixes::ReservesSurfaceSlots(ctx.info.pgm_hash)) {
++        return true;
++    }
++    if (ctx.info.sw_stage != SwStage::Compute || ctx.info.hw_stage != HwStage::Compute) {
++        return false;
++    }
++    const auto& size = ctx.runtime_info.hw.cs.workgroup_size;
++    return SurfaceFixes::LooksLikeSurface(ctx.info.pgm_hash,
++                                          size[0] == 4 && size[1] == 4 && size[2] == 4,
++                                          inst->HasUses(), inst->Arg(2).IsPhi());
+ }
+ 
+ Id EmitBufferAtomicIAdd32(EmitContext& ctx, IR::Inst* inst, u32 handle, Id address, Id value) {
+-    if (!AtomicAddAsCas(ctx.info.pgm_hash)) {
++    if (!AtomicAddAsCas(ctx, inst)) {
+         return BufferAtomicU32(ctx, inst, handle, address, value, &Sirit::Module::OpAtomicIAdd);
+     }
+     const auto& buffer = ctx.buffers[handle];
+diff --git a/gpu/shadps4/shader_recompiler/backend/spirv/spirv_emit_context.cpp b/gpu/shadps4/shader_recompiler/backend/spirv/spirv_emit_context.cpp
+index 22a8955..76887bc 100644
+--- a/gpu/shadps4/shader_recompiler/backend/spirv/spirv_emit_context.cpp
++++ b/gpu/shadps4/shader_recompiler/backend/spirv/spirv_emit_context.cpp
+@@ -3,6 +3,7 @@
+ 
+ #include "common/assert.h"
+ #include "common/div_ceil.h"
++#include "core/surface_fixes.h"
+ #include "shader_recompiler/backend/spirv/spirv_emit_context.h"
+ #include "shader_recompiler/frontend/fetch_shader.h"
+ #include "shader_recompiler/ir/attribute.h"
+@@ -839,6 +840,11 @@ EmitContext::BufferSpv EmitContext::DefineBuffer(bool is_written, bool is_cohere
+     Decorate(id, spv::Decoration::DescriptorSet, 0U);
+     if (!is_written) {
+         Decorate(id, spv::Decoration::NonWritable);
++        // Skinning in place: another binding overwrites this one's morph Z in the same invocation.
++        if (binding.unified == 1 && info.hw_stage == HwStage::Compute &&
++            info.sw_stage == SwStage::Compute && SurfaceFixes::HasInPlaceSkinning(info.pgm_hash)) {
++            Decorate(id, spv::Decoration::Coherent);
++        }
+     } else if (is_coherent) {
+         // The guest V# MTYPE marks this buffer as shared between invocations;
+         // Coherent forbids caching its accesses in registers across barriers.
+diff --git a/gpu/shadps4/video_core/renderer_vulkan/vk_pipeline_serialization.cpp b/gpu/shadps4/video_core/renderer_vulkan/vk_pipeline_serialization.cpp
+index 601475f..a9e060d 100644
+--- a/gpu/shadps4/video_core/renderer_vulkan/vk_pipeline_serialization.cpp
++++ b/gpu/shadps4/video_core/renderer_vulkan/vk_pipeline_serialization.cpp
+@@ -16,6 +16,7 @@
+ #include "common/thread.h"
+ #include "core/emulator_settings.h"
+ #include "core/show23_gfx.h"
++#include "core/surface_fixes.h"
+ #include "shader_recompiler/frontend/fetch_shader.h"
+ #include "shader_recompiler/info.h"
+ #include "shader_recompiler/backend/spirv/emit_spirv.h"
+@@ -34,14 +35,23 @@ static constexpr u32 BinaryVersionFor(u64 hash) {
+     return hash == Shader::CubeProbeReductionHash ? (ShaderBinaryVersion | 0x80000000u)
+                                                   : ShaderBinaryVersion;
+ }
++/// The geometry fixes in core/surface_fixes.h, for every title. Same values as before in Show 23.
++static constexpr u32 SurfaceCasFlag = 0x08000000u;
++static constexpr u32 SkinningCoherentFlag = 0x04000000u;
+ /// show23-gfx: Show 23 shaders whose SPIR-V a graphics fix changes carry a flag in their binary
+ /// version, so the ones cached before the fix (or with it switched off since) are compiled again
+-/// and every other cached shader is still used. 0 for other titles.
++/// and every other cached shader is still used. Other titles only get the geometry flags.
+ static u32 Show23GfxFlags(const Shader::Info& info) {
++    u32 flags = 0;
++    if (SurfaceFixes::ReservesSurfaceSlots(info.pgm_hash)) {
++        flags |= SurfaceCasFlag;
++    }
++    if (SurfaceFixes::HasInPlaceSkinning(info.pgm_hash)) {
++        flags |= SkinningCoherentFlag;
++    }
+     if (!Show23Gfx::Active()) {
+-        return 0;
++        return flags;
+     }
+-    u32 flags = 0;
+     if (Show23Gfx::LargeTables() &&
+         std::ranges::any_of(info.images, [](const auto& image) { return image.is_table; })) {
+         flags |= Show23Gfx::CacheTableFlag; // e6129e40: 1088-entry tables
+@@ -50,9 +60,6 @@ static u32 Show23GfxFlags(const Shader::Info& info) {
+         info.hw_stage == Shader::HwStage::Vertex) {
+         flags |= Show23Gfx::CacheXfbFlag; // e0ba17a9: position output declaration
+     }
+-    if (Show23Gfx::AtomicCas() && u32(info.pgm_hash) == Show23Gfx::SurfaceShader) {
+-        flags |= Show23Gfx::CacheAtomicCasFlag; // cd1d7dec: slot reservation by compare-exchange
+-    }
+     return flags;
+ }
+ static u32 BinaryVersionFor(const Shader::Info& info) {
+@@ -62,6 +69,10 @@ static u32 BinaryVersionFor(const Shader::Info& info) {
+ /// LDS barriers get a new name, so their binaries cached before the fix are not found and only
+ /// those shaders recompile.
+ static std::string ShaderBinaryName(u64 pgm_hash, size_t perm_idx) {
++    if (SurfaceFixes::HasInPlaceSkinning(pgm_hash)) {
++        // Metadata and SPIR-V are separate cache writes. Keep the old binary usable on rollback.
++        return fmt::format("{:#018x}_{}_coherent_morph", pgm_hash, perm_idx);
++    }
+     return fmt::format("{:#018x}_{}{}", pgm_hash, perm_idx,
+                        Shader::Optimization::MultiwaveLdsBarriers(pgm_hash) ? "_lds4" : "");
+ }
+diff --git a/gpu/shim/bbgpu.cpp b/gpu/shim/bbgpu.cpp
+index 97aa852..ce8966e 100644
+--- a/gpu/shim/bbgpu.cpp
++++ b/gpu/shim/bbgpu.cpp
+@@ -25,6 +25,7 @@
+ #include <SDL3/SDL.h>
+ #include "../bbgpu.h"
+ #include "core/show23_gfx.h"
++#include "core/surface_fixes.h"
+ #include "common/elf_info.h"
+ #include "common/logging/log.h"
+ #include "common/rdtsc.h"
+@@ -217,6 +218,7 @@ extern "C" int bbgpu_init(const BbGpuConfig* config) {
+     BbSettings::Load();
+     // show23-gfx: the Show 23 graphics fixes follow the title id (before the device exists).
+     Show23Gfx::Configure(config->serial);
++    SurfaceFixes::Report(config->serial);
+ #ifdef BB_PGO_GENERATE
+     StartProfileWriter();
+ #endif
+diff --git a/gpu/shim/core/surface_fixes.h b/gpu/shim/core/surface_fixes.h
+new file mode 100644
+index 0000000..0d7e1ac
+--- /dev/null
++++ b/gpu/shim/core/surface_fixes.h
+@@ -0,0 +1,106 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++#pragma once
++
++// Two geometry faults on NVIDIA cards that every PS4 The Show can have. This file is the same in
++// all engines (Shows 20 to 24). Each game has the same two compute shaders under its own numbers;
++// a number names exact code, so nothing else is hit.
++//
++// 1. The surface on heads and necks in close-ups (marching cubes, 4x4x4). Every lane reserves
++//    vertex slots with an atomic add of its own count, a loop counter. NVIDIA adds as if all lanes
++//    of a subgroup had the same count: reservations overlap, some slots are never written, and the
++//    draw shows old memory as long thin spikes. A compare-exchange loop gives every lane its own
++//    range and the same sum. BB_SURFACE_CAS=0 (or BB_SHOW23_ATOMIC_CAS=0) turns it off.
++// 2. Skinning in place. Binding 1 reads the morph Z dword that the same invocation overwrites with
++//    packed UVs through another binding. NVIDIA 610.88 (RTX 50) used the UVs as a position: whole
++//    jerseys blown up. Coherent on that read cures it. BB_SKIN_COHERENT=0 turns it off.
++//
++// The surface shader is also recognised by its structure, so a title without a number is fixed
++// when the shader is translated, and says so. Shaders cached before need the number.
++
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <string>
++
++#include "common/types.h"
++
++namespace SurfaceFixes {
++
++struct Title {
++    const char* serial;
++    const char* name;
++    u32 surface[2]; // 0: none
++    u32 skinning;
++};
++
++inline constexpr Title Titles[] = {
++    {"CUSA17357", "Show 20", {0x3d898518, 0xe9933429}, 0xc0971c81},
++    {"CUSA25016", "Show 21", {0x005abde3, 0}, 0x32230e29},
++    {"CUSA29733", "Show 22", {0x3972e483, 0}, 0x51ca47e1},
++    {"CUSA35521", "Show 23", {0xcd1d7dec, 0}, 0x4f602830},
++    {"CUSA43942", "Show 24", {0xc0154687, 0}, 0x06398801},
++};
++
++inline bool SwitchedOff(const char* name) {
++    const char* value = std::getenv(name);
++    return value && value[0] == '0';
++}
++/// BB_SHOW23_GFX=0 turns off all graphics fixes, these two included.
++inline bool SurfaceOn() {
++    return !SwitchedOff("BB_SURFACE_CAS") && !SwitchedOff("BB_SHOW23_ATOMIC_CAS") &&
++           !SwitchedOff("BB_SHOW23_GFX");
++}
++inline bool SkinningOn() {
++    return !SwitchedOff("BB_SKIN_COHERENT") && !SwitchedOff("BB_SHOW23_GFX");
++}
++
++/// Known by its number. Used for the cache too, where only the number is known.
++inline bool ReservesSurfaceSlots(u64 shader_hash) {
++    for (const auto& title : Titles) {
++        for (const u32 hash : title.surface) {
++            if (hash != 0 && hash == u32(shader_hash)) {
++                return SurfaceOn();
++            }
++        }
++    }
++    return false;
++}
++inline bool HasInPlaceSkinning(u64 shader_hash) {
++    for (const auto& title : Titles) {
++        if (title.skinning == u32(shader_hash)) {
++            return SkinningOn();
++        }
++    }
++    return false;
++}
++
++/// Known by its structure: a 4x4x4 compute shader that uses the result of an atomic add whose
++/// amount comes out of a loop. The shader caches of Shows 20 to 24 hold no other one.
++inline bool LooksLikeSurface(u64 shader_hash, bool compute_4x4x4, bool result_used,
++                             bool amount_from_loop) {
++    if (!compute_4x4x4 || !result_used || !amount_from_loop || !SurfaceOn()) {
++        return false;
++    }
++    std::printf("Sweat surface fix: shader 0x%08x has the same structure but no number in "
++                "surface_fixes.h; fixed now, please add it\n",
++                u32(shader_hash));
++    return true;
++}
++
++/// The line for the log at every start. Never empty: the fixes must not be off in silence.
++inline std::string Status(const char* serial, bool surface_on, bool skinning_on) {
++    const char* id = serial && *serial ? serial : "unknown";
++    for (const auto& title : Titles) {
++        if (std::strcmp(id, title.serial) == 0) {
++            return std::string("Sweat surface fix: ") + (surface_on ? "on" : "OFF") +
++                   ", skinning fix: " + (skinning_on ? "on" : "OFF") + " (" + title.name + ")";
++        }
++    }
++    return std::string("Sweat surface fix: no shader number for this title (") + id +
++           "), skinning fix: no shader number either";
++}
++inline void Report(const char* serial) {
++    std::printf("%s\n", Status(serial, SurfaceOn(), SkinningOn()).c_str());
++}
++
++} // namespace SurfaceFixes
+diff --git a/tests/test_show23_skinning.cpp b/tests/test_show23_skinning.cpp
+new file mode 100644
+index 0000000..c291794
+--- /dev/null
++++ b/tests/test_show23_skinning.cpp
+@@ -0,0 +1,84 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++// Verify the storage-buffer qualifiers emitted for the in-place skinning dispatch of Shows 21 to 24.
++// Run with the argument "off" and BB_SKIN_COHERENT=0: no binding may be Coherent then.
++#include <array>
++#include <cstdio>
++#include <map>
++
++#include <spirv/unified1/spirv.hpp11>
++#include "core/show23_gfx.h"
++#include "shader_recompiler/backend/spirv/emit_spirv.h"
++#include "shader_recompiler/ir/ir_emitter.h"
++
++namespace {
++struct Decorations {
++    unsigned binding = ~0u;
++    bool coherent{};
++    bool non_writable{};
++};
++
++bool Check(const char* serial, u64 shader_hash, bool expect_coherent_morph) {
++    using namespace Shader;
++    Show23Gfx::Configure(serial);
++    Info info{};
++    info.hw_stage = HwStage::Compute;
++    info.sw_stage = SwStage::Compute;
++    info.pgm_hash = shader_hash;
++    for (unsigned i = 0; i < 3; ++i) {
++        BufferResource buffer{};
++        buffer.used_types = IR::Type::F32;
++        info.buffers.push_back(buffer);
++    }
++    RuntimeInfo runtime{};
++    runtime.Initialize(info.hw_stage, info.sw_stage);
++    runtime.hw.cs.workgroup_size = {64, 1, 1};
++    Common::ObjectPool<IR::Inst> pool;
++    IR::Block block(pool);
++    IR::IREmitter ir(block);
++    ir.Epilogue();
++    IR::Program program(info);
++    program.blocks.push_back(&block);
++    program.syntax_list.push_back({.data = {.block = &block}, .type = IR::AbstractSyntaxNode::Type::Block});
++    program.syntax_list.push_back({.type = IR::AbstractSyntaxNode::Type::Return});
++    Profile profile{};
++    profile.supported_spirv = 0x00010600;
++    Backend::Bindings bindings{};
++    const auto code = Backend::SPIRV::EmitSPIRV(profile, runtime, program, bindings);
++
++    std::map<u32, Decorations> decorations;
++    for (size_t i = 5; i < code.size(); i += code[i] >> 16) {
++        const u32 words = code[i] >> 16;
++        if (!words || words > code.size() - i) return false;
++        if (spv::Op(code[i] & 0xffff) != spv::Op::OpDecorate) continue;
++        auto& d = decorations[code[i + 1]];
++        switch (spv::Decoration(code[i + 2])) {
++        case spv::Decoration::Binding: d.binding = code[i + 3]; break;
++        case spv::Decoration::Coherent: d.coherent = true; break;
++        case spv::Decoration::NonWritable: d.non_writable = true; break;
++        default: break;
++        }
++    }
++    std::array<bool, 3> seen{};
++    for (const auto& [id, d] : decorations) {
++        if (d.binding >= seen.size()) continue;
++        seen[d.binding] = true;
++        if (!d.non_writable || d.coherent != (expect_coherent_morph && d.binding == 1)) {
++            std::printf("%s shader %08x binding %u: NonWritable=%d Coherent=%d\n",
++                        serial, u32(shader_hash), d.binding, d.non_writable, d.coherent);
++            return false;
++        }
++    }
++    return seen == std::array{true, true, true};
++}
++} // namespace
++
++int main(int argc, char**) {
++    const bool on = argc < 2;
++    const bool ok = Check("CUSA35521", 0x4f602830, on) && // Show 23
++                    Check("CUSA43942", 0x06398801, on) && // Show 24
++                    Check("CUSA00000", 0x32230e29, on) && // Show 21, whatever the title
++                    Check("CUSA00000", 0x51ca47e1, on) && // Show 22
++                    Check("CUSA43942", 0x12345678, false) && Check("CUSA43942", 0xa0eec41b, false);
++    std::puts(ok ? "Skinning buffer qualifiers passed" : "Skinning buffer qualifiers FAILED");
++    return ok ? 0 : 1;
++}
+diff --git a/tests/test_surface_fixes.cpp b/tests/test_surface_fixes.cpp
+new file mode 100644
+index 0000000..56e480a
+--- /dev/null
++++ b/tests/test_surface_fixes.cpp
+@@ -0,0 +1,73 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++// The two geometry fixes must reach every title, and must never be off without a line in the log.
++#include <cstdio>
++#include <set>
++#include <string>
++
++#include "core/surface_fixes.h"
++
++static void Set(const char* name, const char* value) {
++#ifdef _WIN32
++    _putenv_s(name, value);
++#else
++    setenv(name, value, 1);
++#endif
++}
++
++static unsigned checks, failed;
++#define CHECK(...) do {                                                              \
++    ++checks;                                                                        \
++    if (!(__VA_ARGS__)) {                                                             \
++        ++failed;                                                                    \
++        std::printf("FAILED line %d: %s\n", __LINE__, #__VA_ARGS__);                 \
++    }                                                                                \
++} while (false)
++
++int main() {
++    using namespace SurfaceFixes;
++    const auto has = [](const std::string& text, const char* part) { return text.find(part) != text.npos; };
++    std::set<u32> numbers;
++    for (const auto& title : Titles) {
++        CHECK(title.surface[0] != 0 && title.skinning != 0);
++        for (const u32 hash : {title.surface[0], title.surface[1], title.skinning}) {
++            CHECK(hash == 0 || numbers.insert(hash).second); // no number twice
++        }
++        CHECK(ReservesSurfaceSlots(title.surface[0]) && !HasInPlaceSkinning(title.surface[0]));
++        CHECK(HasInPlaceSkinning(title.skinning) && !ReservesSurfaceSlots(title.skinning));
++        // Some titles put more into the upper half of the number.
++        CHECK(ReservesSurfaceSlots(0x1208579400000000ull | title.surface[0]));
++        const auto on = Status(title.serial, true, true);
++        CHECK(has(on, title.name) && has(on, "on") && !has(on, "OFF") && !has(on, "no shader number"));
++        CHECK(has(Status(title.serial, false, true), "Sweat surface fix: OFF"));
++        CHECK(has(Status(title.serial, true, false), "skinning fix: OFF"));
++    }
++    CHECK(!ReservesSurfaceSlots(0) && !HasInPlaceSkinning(0));
++
++    // A title nobody has added yet says so, with its serial.
++    for (const char* serial : {"CUSA99999", "", static_cast<const char*>(nullptr)}) {
++        const auto line = Status(serial, true, true);
++        CHECK(has(line, "Sweat surface fix: no shader number for this title"));
++        CHECK(has(line, serial && *serial ? serial : "unknown"));
++    }
++    // And its surface shader is found by structure alone, but nothing else is.
++    CHECK(LooksLikeSurface(0x12345678, true, true, true));
++    CHECK(!LooksLikeSurface(0x12345678, false, true, true));
++    CHECK(!LooksLikeSurface(0x12345678, true, false, true));
++    CHECK(!LooksLikeSurface(0x12345678, true, true, false));
++
++    // The switches, for comparisons. Each one also shows in the line at the start.
++    const auto& any = Titles[0];
++    for (const char* name : {"BB_SURFACE_CAS", "BB_SHOW23_ATOMIC_CAS", "BB_SHOW23_GFX", "BB_SKIN_COHERENT"}) {
++        const std::string which = name;
++        Set(name, "0");
++        CHECK(ReservesSurfaceSlots(any.surface[0]) == (which == "BB_SKIN_COHERENT"));
++        CHECK(LooksLikeSurface(0x12345678, true, true, true) == (which == "BB_SKIN_COHERENT"));
++        CHECK(HasInPlaceSkinning(any.skinning) == (which == "BB_SURFACE_CAS" || which == "BB_SHOW23_ATOMIC_CAS"));
++        CHECK(has(Status(any.serial, SurfaceOn(), SkinningOn()), "OFF"));
++        Set(name, "1");
++    }
++    CHECK(ReservesSurfaceSlots(any.surface[0]) && HasInPlaceSkinning(any.skinning));
++
++    std::printf("Surface fixes: %u of %u checks passed\n", checks - failed, checks);
++    return failed ? 1 : 0;
++}

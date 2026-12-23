@@ -1,0 +1,127 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ChronoRixun <174843372+ChronoRixun@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 15:07:27 -0600
+Subject: [PATCH 19/20] Play the neutral club animations for the edition's
+ teams
+
+---
+ src/runtime_file.c     | 37 ++++++++++++++++++++++++++++++++++++
+ tests/test_file_mods.c | 43 ++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 80 insertions(+)
+
+diff --git a/src/runtime_file.c b/src/runtime_file.c
+index 55c4fff..c4136ba 100644
+--- a/src/runtime_file.c
++++ b/src/runtime_file.c
+@@ -730,8 +730,28 @@ static const EditionAsset *edition_asset(const char *relative) {
+     return NULL;
+ }
+ 
++/* The game names its club animations by team code (TRANSPLAYER_BAL.BK2). The edition's codes have
++ * none, and a player card then stays on the screen because the animation that wipes it off never
++ * plays. The game's own neutral version stands in. COL is Colombia here, not Colorado. */
++static int edition_clip(const char *guest,const char *relative,char *neutral,size_t size) {
++    static const char *const codes[]={"CUB","JPN","MEX","VEN","DOM","PUR","USA","KOR",
++                                      "TPE","NED","ITA","CAN","AUS","PAN","COL","ISR"};
++    const char *name=strrchr(relative,'/'), *dot=strrchr(relative,'.');
++    if (!name || !dot || dot<name || (strcasecmp(dot,".BK2") && strcasecmp(dot,".BIK"))) return 0;
++    const char *code=dot-3;
++    if (code<=name+1 || code[-1]!='_' ||
++        (strncasecmp(relative,"CROSS/MOVIES/",13) && strncasecmp(relative,"PS4/UI/MOVIES/",14))) return 0;
++    for (unsigned i=0;i<sizeof(codes)/sizeof(*codes);++i) {
++        if (strncasecmp(code,codes[i],3)) continue;
++        const size_t head=strlen(guest)-strlen(dot)-3;
++        return (size_t)snprintf(neutral,size,"%.*sMLBTHESHOW%s",(int)head,guest,dot)<size;
++    }
++    return 0;
++}
++
+ /* Highest priority ancestor supplies the backing subtree. A more recent
+  * descendant can create a virtual directory over a missing path or file. */
++static int lookup_mods(const char *guest,char *out,size_t size,ModView *view,int virtual_dirs);
+ static int lookup_read_path(const char *guest,char *out,size_t size,ModView *view,int virtual_dirs) {
+     view->first=0;
+     view->active=view->synthetic=view->redirected=view->commentary=0;
+@@ -744,7 +764,24 @@ static int lookup_read_path(const char *guest,char *out,size_t size,ModView *vie
+             strcpy(out,asset->file);
+             return 0;
+         }
++        char neutral[1024], stock[1024]; HostStat s;
++        if (edition_clip(guest,view->relative,neutral,sizeof(neutral))) {
++            /* A pack's own animation for this team comes first, then the neutral one. */
++            if (!lookup_mods(guest,out,size,view,virtual_dirs) && !host_stat(out,&s) &&
++                (translate(guest,stock,sizeof(stock)) || strcmp(out,stock))) return 0;
++            if (!lookup_mods(neutral,out,size,view,virtual_dirs) && !host_stat(out,&s)) {
++                static unsigned shown;
++                if (__atomic_fetch_add(&shown,1,__ATOMIC_RELAXED)<40)
++                    printf("Edition: neutral animation for %s\n",guest);
++                return 0;
++            }
++        }
+     }
++    return lookup_mods(guest,out,size,view,virtual_dirs);
++}
++static int lookup_mods(const char *guest,char *out,size_t size,ModView *view,int virtual_dirs) {
++    view->first=0;
++    view->active=view->synthetic=view->redirected=view->commentary=0;
+     if (!mod_count || !game_path(guest)) return translate(guest,out,size);
+     int e=mod_guest_relative(guest,view->relative,sizeof(view->relative));
+     if (e) return e;
+diff --git a/tests/test_file_mods.c b/tests/test_file_mods.c
+index 42fd832..6e3136b 100644
+--- a/tests/test_file_mods.c
++++ b/tests/test_file_mods.c
+@@ -713,10 +713,53 @@ int main(int argc,char **argv) {
+         expect_file("/app0/PS4/UI/FRONTEND/FRONTEND.LANG_EN","subtitle");
+     }
+     write_file("game/PS4/UI/FRONTEND/FRONTEND.LANG_EN","language");
++    /* Club animations: the edition's codes get the game's neutral one, everything else is untouched. */
++    assert(!mkdir("game/CROSS",0755) || errno==EEXIST);
++    assert(!mkdir("game/CROSS/MOVIES",0755) || errno==EEXIST);
++    assert(!mkdir("game/CROSS/MOVIES/T",0755) || errno==EEXIST);
++    write_file("game/CROSS/MOVIES/T/WIPE_MLBTHESHOW.BK2","neutral");
++    write_file("game/CROSS/MOVIES/T/WIPE_BAL.BK2","orioles");
++    write_file("game/CROSS/MOVIES/T/WIPE_COL.BK2","rockies");
++    write_file("game/CROSS/MOVIES/T/ALONE_COL.BK2","alone");
++    expect_file("/app0/CROSS/MOVIES/T/WIPE_CUB.BK2","neutral");
++    expect_file("/app0/cross/movies/t/wipe_jpn.bk2","neutral");
++    expect_file("/app0/CROSS/MOVIES/T/WIPE_COL.BK2","neutral");
++    expect_file("/app0/CROSS/MOVIES/T/WIPE_BAL.BK2","orioles");
++    expect_file("/app0/CROSS/MOVIES/T/ALONE_COL.BK2","alone");
++    GuestStat gone;
++    assert(do_stat("/app0/CROSS/MOVIES/T/OTHER_CUB.BK2",&gone)==-ENOENT);
++    assert(do_stat("/app0/CROSS/MOVIES/T/WIPE_XYZ.BK2",&gone)==-ENOENT);
++    assert(do_stat("/app0/CROSS/MOVIES/T/WIPECUB.BK2",&gone)==-ENOENT);
++    write_file("game/WIPE_CUB.BK2","elsewhere");
++    expect_file("/app0/WIPE_CUB.BK2","elsewhere");
+     runtime_edition_ui=NULL;
++    expect_file("/app0/CROSS/MOVIES/T/WIPE_COL.BK2","rockies");
++    assert(do_stat("/app0/CROSS/MOVIES/T/WIPE_CUB.BK2",&gone)==-ENOENT);
+     expect_file("/app0/PS4/UI/STATS/DYNAMICLOADINGSCREENS.LANG_EN","stock");
+     expect_file("/app0/PS4/UI/FRONTEND/FRONTEND.LANG_EN","language");
+     expect_file("/app0/PS4/UI/HELP/HELP-FE.PS4_EN","help");
+     expect_file("/app0/PS4/UI/FRONTEND/FRONTEND.PS4","original");
++    /* A player's pack comes before the neutral animation, and may replace that one, too. */
++    assert(!mkdir("mods/Clips",0755) || errno==EEXIST);
++    assert(!mkdir("mods/Clips/T",0755) || errno==EEXIST);
++    write_file("mods/Clips/T/WIPE_CUB.BK2","my cuba");
++    write_file("mods/Clips/T/WIPE_COL.BK2","my colombia");
++    write_file("mods/Clips/mine.bk2","my neutral one");
++    runtime_edition_ui=stored;
++    manifest("BBMODS1\nF\tCROSS/MOVIES/T/WIPE_CUB.BK2\tClips/T/WIPE_CUB.BK2\n");
++    expect_file("/app0/CROSS/MOVIES/T/WIPE_CUB.BK2","my cuba");
++    expect_file("/app0/CROSS/MOVIES/T/WIPE_JPN.BK2","neutral");
++    expect_file("/app0/CROSS/MOVIES/T/WIPE_COL.BK2","neutral");
++    manifest("BBMODS1\nF\tCROSS/MOVIES/T\tClips/T\n");
++    expect_file("/app0/CROSS/MOVIES/T/WIPE_COL.BK2","my colombia");
++    expect_file("/app0/CROSS/MOVIES/T/WIPE_JPN.BK2","neutral");
++    expect_file("/app0/CROSS/MOVIES/T/WIPE_BAL.BK2","orioles");
++    manifest("BBMODS1\nF\tCROSS/MOVIES/T/WIPE_MLBTHESHOW.BK2\tClips/mine.bk2\n");
++    expect_file("/app0/CROSS/MOVIES/T/WIPE_CUB.BK2","my neutral one");
++    expect_file("/app0/CROSS/MOVIES/T/WIPE_COL.BK2","my neutral one");
++    expect_file("/app0/CROSS/MOVIES/T/WIPE_BAL.BK2","orioles");
++    manifest("BBMODS1\nF\tCROSS/MOVIES/T/WIPE_CUB.BK2\tClips/gone.bk2\n");
++    expect_file("/app0/CROSS/MOVIES/T/WIPE_CUB.BK2","neutral");
++    runtime_edition_ui=NULL;
+     puts("Guest mod files: replacement, file and folder redirects, order, case, merged and virtual directories, read-only assets, writable saves, escape refusal PASS");
+ }
