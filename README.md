@@ -1,6 +1,6 @@
 # International Classic for MLB The Show 24 on PC
 
-**0.1.3 demo.** An unofficial edition of MLB The Show 24 (PS4, CUSA43942, version 1.00) for Windows PC, with 16 national teams in Exhibition.
+**0.1.4 demo.** An unofficial edition of MLB The Show 24 (PS4, CUSA43942, version 1.00) for Windows PC, with 16 national teams in Exhibition.
 
 You need your own copy of the game. This repository contains no game files.
 
