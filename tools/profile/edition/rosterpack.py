@@ -58,6 +58,14 @@ FIELDS = {
 }
 
 
+# Everyday short and medium styles that at least ten of the game's own generic players wear, by number:
+# Short Thin to Pompadour, Parted Side, Retro Flip, Long Curly, Flowing Curly, Jersey Shore, Swoopy Top, Hawk Fade
+# to VIP, Fade Short Curls to Flared Hi Twists, Hi Straight Fade, Med Heavy Locks, Medium Dreads, Short Casual Wave,
+# Short Parted Wave to Taper Fade, Short Mid Fade.
+HAIR_STYLES = frozenset((*range(2, 13), 14, 19, 21, 22, 26, 27, *range(38, 43), 46, 47, 48, 51, 54, 55,
+                         63, 65, 66, 68, 70, 74))
+
+
 def _integer(key, value, low, high):
     if type(value) is not int or not low <= value <= high:
         raise ValueError(f"{key} requires an integer in {low}..{high}")
@@ -162,6 +170,7 @@ class Roster:
         self._prof = _table(p, _start(p), "PLR_PROFS", 3335)
         acc = _table(p, self._prof + 299*3335, "D_PLAYER_ACC", 3335)
         app = _table(p, acc + 86*3335, "D_PLAYER_APP", 3335)
+        self._look = app
         self._att = _table(p, app + 236*3335, "PLR_ATT", 3335)
         self._pit = _table(p, self._att + 37*3335, "PLR_PITCH_ATT", 3335)
         _table(p, self._pit + 31*3335, "D_COACH_PROF", 575)
@@ -288,6 +297,41 @@ class Roster:
         raw[80:84] = bytes(4)  # online ID
         raw[263:267] = bytes(4)  # D_QUIRKS
         self._players[profile] = raw
+
+    def scanned_look(self, row):
+        """A scanned face carries hair, beard and brows itself, so its row has none of them."""
+        at = self._look + 236*row
+        return not any(self._players[at+12:at+16]) and not any(self._players[at+29:at+35]) and not any(self._players[at+37:at+41])
+
+    def hair_donors(self):
+        """Hair, beard and brows of the game's own generic players: (skin, values). No face values."""
+        found = []
+        for row in range(3335):
+            prof, at = self._prof + 299*row, self._look + 236*row
+            look = self._players[at:at+236]
+            if (row in self._owners or not self._players[prof+239] & 4 or not self._players[prof+36]
+                    or look[38] not in HAIR_STYLES or not any(look[29:31]) or not any(look[33:35])):
+                continue
+            found.append(((look[16], look[17]), bytes(look[12:16]), bytes(look[29:35]), look[36], look[38]))
+        return found
+
+    def give_hair(self, row, choose):
+        """Fill the empty hair of a former scan. choose: donors, sorted by distance of skin tone -> one of them."""
+        self._rows(row)
+        at = self._look + 236*row
+        skin = self._players[at+16], self._players[at+17]
+        ordered = sorted(self.hair_donors(), key=lambda d: (abs(d[0][0]-skin[0]) + abs(d[0][1]-skin[1]), d))
+        return choose(ordered)
+
+    def set_hair(self, row, hair):
+        """Change nothing but hair, beard and brow bytes of one edition player."""
+        self._rows(row)
+        at = self._look + 236*row
+        _, beard, colors, roughness, style = hair
+        self._players[at+12:at+16] = beard
+        self._players[at+29:at+35] = colors
+        self._players[at+36] = roughness
+        self._players[at+38] = style
 
     def set_club(self, team, slots, lineups):
         """Install five SP first, bullpen below slot 30 and five field/order pairs."""
