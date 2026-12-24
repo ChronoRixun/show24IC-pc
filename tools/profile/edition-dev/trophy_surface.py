@@ -3,7 +3,7 @@ import struct
 
 import numpy as np
 from PIL import Image
-COLORS = {"forest": (10, 58, 46), "green": (16, 122, 78), "cream": (250, 240, 214), "gold": (238, 176, 52), "light": (255, 222, 130), "teal": (70, 204, 193)}
+COLORS = {"forest": (10, 58, 46), "green": (16, 122, 78), "cream": (250, 240, 214), "gold": (255, 206, 92), "light": (255, 234, 168), "teal": (70, 204, 193)}
 ORDER = ("forest", "green", "cream", "gold", "light", "teal")
 
 
@@ -40,7 +40,7 @@ def color(size=1024):
 def roughness(size=1024):
     """Gold is polished, enamel a little less, the ball is dull. As grey."""
     a = np.full((size, size), 150, np.uint8)
-    values = {"gold": 62, "light": 55, "forest": 95, "green": 80, "teal": 80, "cream": 105}
+    values = {"gold": 44, "light": 38, "forest": 95, "green": 80, "teal": 80, "cream": 105}
     for i, name in enumerate(ORDER):
         a[: size // 8, i * size // 8:(i + 1) * size // 8] = values[name]
     return Image.fromarray(np.stack([a] * 3, -1))
