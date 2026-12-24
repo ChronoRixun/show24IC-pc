@@ -264,19 +264,49 @@ def add_hair(roster, teams, chosen):
             roster.set_hair(row, chosen[key])
 
 
-def build(sources, teams, team_editor):
-    files, all_ids, hair = {}, set(), {}
+COACH_AGE = 50  # where no birth date was found
+
+
+def add_coaches(roster, teams, coaches, chosen):
+    """The country's real managers and coaches by name, with the looks of the game's own invented ones.
+
+    Skin tone follows one of the team's players and the hair fits the age. Nobody gets the look a second time.
+    The name decides, so everybody looks the same in every file and every build. Returns their roster IDs.
+    """
+    ids, models = set(), roster.coach_models()
+    for team in teams:
+        rows, slots = roster.staff(team["id"]), sorted(roster.slots(team["id"]).values())
+        people = coaches[team["code"]]
+        if len(people) != len(rows):
+            raise ValueError(f"{team['code']} needs {len(rows)} coaches")
+        for row, person in zip(rows, people):
+            key, age = (team["id"], row), person["age"] or COACH_AGE
+            if key not in chosen:
+                pick = zlib.crc32(f"{team['code']} {person['first']} {person['last']}".encode("utf-8"))
+                skin = roster.skin(slots[pick % len(slots)])
+                taken = {used for used, _ in chosen.values()}
+                near = sorted((m for m in models if m[0] not in taken),
+                              key=lambda m: (abs(m[1][2][16]-skin[0]) + abs(m[1][2][17]-skin[1]) + 2*abs(roster.coach(m[0])["age"]-age), m[0]))
+                chosen[key] = near[(pick >> 8) % 6]
+            roster.set_coach(row, person["first"], person["last"], person["number"], age, chosen[key][1])
+            ids.add(roster.coach(row)["id"])
+    return ids
+
+
+def build(sources, teams, team_editor, coaches):
+    files, all_ids, staff_ids, hair, looks = {}, set(), set(), {}, {}
     for name in ("PLAYERS.BIN", "ROSTER.DAT", "ROSTER_LIVE.DAT", "ROSTER_INJ.DAT", "ROSTER_MTO.DAT"):
         roster = rp.Roster.from_source(name, lambda key: sources[STATS+key])
         ids, rows = populate(roster, teams)
         add_hair(roster, teams, hair)
         all_ids.update(ids)
+        staff_ids |= add_coaches(roster, teams, coaches, looks)
         roster.edit_sections(team_editor, clear_stats)
         files.update({STATS+k: v for k, v in roster.outputs().items()})
         if roster.teamfile:
             files[STATS+"STATS.BIN"] = clear_stats(sources[STATS+"STATS.BIN"], rows)
-    files[ASSETS] = aliases(sources[ASSETS], all_ids, True)
-    files[JERSEYS] = aliases(sources[JERSEYS], all_ids, False)
+    files[ASSETS] = aliases(sources[ASSETS], all_ids | staff_ids, True)
+    files[JERSEYS] = aliases(sources[JERSEYS], all_ids | staff_ids, False)
     files[PLAYER_AUDIO] = clear_player_audio(sources[PLAYER_AUDIO], all_ids)
     files[PA] = neutral_pa(sources[PA], all_ids)
     return files

@@ -173,11 +173,11 @@ class Roster:
         self._look = app
         self._att = _table(p, app + 236*3335, "PLR_ATT", 3335)
         self._pit = _table(p, self._att + 37*3335, "PLR_PITCH_ATT", 3335)
-        _table(p, self._pit + 31*3335, "D_COACH_PROF", 575)
+        self._coach = _table(p, self._pit + 31*3335, "D_COACH_PROF", 575)
         teams = _table(t, _start(t), "D_TEAM_PROF", 131)
         stats = _table(t, teams + 95*131, "D_TEAM_STATS", 131)
         self._helper = _table(t, stats + 314*131, "D_ROSTER_HLPR", 131)
-        _table(t, self._helper + 503*131, "D_COACH_STAFF", 131)
+        self._staff = _table(t, self._helper + 503*131, "D_COACH_STAFF", 131)
         for team in range(16):
             if struct.unpack_from("<I", t, teams + 95*team + 46)[0] != team:
                 raise ValueError("unexpected team id")
@@ -303,6 +303,10 @@ class Roster:
         at = self._look + 236*row
         return not any(self._players[at+12:at+16]) and not any(self._players[at+29:at+35]) and not any(self._players[at+37:at+41])
 
+    def skin(self, row):
+        at = self._look + 236*row + 16
+        return self._players[at], self._players[at+1]
+
     def hair_donors(self):
         """Hair, beard and brows of the game's own generic players: (skin, values). No face values."""
         found = []
@@ -332,6 +336,45 @@ class Roster:
         self._players[at+29:at+35] = colors
         self._players[at+36] = roughness
         self._players[at+38] = style
+
+    def staff(self, team):
+        """Rows of manager, hitting, pitching, first and third base coach of one edition club."""
+        _integer("team", team, 0, 15)
+        refs = struct.unpack_from("<5H", self._teams, self._staff + 13*team + 1)
+        if not all(0 < ref <= 575 for ref in refs):
+            raise ValueError(f"team {team} needs five coaches")
+        return [ref-1 for ref in refs]
+
+    def coach(self, row):
+        """Read a detached coach. The file describes these columns itself."""
+        raw = self._players[self._coach + 453*row:self._coach + 453*(row+1)]
+        return dict(id=struct.unpack_from("<H", raw, 5)[0], first=raw[9:25].split(b"\0", 1)[0].decode("latin-1"),
+                    last=raw[25:41].split(b"\0", 1)[0].decode("latin-1"), age=raw[41], number=raw[49],
+                    invented=raw[50] == 1, skin=(raw[233], raw[234]), hair=raw[255], record=bytes(raw[42:43] + raw[51:59]))
+
+    def coach_models(self):
+        """The game's own invented coaches with everyday hair, none of them on an edition club: (row, look).
+
+        Look is height and weight, worn gear and the whole appearance: a face that belongs to nobody."""
+        ours, found = {row for team in range(16) for row in self.staff(team)}, []
+        for row in range(575):
+            raw = self._players[self._coach + 453*row:self._coach + 453*(row+1)]
+            if row not in ours and raw[50] == 1 and raw[255] in HAIR_STYLES and any(raw[250:252]):
+                found.append((row, (bytes(raw[46:49]), bytes(raw[111:197]), bytes(raw[217:453]))))
+        return found
+
+    def set_coach(self, row, first, last, number, age, look):
+        """Name, number and age are the person's, the look is an invented coach's. His record starts at zero."""
+        if row not in {r for team in range(16) for r in self.staff(team)}:
+            raise ValueError(f"coach {row!r} is not on an edition club")
+        at = self._coach + 453*row
+        raw = self._players[at:at+453]
+        raw[9:25], raw[25:41] = _name(first, True), _name(last, True)
+        raw[41], raw[42] = _integer("age", age, 18, 99), 1
+        raw[49], raw[50] = _integer("number", number, 0, 99), 1  # 1: invented, so no scanned face
+        raw[51:59] = bytes(8)  # wins, losses, playoffs, titles
+        raw[46:49], raw[111:197], raw[217:453] = look
+        self._players[at:at+453] = raw
 
     def set_club(self, team, slots, lineups):
         """Install five SP first, bullpen below slot 30 and five field/order pairs."""
