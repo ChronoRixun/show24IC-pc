@@ -246,20 +246,21 @@ def neutral_pa(data, ids):
 
 def add_hair(roster, teams, chosen):
     """Our players sit in rows of scanned stars, whose hair is part of the scan. With the generic face it is gone.
+    The others would keep the hair the game made for somebody else, a bald head included, and another one per file.
 
-    Each of them gets hair, beard and brow colors of one of the 40 generic players with the closest skin tone.
+    So everybody gets hair, beard and brow colors of one of the 40 generic players with the closest skin tone.
     The name decides which, so a player looks the same in every file and every build.
     """
     for team in teams:
-        rows = {roster.player(row)["first"] + " " + roster.player(row)["last"]: row for row in roster.slots(team["id"]).values()}
-        for player in team["players"]:
+        slots, names = roster.slots(team["id"]), []
+        for (_, row), player in zip(sorted(slots.items()), team["players"], strict=True):
             name = player["first"] + " " + player["last"]
-            row = rows[name]
-            if not roster.scanned_look(row):
-                continue
-            key = team["id"], name
+            if roster.player(row)["first"] + " " + roster.player(row)["last"] != name:
+                raise ValueError(f"{team['code']} is not in roster order at {name}")
+            # Puerto Rico has two players called Edwin Díaz. The second one takes the next look.
+            key, names = (team["id"], name, names.count(name)), names + [name]
             if key not in chosen:
-                pick = zlib.crc32(f"{team['code']} {name}".encode("utf-8"))
+                pick = zlib.crc32(f"{team['code']} {name}".encode("utf-8")) + key[2]
                 chosen[key] = roster.give_hair(row, lambda donors: donors[pick % min(40, len(donors))])
             roster.set_hair(row, chosen[key])
 

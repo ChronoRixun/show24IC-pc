@@ -320,7 +320,7 @@ class Roster:
         return found
 
     def give_hair(self, row, choose):
-        """Fill the empty hair of a former scan. choose: donors, sorted by distance of skin tone -> one of them."""
+        """Hair for one edition player. choose: donors, sorted by distance of skin tone -> one of them."""
         self._rows(row)
         at = self._look + 236*row
         skin = self._players[at+16], self._players[at+17]
