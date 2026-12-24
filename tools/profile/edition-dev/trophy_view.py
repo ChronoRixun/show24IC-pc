@@ -6,9 +6,9 @@ import trophy_shape as cup3d, trophy_surface as atlas
 TEX=np.asarray(atlas.color(),np.float32)/255
 def sky(d):
     y=d[...,1]; up=np.clip(y,0,1)[...,None]; dn=np.clip(-y,0,1)[...,None]
-    c=np.array([.80,.86,.95])*(.45+.75*up)+np.array([.22,.30,.18])*dn
+    c=np.array([.95,.95,.95])*(.62+.75*up)+np.array([.10,.08,.06])*dn
     key=np.clip((d*np.array([.45,.65,.61])).sum(-1),0,1)[...,None]; rim=np.clip((d*np.array([-.8,.3,-.4])).sum(-1),0,1)[...,None]
-    return c*.62+2.2*key**24+.55*key**4+.5*rim**6
+    return c*.80+2.2*key**24+.55*key**4+.5*rim**6
 def draw(size,yaw,pitch,scale=1.0,bg=(236,236,236),ss=3,cy=.77):
     W,H=size[0]*ss,size[1]*ss; img=np.ones((H,W,3),np.float32)*np.array(bg,np.float32)/255; Z=np.full((H,W),-1e9,np.float32)
     a,b=math.radians(yaw),math.radians(pitch); R=np.array([[1,0,0],[0,math.cos(b),-math.sin(b)],[0,math.sin(b),math.cos(b)]])@np.array([[math.cos(a),0,math.sin(a)],[0,1,0],[-math.sin(a),0,math.cos(a)]]); s=H/1.75*scale

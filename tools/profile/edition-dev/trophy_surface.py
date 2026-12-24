@@ -3,7 +3,7 @@ import struct
 
 import numpy as np
 from PIL import Image
-COLORS = {"forest": (10, 58, 46), "green": (16, 122, 78), "cream": (250, 240, 214), "gold": (255, 206, 92), "light": (255, 234, 168), "teal": (70, 204, 193)}
+COLORS = {"forest": (0, 59, 41), "green": (0, 107, 67), "cream": (255, 243, 213), "gold": (255, 199, 59), "light": (255, 226, 140), "teal": (0, 201, 172)}
 ORDER = ("forest", "green", "cream", "gold", "light", "teal")
 
 

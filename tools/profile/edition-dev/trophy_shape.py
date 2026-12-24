@@ -72,45 +72,47 @@ def lathe(mesh, part, profile, sides, uv, smooth=True, turn=0.0):
             mesh.face(part, quad, uv)
 
 
-def plate(mesh, part, center, right, up, w, h, depth, uv, rim=None):
-    """A raised rhombus: center on the surface, right and up as directions, half sizes w and h."""
-    out = unit(cross(right, up))
-    def at(x, y, z): return tuple(c + x*r + y*u + z*o for c, r, u, o in zip(center, right, up, out))
-    corners = [(0, -h), (w, 0), (0, h), (-w, 0)]
-    top = [at(x * 0.86, y * 0.86, depth) for x, y in corners]
-    low = [at(x, y, -0.03) for x, y in corners]
-    mesh.face(part, top, uv)
-    for i in range(4):
-        j = (i + 1) % 4
-        mesh.face(part, [low[i], low[j], top[j], top[i]], rim or uv)
+def prism(mesh, part, shape, low, high, uv, back=False, rim=None, sides=None):
+    """A flat piece: a convex outline in x-y, counter-clockwise seen from the front, from depth low to high.
+    back turns it half around the y axis, so the same piece looks to the other side.
+    sides: only these edges get a side face, for pieces whose ends are hidden."""
+    f = -1.0 if back else 1.0
+    def at(p, z): return (f * p[0], p[1], f * z)
+    mesh.face(part, [at(p, high) for p in shape], uv)
+    for i, (p, q) in enumerate(zip(shape, shape[1:] + shape[:1])):
+        if sides and i not in sides:
+            continue
+        mesh.face(part, [at(p, low), at(q, low), at(q, high), at(p, high)], rim or uv)
 
 
-def bar(mesh, part, path, wide, thick, uv):
-    """A square rod along points in the x-y plane (z = 0), closed at both ends."""
-    frames = []
+def rhombus(x, y, w, h): return [(x, y - h), (x + w, y), (x, y + h), (x - w, y)]
+
+
+def rod(mesh, part, path, wide, thick, uv, edge=0.3):
+    """A rod with broken edges along points in the x-y plane (z = 0). Its ends are open: they have to be inside something.
+    wide: half its depth, thick: half its width as seen from the front."""
+    e, d = edge * thick, edge * thick
+    section = [(thick, wide - d), (thick - e, wide), (e - thick, wide), (-thick, wide - d),
+               (-thick, d - wide), (e - thick, -wide), (thick - e, -wide), (thick, d - wide)]
+    rings = []
     for i, p in enumerate(path):
-        a, b = path[max(0, i-1)], path[min(len(path)-1, i+1)]
-        t = unit((b[0]-a[0], b[1]-a[1], 0))
-        n = (-t[1], t[0], 0)
-        stretch = 1.0
-        if 0 < i < len(path)-1:
-            t0 = unit((p[0]-a[0], p[1]-a[1], 0))
-            stretch = 1 / max(0.5, dot(t0, t))
-        q = thick * stretch
-        frames.append([(p[0] + n[0]*q*s, p[1] + n[1]*q*s, wide*z) for s, z in ((1, 1), (1, -1), (-1, -1), (-1, 1))])
-    for f, g in zip(frames, frames[1:]):
-        for i in range(4):
-            j = (i + 1) % 4
+        a, b = path[max(0, i - 1)], path[min(len(path) - 1, i + 1)]
+        t0 = unit((p[0] - a[0], p[1] - a[1], 0)) if i else unit((b[0] - p[0], b[1] - p[1], 0))
+        t1 = unit((b[0] - p[0], b[1] - p[1], 0)) if i + 1 < len(path) else t0
+        t = unit((t0[0] + t1[0], t0[1] + t1[1], 0))
+        stretch = 1 / max(0.5, dot(t0, t))
+        rings.append([(p[0] - t[1] * n * stretch, p[1] + t[0] * n * stretch, z) for n, z in section])
+    def add(points, away):
+        if dot(normal(*points[:3]), away) < 0:
+            points = points[::-1]
+        mesh.face(part, points, uv)
+    count = len(section)
+    for f, g in zip(rings, rings[1:]):
+        mid = tuple(sum(p[k] for p in f + g) / (2 * count) for k in range(3))
+        for i in range(count):
+            j = (i + 1) % count
             quad = [f[i], g[i], g[j], f[j]]
-            mid = tuple(sum(p[k] for p in f + g) / 8 for k in range(3))
-            if dot(normal(*quad[:3]), sub(quad[0], mid)) < 0:
-                quad.reverse()
-            mesh.face(part, quad, uv)
-    for f, g in ((frames[0], frames[1]), (frames[-1], frames[-2])):
-        cap = list(f)
-        if dot(normal(*cap[:3]), sub(f[0], g[0])) < 0:
-            cap.reverse()
-        mesh.face(part, cap, uv)
+            add(quad, sub(tuple(sum(p[k] for p in quad) / 4 for k in range(3)), mid))
 
 
 def ball(mesh, center, radius, rows, cols):
@@ -133,34 +135,39 @@ def ball(mesh, center, radius, rows, cols):
 def build():
     m = Mesh()
     s = SWATCH
-    # Foot and drum: eight sides, a flat one to the front. The stand takes up the bases of the diamond.
-    lathe(m, PAINTED, [(0.0, 0.0), (0.392, 0.0), (0.392, 0.055), (0.360, 0.085)][1:], 8, s["gold"], False, 0.5)
-    lathe(m, PAINTED, [(0.360, 0.085), (0.345, 0.380)], 8, s["forest"], False, 0.5)
-    lathe(m, PAINTED, [(0.345, 0.380), (0.372, 0.400), (0.372, 0.440), (0.300, 0.470)], 8, s["gold"], False, 0.5)
-    lathe(m, PAINTED, [(0.300, 0.470), (0.215, 0.545)], 8, s["green"], False, 0.5)
-    lathe(m, PAINTED, [(0.215, 0.545), (0.090, 0.565)], 8, s["gold"], False, 0.5)
-    for quarter in range(4):
-        a = quarter * math.pi / 2
-        out, right = (math.sin(a), 0.0, math.cos(a)), (math.cos(a), 0.0, -math.sin(a))
-        flat = 0.3525 * math.cos(math.pi / 8)
-        plate(m, PAINTED, (out[0]*flat, 0.232, out[2]*flat), right, (0.0, 1.0, 0.0), 0.110, 0.110, 0.012, s["gold"])
-        plate(m, PAINTED, (out[0]*(flat+0.012), 0.232, out[2]*(flat+0.012)), right, (0.0, 1.0, 0.0), 0.080, 0.080, 0.010, s["cream"])
-    # Stem with a knot shaped like a base.
-    lathe(m, GOLD_PART, [(0.105, 0.560), (0.055, 0.610), (0.048, 0.640), (0.105, 0.690), (0.048, 0.740), (0.060, 0.765)], 20, s["gold"])
-    # The bowl: wide mouth, straight flanks as in the logo, a lip, and the inside.
-    lathe(m, GOLD_PART, [(0.060, 0.765), (0.150, 0.800), (0.232, 0.880), (0.282, 0.980), (0.306, 1.100), (0.318, 1.200),
-                         (0.345, 1.215), (0.345, 1.250), (0.322, 1.262), (0.285, 1.235), (0.255, 1.130)], 32, s["gold"])
-    # Two square handles, left and right.
+    # Pedestal: eight sides, a flat one to the front. The hands of the scene hold it left and right.
+    lathe(m, GOLD_PART, [(0.405, 0.0), (0.405, 0.034), (0.392, 0.046)], 8, s["gold"], False, 0.5)
+    lathe(m, PAINTED, [(0.392, 0.046), (0.345, 0.190)], 8, s["forest"], False, 0.5)
+    lathe(m, PAINTED, [(0.345, 0.190), (0.350, 0.193), (0.345, 0.213), (0.338, 0.215)], 8, s["teal"], False, 0.5)
+    lathe(m, PAINTED, [(0.338, 0.215), (0.312, 0.243), (0.150, 0.247)], 8, s["forest"], False, 0.5)
+    lathe(m, GOLD_PART, [(0.192, 0.244), (0.192, 0.260), (0.178, 0.268), (0.090, 0.365), (0.0, 0.372)], 8, s["gold"], False, 0.5)
+    # The baseball diamond is the stem: gold rim, green field, base paths, three bases and home plate, on both sides.
+    middle, deep = 0.590, 0.078
+    for back in (False, True):
+        prism(m, GOLD_PART, rhombus(0.0, middle, 0.262, 0.262), 0.0, deep, s["gold"], back)
+        prism(m, PAINTED, rhombus(0.0, middle, 0.232, 0.232), deep - 0.01, deep + 0.006, s["green"], back)
+        face, r = deep + 0.006, 0.142
+        spots = [(0.0, middle - r), (r, middle), (0.0, middle + r), (-r, middle)]
+        for (ax, ay), (bx, by) in zip(spots, spots[1:] + spots[:1]):
+            t = unit((bx - ax, by - ay, 0))
+            n = (-t[1] * 0.0085, t[0] * 0.0085)
+            prism(m, GOLD_PART, [(ax - n[0], ay - n[1]), (bx - n[0], by - n[1]), (bx + n[0], by + n[1]), (ax + n[0], ay + n[1])],
+                  face - 0.004, face + 0.006, s["gold"], back, sides=(0, 2))
+        for x, y in spots[1:]:
+            prism(m, PAINTED, rhombus(x, y, 0.050, 0.050), face - 0.004, face + 0.016, s["cream"], back)
+        prism(m, PAINTED, [(0.0, middle - r - 0.052), (0.048, middle - r - 0.012), (0.048, middle - r + 0.036), (-0.048, middle - r + 0.036),
+                           (-0.048, middle - r - 0.012)], face - 0.004, face + 0.016, s["cream"], back)
     for side in (1, -1):
-        bar(m, GOLD_PART, [(side*0.290, 1.165), (side*0.455, 1.165), (side*0.455, 1.010), (side*0.350, 0.890), (side*0.215, 0.865)],
-            0.040, 0.026, s["gold"])
-    # The green diamond, front and back, on a cream one.
-    for z in (1, -1):
-        right = (float(z), 0.0, 0.0)
-        lean = unit((0.0, 1.0, 0.16 * z))
-        plate(m, PAINTED, (0.0, 1.030, 0.291*z), right, lean, 0.166, 0.166, 0.010, s["light"], s["gold"])
-        plate(m, PAINTED, (0.0, 1.030, 0.301*z), right, lean, 0.134, 0.134, 0.008, s["green"], s["teal"])
-    ball(m, (0.0, 1.335, 0.0), 0.198, 16, 26)
+        # The frame around it, bent like a hip, and the angular handle that runs into it.
+        path = [(0.085, 0.930), (0.165, 0.850), (0.230, 0.755), (0.272, 0.665), (0.300, 0.590), (0.238, 0.450), (0.080, 0.250)]
+        rod(m, GOLD_PART, [(side * x, y) for x, y in path], 0.092, 0.027, s["gold"])
+        path = [(0.290, 1.188), (0.452, 1.188), (0.478, 1.160), (0.478, 1.000), (0.462, 0.960), (0.262, 0.735)]
+        rod(m, GOLD_PART, [(side * x, y) for x, y in path], 0.050, 0.031, s["gold"])
+    # The bowl: twelve flat sides that meet in a point, a dark green band, a gold lip, and the inside.
+    lathe(m, GOLD_PART, [(0.0, 0.775), (0.262, 0.965), (0.333, 1.212)], 12, s["gold"], False, 0.5)
+    lathe(m, PAINTED, [(0.336, 1.212), (0.340, 1.250)], 12, s["forest"], False, 0.5)
+    lathe(m, GOLD_PART, [(0.340, 1.250), (0.354, 1.256), (0.354, 1.284), (0.342, 1.294), (0.312, 1.294), (0.262, 1.105), (0.0, 1.095)], 12, s["gold"], False, 0.5)
+    ball(m, (0.0, 1.327, 0.0), 0.206, 18, 30)
     return m
 
 
