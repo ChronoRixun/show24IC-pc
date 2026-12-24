@@ -137,8 +137,8 @@ def build():
     s = SWATCH
     # Pedestal: eight sides, a flat one to the front. The hands of the scene hold it left and right.
     lathe(m, GOLD_PART, [(0.405, 0.0), (0.405, 0.034), (0.392, 0.046)], 8, s["gold"], False, 0.5)
-    lathe(m, PAINTED, [(0.392, 0.046), (0.345, 0.190)], 8, s["forest"], False, 0.5)
-    lathe(m, PAINTED, [(0.345, 0.190), (0.350, 0.193), (0.345, 0.213), (0.338, 0.215)], 8, s["teal"], False, 0.5)
+    lathe(m, PAINTED, [(0.392, 0.046), (0.349, 0.180)], 8, s["forest"], False, 0.5)
+    lathe(m, PAINTED, [(0.349, 0.180), (0.357, 0.184), (0.350, 0.211), (0.338, 0.215)], 8, s["teal"], False, 0.5)
     lathe(m, PAINTED, [(0.338, 0.215), (0.312, 0.243), (0.150, 0.247)], 8, s["forest"], False, 0.5)
     lathe(m, GOLD_PART, [(0.192, 0.244), (0.192, 0.260), (0.178, 0.268), (0.090, 0.365), (0.0, 0.372)], 8, s["gold"], False, 0.5)
     # The baseball diamond is the stem: gold rim, green field, base paths, three bases and home plate, on both sides.

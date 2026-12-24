@@ -3,7 +3,7 @@ import struct
 
 import numpy as np
 from PIL import Image
-COLORS = {"forest": (0, 59, 41), "green": (0, 107, 67), "cream": (255, 243, 213), "gold": (255, 199, 59), "light": (255, 226, 140), "teal": (0, 201, 172)}
+COLORS = {"forest": (0, 44, 31), "green": (0, 107, 67), "cream": (255, 243, 213), "gold": (255, 199, 59), "light": (255, 226, 140), "teal": (40, 235, 205)}
 ORDER = ("forest", "green", "cream", "gold", "light", "teal")
 
 
@@ -40,19 +40,20 @@ def color(size=1024):
 def roughness(size=1024):
     """Gold is polished, enamel a little less, the ball is dull. As grey."""
     a = np.full((size, size), 150, np.uint8)
-    values = {"gold": 36, "light": 32, "forest": 95, "green": 80, "teal": 80, "cream": 105}
+    values = {"gold": 66, "light": 60, "forest": 95, "green": 80, "teal": 80, "cream": 105}
     for i, name in enumerate(ORDER):
         a[: size // 8, i * size // 8:(i + 1) * size // 8] = values[name]
     return Image.fromarray(np.stack([a] * 3, -1))
 
 
 def metal(target):
-    """8x8: one dot per swatch in the first row, white for gold and light gold. Smaller copies are not metal."""
+    """8x8: one dot per swatch in the first row, light grey for gold and light gold: with pure metal
+    the bowl mirrored nothing but dark grass in the game. Smaller copies are not metal."""
     black = struct.pack("<HHI", 0, 0, 0)
     dots = sum((0 if ORDER[x] in ("gold", "light") else 1) << (2 * x) for x in range(4)) | 0x55555500
-    first = struct.pack("<HHI", 0xffff, 0, dots)
+    first = struct.pack("<HHI", 0xce79, 0, dots)
     dots = sum((0 if x + 4 < len(ORDER) and ORDER[x + 4] in ("gold", "light") else 1) << (2 * x) for x in range(4)) | 0x55555500
-    second = struct.pack("<HHI", 0xffff, 0, dots)
+    second = struct.pack("<HHI", 0xce79, 0, dots)
     out = bytearray(black * (target.size // 8))
     out[0:8], out[8:16] = first, second  # neighbours in the tiled order, too
     return bytes(out)
