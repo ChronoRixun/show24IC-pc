@@ -119,22 +119,29 @@ class PlayerTests(unittest.TestCase):
     def test_hair(self):
         """Nobody stays bald because the scan is off. Only hair, beard and brows change, the same in every file."""
         allowed = {*range(12, 16), *range(29, 35), 36, 38}
-        chosen, again = {}, {}
+        chosen, again, seen = {}, {}, {}
         for name in ("PLAYERS.BIN", "ROSTER.DAT", "ROSTER_LIVE.DAT", "ROSTER_INJ.DAT", "ROSTER_MTO.DAT"):
             roster = rp.Roster.from_source(name, lambda key: (GAME / "FRONTEND/STATS" / key).read_bytes())
             players.populate(roster, TEAMS)
             before, look = bytes(roster._players), roster._look
-            empty = [row for team in range(16) for row in roster.slots(team).values() if roster.scanned_look(row)]
-            self.assertGreater(len(empty), 350)
+            ours = [row for team in range(16) for row in roster.slots(team).values()]
+            self.assertEqual(len(ours), 416)
             players.add_hair(roster, TEAMS, chosen)
             after = bytes(roster._players)
             changed = {i for i, (x, y) in enumerate(zip(before, after)) if x != y}
-            self.assertEqual({(i - look) // 236 for i in changed} - set(empty), set())
+            self.assertEqual({(i - look) // 236 for i in changed} - set(ours), set())
             self.assertLessEqual({(i - look) % 236 for i in changed}, allowed)
-            for row in empty:
+            for row in ours:
                 self.assertIn(after[look + 236*row + 38], rp.HAIR_STYLES)
                 self.assertTrue(any(after[look + 236*row + 29:look + 236*row + 31]))
                 self.assertFalse(roster.scanned_look(row))
+            for team in TEAMS:
+                for row in roster.slots(team["id"]).values():
+                    p = roster.player(row)
+                    who = team["id"], p["first"], p["last"], p["jersey"]
+                    at = look + 236*row
+                    self.assertEqual(seen.setdefault(who, after[at+12:at+16] + after[at+29:at+35] + after[at+38:at+39]),
+                                     after[at+12:at+16] + after[at+29:at+35] + after[at+38:at+39])
             if name == "PLAYERS.BIN":
                 first = after
                 second = rp.Roster.from_source(name, lambda key: (GAME / "FRONTEND/STATS" / key).read_bytes())
@@ -142,6 +149,7 @@ class PlayerTests(unittest.TestCase):
                 players.add_hair(second, TEAMS, again)
                 self.assertEqual(bytes(second._players), first)
         self.assertGreater(len({hair[4] for hair in chosen.values()}), 20)
+        self.assertEqual((len(chosen), len(seen)), (416, 416))
 
     @unittest.skipUnless((GAME / overlay.ROSTERS).exists(), "set SHOW24_BASE for disc tests")
     def test_all_variants(self):
