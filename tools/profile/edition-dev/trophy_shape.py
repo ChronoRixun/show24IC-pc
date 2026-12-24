@@ -1,7 +1,7 @@
 """Our own tournament cup as a mesh, drawn from numbers only. Units and size of the prop it stands in for:
 foot radius 0.39, height 1.53, so the hands of the scene fit. y is up, the front looks to +z.
 
-Two parts: PAINTED takes its colours from an atlas, GOLD is one plain gold surface.
+Two parts, PAINTED and GOLD. The game's file has one surface for both, coloured by swatches.
 """
 import math
 import struct
@@ -172,27 +172,27 @@ def build():
 
 
 def tables(points, corners):
-    """The game's three point tables and its triangle list. Unused places are points at the origin and empty triangles."""
-    mesh = build()
-    first, room = (0, 1601), (1601, points - 1601)
+    """The game's three point tables and its triangle list, both parts in one. Unused places are points at the origin
+    and empty triangles."""
+    verts, index = [], []
+    for part, tris in build().parts:
+        index += [len(verts) + i for t in tris for i in t]
+        verts += part
+    if len(verts) > points or len(index) > corners:
+        raise ValueError("the cup has too many points or triangles")
     place, frame, pairs = (bytearray(points * n) for n in (20, 16, 12))
-    index = []
-    for (verts, tris), start, space, count in zip(mesh.parts, first, room, corners):
-        if len(verts) > space or 3 * len(tris) > count:
-            raise ValueError("the cup has too many points or triangles")
-        for i, (p, n, uv) in enumerate(verts):
-            side = unit(cross((0.0, 1.0, 0.0), n)) if abs(n[1]) < 0.99 else (1.0, 0.0, 0.0)
-            struct.pack_into("<4f4B", place, 20 * (start + i), *p, p[2], 254, 254, 254, 254)
-            struct.pack_into("<8e", frame, 16 * (start + i), *side, 1.0, *n, n[2])
-            struct.pack_into("<2e2f", pairs, 12 * (start + i), *uv, *uv)
-        flat = [i for t in tris for i in t]
-        index += flat + [0] * (count - len(flat))
-    return bytes(place + frame + pairs) + struct.pack(f"<{len(index)}H", *index)
+    for i, (p, n, uv) in enumerate(verts):
+        side = unit(cross((0.0, 1.0, 0.0), n)) if abs(n[1]) < 0.99 else (1.0, 0.0, 0.0)
+        struct.pack_into("<4f4B", place, 20 * i, *p, p[2], 254, 254, 254, 254)
+        struct.pack_into("<8e", frame, 16 * i, *side, 1.0, *n, n[2])
+        struct.pack_into("<2e2f", pairs, 12 * i, *uv, *uv)
+    index += [0] * (corners - len(index))
+    return bytes(place + frame + pairs) + struct.pack(f"<{corners}H", *index)
 
 
 if __name__ == "__main__":
     mesh = build()
-    for name, (v, t), room in zip(("painted", "gold"), mesh.parts, ((1601, 1592), (1395, 960))):
+    for name, (v, t), room in zip(("painted", "gold"), mesh.parts, ((3258, 2808), (3258, 2808))):
         print(name, "vertices", len(v), "of", room[0], "triangles", len(t), "of", room[1])
         bad = sum(dot(cross(sub(v[b][0], v[a][0]), sub(v[c][0], v[a][0])), v[a][1]) <= 0 for a, b, c in t)
         print("  faces against their normal:", bad, "| y", min(p[0][1] for p in v), max(p[0][1] for p in v), "| far", max(math.hypot(p[0][0], p[0][2]) for p in v))

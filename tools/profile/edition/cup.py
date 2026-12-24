@@ -67,10 +67,10 @@ BANKS = {  # game file: SHA-256 of the 1.00 original
         "d779d805999c2c98f6df882c68a3f124f5bc1c03b3ccfc09e5ede4ba8b927460",
     "PS4/STADIUMS/COMMON/SCOREBOARD/SCOREBOARDIMAGES.TEX":
         "457415b66cf27c78767211a8eb4ccb57c14186162ef2eb57e45bc3fffb61cc92",
-    "PS4/STADIUMS/PROPS/WS_TROPHY.TEX":
-        "6e14ff8067e0f82785784b2ad59cc964e6443254713648716cb8286949b5d9ad",
-    "PS4/STADIUMS/PROPS/WS_TROPHY.0.PS4":
-        "6ee804fbfd3a611a6bb6bca7f7fdaf865da1cc056dbdb2444a8580efd35d7da1",
+    "PS4/STADIUMS/PROPS/TROPHY_WS.TEX":
+        "85303e26f78659f17400f7a9ce5ca741d4fe078b181c76045e23cc5e2f2ec977",
+    "PS4/STADIUMS/PROPS/TROPHY_WS.0.PS4":
+        "bd89ec746714762b56335b55c3d099eedeed22f000b9c6ac0088a463068bb5d9",
     "PS4/STADIUMS/PROPS/WS_PODIUM.TEX":
         "8b4cbb2ecfa8136a77a51323292f462f62ca3acc646b0ec4da0b3dbaf4d813cc",
     "PS4/STADIUMS/COMMON/FIELDLOGOS.TEX":
@@ -89,8 +89,9 @@ BANKS = {  # game file: SHA-256 of the 1.00 original
 SPORT = "PS4/CHARACTERS/MASTERFILES/PLAYERTEXTURES.TEX"
 GRASS = "PS4/STADIUMS/COMMON/FIELDLOGOS.TEX"
 TABLE = "PS4/STADIUMS/PROPS/WS_PODIUM.TEX"
-TROPHY = "PS4/STADIUMS/PROPS/WS_TROPHY.TEX"
-SHAPE = "PS4/STADIUMS/PROPS/WS_TROPHY.0.PS4"
+# The celebration scenes take prop 130655, Trophy_WS. WS_TROPHY next to it is not in any of them.
+TROPHY = "PS4/STADIUMS/PROPS/TROPHY_WS.TEX"
+SHAPE = "PS4/STADIUMS/PROPS/TROPHY_WS.0.PS4"
 FORMATS = {texbank.BC1: "bc1", texbank.BC3: "bc3", texbank.BC7: "bc7"}
 ROUNDS = {"wildcard": "round1", "wildcard_american": "round1", "wildcard_national": "round1",
           "alds": "quarterfinals", "nlds": "quarterfinals", "alcs": "semifinals", "nlcs": "semifinals",
@@ -106,12 +107,12 @@ CHEST = {"postseason-color": "patch", "worldseries-color": "patch",
 # The sign on the table where the trophy is handed over.
 SIGN = {"ws_signlogo_basecolor": "sign", "ws_signlogo_roughness": "sign-rough",
         "ws_signlogo_ao": "sign-ao", "ws_signlogo_normal": "sign-flat"}
-# Our cup's surface. The two 8x8 pictures are plain values: which swatches are metal, and the gold of the second part.
-CUP = {"ws_trophy-color": "cup-color", "ws_trophy-spec_ps4_roughness": "cup-rough", "ws_trophy-normal": "sign-flat",
-       "gray_100": "cup-metal", "fff0bf": "cup-gold"}
+# Our cup's surface. The 8x8 picture says which swatches are metal.
+CUP = {"ws_trophy-color_ps4": "cup-color", "ws_trophy-spec_ps4_roughness": "cup-rough", "ws_trophy-normal": "sign-flat",
+       "gray_100": "cup-metal", "b3c11726-ambientocclusion": "sign-ao"}
 # The model file: points in three tables, then the triangles. Counts and places stay, so its description fits.
-POINTS, CORNERS = 2996, (4776, 2880)
-TABLES = ((512, POINTS * 20), (76288, POINTS * 16), (124416, POINTS * 12), (60928, sum(CORNERS) * 2))
+POINTS, CORNERS = 3258, 8424
+TABLES = ((512, POINTS * 20), (82944, POINTS * 16), (135168, POINTS * 12), (66048, CORNERS * 2))
 # Every text keeps its place: the game finds them by position. In DISPLAYTEXT a shorter one simply ends earlier, so no
 # gap shows where it is put into a sentence. In OPTIONS the way they are found is not known: filled with spaces.
 TEXTS = {
@@ -260,7 +261,7 @@ def edit_shape(data, shape):
     """Our cup's points and triangles in the places of the old ones, nothing else."""
     if len(shape) != sum(size for _, size in TABLES):
         raise ValueError("tournament cup: wrong size")
-    if struct.unpack_from("<8sI", data, 496) != (b"VOID_VBO", POINTS) or struct.unpack_from("<8sI", data, 60912) != (b"VOID_EBO", sum(CORNERS)):
+    if struct.unpack_from("<8sI", data, 496) != (b"VOID_VBO", POINTS) or struct.unpack_from("<8sI", data, 66032) != (b"VOID_EBO", CORNERS):
         raise ValueError(f"{SHAPE}: unexpected layout")
     out, at = bytearray(data), 0
     for start, size in TABLES:

@@ -40,7 +40,7 @@ def color(size=1024):
 def roughness(size=1024):
     """Gold is polished, enamel a little less, the ball is dull. As grey."""
     a = np.full((size, size), 150, np.uint8)
-    values = {"gold": 44, "light": 38, "forest": 95, "green": 80, "teal": 80, "cream": 105}
+    values = {"gold": 36, "light": 32, "forest": 95, "green": 80, "teal": 80, "cream": 105}
     for i, name in enumerate(ORDER):
         a[: size // 8, i * size // 8:(i + 1) * size // 8] = values[name]
     return Image.fromarray(np.stack([a] * 3, -1))
