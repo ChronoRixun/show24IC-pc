@@ -112,7 +112,8 @@ CUP = {"ws_trophy-color": "cup-color", "ws_trophy-spec_ps4_roughness": "cup-roug
 # The model file: points in three tables, then the triangles. Counts and places stay, so its description fits.
 POINTS, CORNERS = 2996, (4776, 2880)
 TABLES = ((512, POINTS * 20), (76288, POINTS * 16), (124416, POINTS * 12), (60928, sum(CORNERS) * 2))
-# Same length as before, filled with spaces: the game finds these texts by their place in the file.
+# Every text keeps its place: the game finds them by position. In DISPLAYTEXT a shorter one simply ends earlier, so no
+# gap shows where it is put into a sentence. In OPTIONS the way they are found is not known: filled with spaces.
 TEXTS = {
     "PS4/UI/DISPLAYTEXT/FRONTEND.PS4_EN": (
         ("The %1 have defeated the %2 in the %3 World Series. Do you wish to exit the mode?",
@@ -269,13 +270,14 @@ def edit_shape(data, shape):
 
 
 def edit_texts(path, data):
+    fill = b"\0" if "/DISPLAYTEXT/" in path else b" "
     for old, new in TEXTS[path]:
         before, after = old.encode("ascii"), new.encode("ascii")
         if len(after) > len(before) or re.findall("%[0-9]", old) != re.findall("%[0-9]", new):
             raise ValueError(f"{path}: the new text does not fit")
         if data.count(b"\0" + before + b"\0") != (2 if old in TWICE else 1):
             raise ValueError(f"{path}: text not found as expected")
-        data = data.replace(b"\0" + before + b"\0", b"\0" + after.ljust(len(before)) + b"\0")
+        data = data.replace(b"\0" + before + b"\0", b"\0" + after.ljust(len(before), fill) + b"\0")
     return data
 
 

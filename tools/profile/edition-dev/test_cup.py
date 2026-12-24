@@ -65,7 +65,12 @@ def synthetic():
     for path, texts in cup.TEXTS.items():
         data = b"\0" + b"".join(t.encode() + b"\0" + (b"other\0" + t.encode() + b"\0" if t in cup.TWICE else b"") for t, _ in texts)
         edited = cup.edit_texts(path, data)
-        assert len(edited) == len(data) and edited.count(b"\0") == data.count(b"\0") and b"World Series" not in edited and b"Wild Card" not in edited and b"Division Series" not in edited
+        for old, new in texts:
+            at = data.index(b"\0" + old.encode() + b"\0") + 1
+            shown, after = edited[at:edited.index(b"\0", at)], at + len(old) + 1
+            assert shown == new.encode() if "/DISPLAYTEXT/" in path else shown.rstrip() == new.encode() and len(shown) == len(old)
+            assert after == len(data) or edited[after - 1:after] == b"\0" != edited[after:after + 1]  # the next one starts where it did
+        assert len(edited) == len(data) and b"World Series" not in edited and b"Wild Card" not in edited and b"Division Series" not in edited
         assert raises(cup.edit_texts, path, data + data)
     print("synthetic: names, untouched neighbours, sizes, texts and refusals PASS")
 
