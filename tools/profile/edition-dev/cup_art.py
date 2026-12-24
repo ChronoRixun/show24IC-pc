@@ -18,12 +18,14 @@ from edition_paths import RUNTIME
 import cup
 import texart
 import texbank
+import trophy_shape
+import trophy_surface
 
 DRAWINGS = RUNTIME.parents[2] / "art" / "tournament"
 DXGI = {texbank.BC1: "BC1_UNORM", texbank.BC3: "BC3_UNORM", texbank.BC7: "BC7_UNORM"}
 # The values around the original drawings: no relief, the same surface everywhere.
 SOLID = {"blank": (6, 39, 32, 0), "patch-flat": (128, 128, 128, 0), "sign-flat": (128, 128, 0, 0),
-         "sign-rough": (132, 130, 132, 255), "sign-ao": (247, 247, 247, 255)}
+         "sign-rough": (132, 130, 132, 255), "sign-ao": (247, 247, 247, 255), "cup-gold": (*trophy_surface.COLORS["gold"], 255)}
 FLAT = struct.pack("<HHI", 0x8c3f, 0x7bff, 0xffffffff)  # (128,128,255), as in texart.py
 
 
@@ -40,6 +42,10 @@ def entry(width, height, fmt, mips):
 
 def frame(name, width, height):
     """The drawing inside its frame: whole, centred, never stretched."""
+    if name == "cup-color":
+        return trophy_surface.color(width).convert("RGBA")
+    if name == "cup-rough":
+        return trophy_surface.roughness(width).convert("RGBA")
     if name in SOLID:
         return Image.new("RGBA", (width, height), SOLID[name])
     if name == "sign":
@@ -73,7 +79,7 @@ def generate(game, encoder, output, preview, cache):
         raise ValueError("unrecognized encoder")
     keys = set()
     for path in cup.BANKS:
-        if path in cup.TEXTS:
+        if path in cup.TEXTS or path == cup.SHAPE:
             continue
         small = path.endswith("_SMALL")
         bank = path[:-6] if small else path
@@ -87,6 +93,8 @@ def generate(game, encoder, output, preview, cache):
             target = entry(width, height, fmt, mips)
             if name == "flat":
                 pixels = FLAT * (target.size // 8)
+            elif name == "cup-metal":
+                pixels = trophy_surface.metal(target)
             else:
                 png = Path(tmp) / f"{key}.png"
                 frame(name, width, height).save(png)
@@ -103,6 +111,7 @@ def generate(game, encoder, output, preview, cache):
                     print("encoded", key, flush=True)
                 pixels = texart.tile_dds(kept.read_bytes(), target)
             payloads[key] = pixels.ljust(texbank.RECORD, b"\0") if small else pixels
+    payloads["cup.shape"] = trophy_shape.tables(cup.POINTS, cup.CORNERS)
     output.mkdir(parents=True, exist_ok=True)
     manifest = {}
     for name, pixels in sorted(payloads.items()):

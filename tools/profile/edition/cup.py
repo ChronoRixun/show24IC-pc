@@ -67,6 +67,10 @@ BANKS = {  # game file: SHA-256 of the 1.00 original
         "d779d805999c2c98f6df882c68a3f124f5bc1c03b3ccfc09e5ede4ba8b927460",
     "PS4/STADIUMS/COMMON/SCOREBOARD/SCOREBOARDIMAGES.TEX":
         "457415b66cf27c78767211a8eb4ccb57c14186162ef2eb57e45bc3fffb61cc92",
+    "PS4/STADIUMS/PROPS/WS_TROPHY.TEX":
+        "6e14ff8067e0f82785784b2ad59cc964e6443254713648716cb8286949b5d9ad",
+    "PS4/STADIUMS/PROPS/WS_TROPHY.0.PS4":
+        "6ee804fbfd3a611a6bb6bca7f7fdaf865da1cc056dbdb2444a8580efd35d7da1",
     "PS4/STADIUMS/PROPS/WS_PODIUM.TEX":
         "8b4cbb2ecfa8136a77a51323292f462f62ca3acc646b0ec4da0b3dbaf4d813cc",
     "PS4/STADIUMS/COMMON/FIELDLOGOS.TEX":
@@ -85,6 +89,8 @@ BANKS = {  # game file: SHA-256 of the 1.00 original
 SPORT = "PS4/CHARACTERS/MASTERFILES/PLAYERTEXTURES.TEX"
 GRASS = "PS4/STADIUMS/COMMON/FIELDLOGOS.TEX"
 TABLE = "PS4/STADIUMS/PROPS/WS_PODIUM.TEX"
+TROPHY = "PS4/STADIUMS/PROPS/WS_TROPHY.TEX"
+SHAPE = "PS4/STADIUMS/PROPS/WS_TROPHY.0.PS4"
 FORMATS = {texbank.BC1: "bc1", texbank.BC3: "bc3", texbank.BC7: "bc7"}
 ROUNDS = {"wildcard": "round1", "wildcard_american": "round1", "wildcard_national": "round1",
           "alds": "quarterfinals", "nlds": "quarterfinals", "alcs": "semifinals", "nlcs": "semifinals",
@@ -100,6 +106,12 @@ CHEST = {"postseason-color": "patch", "worldseries-color": "patch",
 # The sign on the table where the trophy is handed over.
 SIGN = {"ws_signlogo_basecolor": "sign", "ws_signlogo_roughness": "sign-rough",
         "ws_signlogo_ao": "sign-ao", "ws_signlogo_normal": "sign-flat"}
+# Our cup's surface. The two 8x8 pictures are plain values: which swatches are metal, and the gold of the second part.
+CUP = {"ws_trophy-color": "cup-color", "ws_trophy-spec_ps4_roughness": "cup-rough", "ws_trophy-normal": "sign-flat",
+       "gray_100": "cup-metal", "fff0bf": "cup-gold"}
+# The model file: points in three tables, then the triangles. Counts and places stay, so its description fits.
+POINTS, CORNERS = 2996, (4776, 2880)
+TABLES = ((512, POINTS * 20), (76288, POINTS * 16), (124416, POINTS * 12), (60928, sum(CORNERS) * 2))
 # Same length as before, filled with spaces: the game finds these texts by their place in the file.
 TEXTS = {
     "PS4/UI/DISPLAYTEXT/FRONTEND.PS4_EN": (
@@ -143,6 +155,8 @@ def picture(path, name):
         return CHEST.get(name)
     if path == TABLE:
         return SIGN.get(name)
+    if path == TROPHY:
+        return CUP.get(name)
     if path == GRASS:
         root = name[:-2] if name.endswith("_c") else name
         return "grass-" + ROUNDS[root] if root in ROUNDS else None
@@ -241,6 +255,19 @@ def rewrite_small(data, bank, replacements):
     return bytes(out)
 
 
+def edit_shape(data, shape):
+    """Our cup's points and triangles in the places of the old ones, nothing else."""
+    if len(shape) != sum(size for _, size in TABLES):
+        raise ValueError("tournament cup: wrong size")
+    if struct.unpack_from("<8sI", data, 496) != (b"VOID_VBO", POINTS) or struct.unpack_from("<8sI", data, 60912) != (b"VOID_EBO", sum(CORNERS)):
+        raise ValueError(f"{SHAPE}: unexpected layout")
+    out, at = bytearray(data), 0
+    for start, size in TABLES:
+        out[start:start + size] = shape[at:at + size]
+        at += size
+    return bytes(out)
+
+
 def edit_texts(path, data):
     for old, new in TEXTS[path]:
         before, after = old.encode("ascii"), new.encode("ascii")
@@ -256,7 +283,7 @@ def load_art():
     folder = HERE / "cup"
     art = {}
     for name, expected in json.loads((folder / "manifest.json").read_text(encoding="utf-8")).items():
-        if not re.fullmatch(r"[a-z0-9-]+_\d+x\d+_\d+\.bc[137]", name):
+        if name != "cup.shape" and not re.fullmatch(r"[a-z0-9-]+_\d+x\d+_\d+\.bc[137]", name):
             raise ValueError(f"tournament art: invalid file name {name!r}")
         data = (folder / name).read_bytes()
         if hashlib.sha256(data).hexdigest() != expected:
@@ -279,6 +306,10 @@ def build(game, outputs):
         current = outputs.get(path, data)
         if path in TEXTS:
             changed[path] = edit_texts(path, current)
+            continue
+        if path == SHAPE:
+            changed[path] = edit_shape(current, art["cup.shape"])
+            used.add("cup.shape")
             continue
         small = path.endswith("_SMALL")
         bank = original[path[:-6]] if small else data

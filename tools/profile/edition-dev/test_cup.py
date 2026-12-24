@@ -8,6 +8,7 @@ import struct
 from edition_paths import RUNTIME  # noqa: F401
 import cup
 import texbank
+import trophy_shape
 
 
 def raises(call, *args):
@@ -52,6 +53,8 @@ def synthetic():
     assert cup.picture(grass, "alds_c") == "grass-quarterfinals" and cup.picture(grass, "openingday") is None
     assert cup.picture(chest, "postseason-color") == "patch" and cup.picture(chest, "arm-rough") is None
     assert cup.picture(cup.TABLE, "ws_signlogo_basecolor") == "sign" and cup.picture(cup.TABLE, "podm_top_basecolor") is None
+    assert cup.picture(cup.TROPHY, "gray_100") == "cup-metal" and cup.picture(cup.TROPHY, "gray_9") is None
+    shape()
     old = bank([("one", 32, 32, 0x13, 1, b"a" * 1024), ("alds_128", 32, 32, 0x16, 1, b"b" * 1024), ("two", 32, 32, 2, 1, b"c" * 4096)])
     new = cup.rewrite(old, {"alds_128": b"d" * 1024}, {})
     assert cup.directory(new) == cup.directory(old)
@@ -65,6 +68,31 @@ def synthetic():
         assert len(edited) == len(data) and edited.count(b"\0") == data.count(b"\0") and b"World Series" not in edited and b"Wild Card" not in edited and b"Division Series" not in edited
         assert raises(cup.edit_texts, path, data + data)
     print("synthetic: names, untouched neighbours, sizes, texts and refusals PASS")
+
+
+def shape():
+    """Our cup, read back the way the game reads the file."""
+    data = trophy_shape.tables(cup.POINTS, cup.CORNERS)
+    assert data == cup.load_art()["cup.shape"], "cup.shape is older than trophy_shape.py"
+    host = bytearray(b"x" * 160576)
+    struct.pack_into("<8sI", host, 496, b"VOID_VBO", cup.POINTS)
+    struct.pack_into("<8sI", host, 60912, b"VOID_EBO", sum(cup.CORNERS))
+    out = cup.edit_shape(bytes(host), data)
+    assert len(out) == len(host) and raises(cup.edit_shape, bytes(host), data[:-1]) and raises(cup.edit_shape, b"x" * 160576, data)
+    assert all(any(a <= i < a + n for a, n in cup.TABLES) for i in range(len(out)) if out[i] != host[i])
+    index = struct.unpack_from(f"<{sum(cup.CORNERS)}H", out, cup.TABLES[3][0])
+    first = 0
+    for start, room, count in ((0, 1601, cup.CORNERS[0]), (1601, 1395, cup.CORNERS[1])):
+        part, first = index[first:first + count], first + count
+        assert max(part) < room
+        for i in range(0, count, 3):
+            if len(set(part[i:i + 3])) < 3:
+                continue
+            p, n = zip(*((struct.unpack_from("<4f", out, 512 + 20 * (start + j)), struct.unpack_from("<8e", out, 76288 + 16 * (start + j))) for j in part[i:i + 3]))
+            face = trophy_shape.cross(trophy_shape.sub(p[1][:3], p[0][:3]), trophy_shape.sub(p[2][:3], p[0][:3]))
+            assert all(q[3] == q[2] for q in p) and trophy_shape.dot(face, n[0][4:7]) > 0
+            # Inside the ball around the old trophy, or the game might not draw it.
+            assert all(q[0]**2 + (q[1] - 0.7677)**2 + q[2]**2 <= 0.87**2 for q in p)
 
 
 def blocks(data):
@@ -87,6 +115,9 @@ def real(game, pack, normal):
         after = (pack / "files").joinpath(*path.split("/")).read_bytes()
         if path in cup.TEXTS:
             assert len(before) == len(after) and before != after
+            continue
+        if path == cup.SHAPE:
+            assert after == cup.edit_shape(before, art["cup.shape"])
             continue
         if path.endswith("_SMALL"):
             index = {e[0]: name for name, e in cup.directory(game.joinpath(*path[:-6].split("/")).read_bytes()).items()}
