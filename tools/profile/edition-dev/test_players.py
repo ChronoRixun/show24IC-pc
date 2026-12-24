@@ -86,7 +86,7 @@ class PlayerTests(unittest.TestCase):
     @unittest.skipUnless((GAME / overlay.ROSTERS).exists(), "set SHOW24_BASE for disc tests")
     def test_coaches(self):
         """Eighty real names with looks of invented coaches. Nothing else in the five files changes."""
-        allowed = {*range(9, 43), *range(46, 59), *range(111, 197), *range(217, 453)}
+        allowed = {*range(9, 43), 45, *range(46, 59), *range(111, 197), *range(217, 453)}
         chosen, tables = {}, set()
         for name in ("PLAYERS.BIN", "ROSTER.DAT", "ROSTER_LIVE.DAT", "ROSTER_INJ.DAT", "ROSTER_MTO.DAT"):
             roster = rp.Roster.from_source(name, lambda key: (GAME / "FRONTEND/STATS" / key).read_bytes())
@@ -108,7 +108,7 @@ class PlayerTests(unittest.TestCase):
                                  [(p["first"], p["last"], p["number"]) for p in COACHES[team["code"]]])
                 self.assertEqual(len({c["number"] for c in staff} | worn), len(worn) + 5)
                 for c in staff:
-                    self.assertTrue(c["invented"] and c["hair"] in rp.HAIR_STYLES and not any(c["record"][1:]))
+                    self.assertTrue(c["invented"] and c["generic_face"] and c["hair"] in rp.HAIR_STYLES and not any(c["record"][1:]))
                     self.assertNotIn(c["first"] + " " + c["last"], old)
             tables.add(after[at:at + 453*575])
         self.assertEqual(len(tables), 1)
