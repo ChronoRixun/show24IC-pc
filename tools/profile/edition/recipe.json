@@ -3,6 +3,7 @@
   "revision": "r8",
   "birthplaces_sha256": "5f0afec8f4a2e512344f5e5227fdbe82d158256950355be9a101f8473b1970d8",
   "roster_sha256": "8e989adad90d8dc547ac033e9afa527ae0082ab88adc75100d8455102da1396a",
+  "coaches_sha256": "4d5a4ce9101e6aa7823f26407a12a5cc9a32750580fb156d47c9a27ab7aa0323",
   "base": {
     "FRONTEND/STATS/PLAYER_AUDIO.BIN": "1a28ace6ed2850430dd0f727896464513b630b3d23a6c305c209393e053852b1",
     "PS4/AUDIO/PA.CTL": "afedbda9cc040a278aab361adf49a5054a3b096afc9b3a61400a468dbd1a4d95",

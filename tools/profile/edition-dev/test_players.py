@@ -17,6 +17,7 @@ import sync_birthplaces
 GAME = Path(os.environ.get("SHOW24_BASE", "CUSA43942"))
 RECIPE = json.loads(Path(overlay.HERE, "recipe.json").read_bytes())
 TEAMS = overlay.load_players(RECIPE)
+COACHES = overlay.load_coaches(RECIPE)
 WIKI = Path(os.environ.get("ROSTER_SOURCE",
             "rosters.wikitext"))
 
@@ -83,6 +84,38 @@ class PlayerTests(unittest.TestCase):
                                      players.ARSENALS[p["role"], p["throws"]])
 
     @unittest.skipUnless((GAME / overlay.ROSTERS).exists(), "set SHOW24_BASE for disc tests")
+    def test_coaches(self):
+        """Eighty real names with looks of invented coaches. Nothing else in the five files changes."""
+        allowed = {*range(9, 43), *range(46, 59), *range(111, 197), *range(217, 453)}
+        chosen, tables = {}, set()
+        for name in ("PLAYERS.BIN", "ROSTER.DAT", "ROSTER_LIVE.DAT", "ROSTER_INJ.DAT", "ROSTER_MTO.DAT"):
+            roster = rp.Roster.from_source(name, lambda key: (GAME / "FRONTEND/STATS" / key).read_bytes())
+            players.populate(roster, TEAMS)
+            before, at = bytes(roster._players), roster._coach
+            old = {roster.coach(row)["first"] + " " + roster.coach(row)["last"] for team in range(16) for row in roster.staff(team)}
+            looks = {row: look for row, look in roster.coach_models()}
+            ids = players.add_coaches(roster, TEAMS, COACHES, chosen)
+            after = bytes(roster._players)
+            rows = [row for team in range(16) for row in roster.staff(team)]
+            changed = {i - at for i, (x, y) in enumerate(zip(before, after)) if x != y}
+            self.assertEqual((len(set(rows)), len(ids)), (80, 80))
+            self.assertLessEqual({i // 453 for i in changed}, set(rows))
+            self.assertLessEqual({i % 453 for i in changed}, allowed)
+            for team in TEAMS:
+                worn = {roster.player(row)["jersey"] for row in roster.slots(team["id"]).values()}
+                staff = [roster.coach(row) for row in roster.staff(team["id"])]
+                self.assertEqual([(c["first"], c["last"], c["number"]) for c in staff],
+                                 [(p["first"], p["last"], p["number"]) for p in COACHES[team["code"]]])
+                self.assertEqual(len({c["number"] for c in staff} | worn), len(worn) + 5)
+                for c in staff:
+                    self.assertTrue(c["invented"] and c["hair"] in rp.HAIR_STYLES and not any(c["record"][1:]))
+                    self.assertNotIn(c["first"] + " " + c["last"], old)
+            tables.add(after[at:at + 453*575])
+        self.assertEqual(len(tables), 1)
+        self.assertEqual(len({model for model, _ in chosen.values()}), 80)
+        self.assertTrue(all(looks[model] == look for model, look in chosen.values()))
+
+    @unittest.skipUnless((GAME / overlay.ROSTERS).exists(), "set SHOW24_BASE for disc tests")
     def test_hair(self):
         """Nobody stays bald because the scan is off. Only hair, beard and brows change, the same in every file."""
         allowed = {*range(12, 16), *range(29, 35), 36, 38}
@@ -113,7 +146,7 @@ class PlayerTests(unittest.TestCase):
     @unittest.skipUnless((GAME / overlay.ROSTERS).exists(), "set SHOW24_BASE for disc tests")
     def test_all_variants(self):
         sources = {k: (GAME / k).read_bytes() for k in RECIPE["base"] if ".TEX" not in k}
-        outputs = players.build(sources, TEAMS, lambda data: overlay.edit_rosters(data, RECIPE["teams"]))
+        outputs = players.build(sources, TEAMS, lambda data: overlay.edit_rosters(data, RECIPE["teams"]), COACHES)
         self.assertEqual(sources.keys(), outputs.keys())
         base = players.STATS
         self.assertEqual(outputs[base+"ROSTER.DAT"][12:], b"".join(

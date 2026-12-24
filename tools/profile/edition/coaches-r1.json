@@ -1,0 +1,806 @@
+{
+ "source": "https://en.wikipedia.org/w/index.php?title=2023_World_Baseball_Classic_rosters&oldid=1386506147",
+ "reference_date": "2023-03-08",
+ "people": [
+  {
+   "team": "CUB",
+   "place": "manager",
+   "first": "Armando",
+   "last": "Johnson",
+   "number": 6,
+   "own_number": true,
+   "age": 64,
+   "job": "manager"
+  },
+  {
+   "team": "CUB",
+   "place": "hitting",
+   "first": "Orestes",
+   "last": "Kindelán",
+   "number": 46,
+   "own_number": true,
+   "age": 58,
+   "job": "hitting"
+  },
+  {
+   "team": "CUB",
+   "place": "pitching",
+   "first": "Jose",
+   "last": "Elosegui",
+   "number": 24,
+   "own_number": true,
+   "age": null,
+   "job": "pitching"
+  },
+  {
+   "team": "CUB",
+   "place": "first base",
+   "first": "Armando",
+   "last": "Ferrer",
+   "number": 9,
+   "own_number": true,
+   "age": 69,
+   "job": "first base"
+  },
+  {
+   "team": "CUB",
+   "place": "third base",
+   "first": "Rafael",
+   "last": "Muñoz",
+   "number": 39,
+   "own_number": true,
+   "age": null,
+   "job": "third base"
+  },
+  {
+   "team": "JPN",
+   "place": "manager",
+   "first": "Hideki",
+   "last": "Kuriyama",
+   "number": 89,
+   "own_number": true,
+   "age": 61,
+   "job": "manager"
+  },
+  {
+   "team": "JPN",
+   "place": "hitting",
+   "first": "Sadaaki",
+   "last": "Yoshimura",
+   "number": 77,
+   "own_number": true,
+   "age": 59,
+   "job": "hitting"
+  },
+  {
+   "team": "JPN",
+   "place": "pitching",
+   "first": "Masato",
+   "last": "Yoshii",
+   "number": 81,
+   "own_number": true,
+   "age": 57,
+   "job": "pitching"
+  },
+  {
+   "team": "JPN",
+   "place": "first base",
+   "first": "Masaji",
+   "last": "Shimizu",
+   "number": 87,
+   "own_number": true,
+   "age": 58,
+   "job": "first base"
+  },
+  {
+   "team": "JPN",
+   "place": "third base",
+   "first": "Noriyuki",
+   "last": "Shiroishi",
+   "number": 79,
+   "own_number": true,
+   "age": 49,
+   "job": "infield"
+  },
+  {
+   "team": "MEX",
+   "place": "manager",
+   "first": "Benji",
+   "last": "Gil",
+   "number": 30,
+   "own_number": true,
+   "age": 50,
+   "job": "manager"
+  },
+  {
+   "team": "MEX",
+   "place": "hitting",
+   "first": "Jacob",
+   "last": "Cruz",
+   "number": 18,
+   "own_number": true,
+   "age": 50,
+   "job": "hitting"
+  },
+  {
+   "team": "MEX",
+   "place": "pitching",
+   "first": "Horacio",
+   "last": "Ramírez",
+   "number": 26,
+   "own_number": true,
+   "age": 43,
+   "job": "pitching"
+  },
+  {
+   "team": "MEX",
+   "place": "first base",
+   "first": "Gil",
+   "last": "Velazquez",
+   "number": 12,
+   "own_number": true,
+   "age": 43,
+   "job": "first base"
+  },
+  {
+   "team": "MEX",
+   "place": "third base",
+   "first": "Tony",
+   "last": "Perezchica",
+   "number": 21,
+   "own_number": true,
+   "age": 56,
+   "job": "third base"
+  },
+  {
+   "team": "VEN",
+   "place": "manager",
+   "first": "Omar",
+   "last": "López",
+   "number": 22,
+   "own_number": true,
+   "age": 46,
+   "job": "manager"
+  },
+  {
+   "team": "VEN",
+   "place": "hitting",
+   "first": "Rodolfo",
+   "last": "Hernández",
+   "number": 63,
+   "own_number": true,
+   "age": null,
+   "job": "hitting"
+  },
+  {
+   "team": "VEN",
+   "place": "pitching",
+   "first": "Iván",
+   "last": "Arteaga",
+   "number": 72,
+   "own_number": true,
+   "age": null,
+   "job": "pitching"
+  },
+  {
+   "team": "VEN",
+   "place": "first base",
+   "first": "Rouglas",
+   "last": "Odor",
+   "number": 12,
+   "own_number": true,
+   "age": 55,
+   "job": "first base"
+  },
+  {
+   "team": "VEN",
+   "place": "third base",
+   "first": "Ramón",
+   "last": "Borrego",
+   "number": 23,
+   "own_number": true,
+   "age": null,
+   "job": "third base"
+  },
+  {
+   "team": "DOM",
+   "place": "manager",
+   "first": "Rodney",
+   "last": "Linares",
+   "number": 10,
+   "own_number": true,
+   "age": 45,
+   "job": "manager"
+  },
+  {
+   "team": "DOM",
+   "place": "hitting",
+   "first": "Luis",
+   "last": "Ortiz",
+   "number": 54,
+   "own_number": true,
+   "age": 52,
+   "job": "hitting"
+  },
+  {
+   "team": "DOM",
+   "place": "pitching",
+   "first": "Wellington",
+   "last": "Cepeda",
+   "number": 68,
+   "own_number": true,
+   "age": 49,
+   "job": "pitching"
+  },
+  {
+   "team": "DOM",
+   "place": "first base",
+   "first": "Julio",
+   "last": "Borbón",
+   "number": 29,
+   "own_number": true,
+   "age": 37,
+   "job": "first base"
+  },
+  {
+   "team": "DOM",
+   "place": "third base",
+   "first": "Ramón",
+   "last": "Santiago",
+   "number": 39,
+   "own_number": true,
+   "age": 43,
+   "job": "third base"
+  },
+  {
+   "team": "PUR",
+   "place": "manager",
+   "first": "Yadier",
+   "last": "Molina",
+   "number": 4,
+   "own_number": true,
+   "age": 40,
+   "job": "manager"
+  },
+  {
+   "team": "PUR",
+   "place": "hitting",
+   "first": "Victor",
+   "last": "Rodriguez",
+   "number": 23,
+   "own_number": true,
+   "age": 61,
+   "job": "hitting"
+  },
+  {
+   "team": "PUR",
+   "place": "pitching",
+   "first": "Ricky",
+   "last": "Bones",
+   "number": 27,
+   "own_number": true,
+   "age": 53,
+   "job": "pitching"
+  },
+  {
+   "team": "PUR",
+   "place": "first base",
+   "first": "José",
+   "last": "Molina",
+   "number": 6,
+   "own_number": true,
+   "age": 47,
+   "job": "first base"
+  },
+  {
+   "team": "PUR",
+   "place": "third base",
+   "first": "Luis",
+   "last": "Rivera",
+   "number": 2,
+   "own_number": true,
+   "age": 59,
+   "job": "third base"
+  },
+  {
+   "team": "USA",
+   "place": "manager",
+   "first": "Mark",
+   "last": "DeRosa",
+   "number": 4,
+   "own_number": true,
+   "age": 48,
+   "job": "manager"
+  },
+  {
+   "team": "USA",
+   "place": "hitting",
+   "first": "Ken",
+   "last": "Griffey Jr.",
+   "number": 24,
+   "own_number": true,
+   "age": 53,
+   "job": "hitting"
+  },
+  {
+   "team": "USA",
+   "place": "pitching",
+   "first": "Andy",
+   "last": "Pettitte",
+   "number": 13,
+   "own_number": true,
+   "age": 50,
+   "job": "pitching"
+  },
+  {
+   "team": "USA",
+   "place": "first base",
+   "first": "Lou",
+   "last": "Collier",
+   "number": 6,
+   "own_number": true,
+   "age": 49,
+   "job": "first base"
+  },
+  {
+   "team": "USA",
+   "place": "third base",
+   "first": "Dino",
+   "last": "Ebel",
+   "number": 14,
+   "own_number": true,
+   "age": 56,
+   "job": "third base"
+  },
+  {
+   "team": "KOR",
+   "place": "manager",
+   "first": "Kang-chul",
+   "last": "Lee",
+   "number": 71,
+   "own_number": true,
+   "age": 56,
+   "job": "manager"
+  },
+  {
+   "team": "KOR",
+   "place": "hitting",
+   "first": "Ki-tai",
+   "last": "Kim",
+   "number": 77,
+   "own_number": true,
+   "age": 53,
+   "job": "hitting"
+  },
+  {
+   "team": "KOR",
+   "place": "pitching",
+   "first": "Hyun-wook",
+   "last": "Jong",
+   "number": 91,
+   "own_number": true,
+   "age": 44,
+   "job": "pitching"
+  },
+  {
+   "team": "KOR",
+   "place": "first base",
+   "first": "Min-jae",
+   "last": "Kim",
+   "number": 76,
+   "own_number": true,
+   "age": 50,
+   "job": "first base"
+  },
+  {
+   "team": "KOR",
+   "place": "third base",
+   "first": "Min-ho",
+   "last": "Kim",
+   "number": 72,
+   "own_number": true,
+   "age": null,
+   "job": "third base"
+  },
+  {
+   "team": "TPE",
+   "place": "manager",
+   "first": "Yueh-ping",
+   "last": "Lin",
+   "number": 70,
+   "own_number": true,
+   "age": null,
+   "job": "manager"
+  },
+  {
+   "team": "TPE",
+   "place": "hitting",
+   "first": "Cheng-min",
+   "last": "Peng",
+   "number": 23,
+   "own_number": true,
+   "age": 44,
+   "job": "hitting"
+  },
+  {
+   "team": "TPE",
+   "place": "pitching",
+   "first": "Ming-chieh",
+   "last": "Hsu",
+   "number": 0,
+   "own_number": true,
+   "age": 46,
+   "job": "pitching"
+  },
+  {
+   "team": "TPE",
+   "place": "first base",
+   "first": "Chien-ming",
+   "last": "Chang",
+   "number": 66,
+   "own_number": true,
+   "age": 42,
+   "job": "first base"
+  },
+  {
+   "team": "TPE",
+   "place": "third base",
+   "first": "Chiang-ho",
+   "last": "Chen",
+   "number": 13,
+   "own_number": true,
+   "age": null,
+   "job": "third base"
+  },
+  {
+   "team": "NED",
+   "place": "manager",
+   "first": "Hensley",
+   "last": "Meulens",
+   "number": 31,
+   "own_number": true,
+   "age": 55,
+   "job": "manager"
+  },
+  {
+   "team": "NED",
+   "place": "hitting",
+   "first": "Tjerk",
+   "last": "Smeets",
+   "number": 60,
+   "own_number": false,
+   "age": 42,
+   "job": "hitting"
+  },
+  {
+   "team": "NED",
+   "place": "pitching",
+   "first": "Bert",
+   "last": "Blyleven",
+   "number": 28,
+   "own_number": true,
+   "age": 71,
+   "job": "pitching"
+  },
+  {
+   "team": "NED",
+   "place": "first base",
+   "first": "Gene",
+   "last": "Kingsale",
+   "number": 61,
+   "own_number": false,
+   "age": 46,
+   "job": "first base"
+  },
+  {
+   "team": "NED",
+   "place": "third base",
+   "first": "Ben",
+   "last": "Thijssen",
+   "number": 44,
+   "own_number": true,
+   "age": null,
+   "job": "third base"
+  },
+  {
+   "team": "ITA",
+   "place": "manager",
+   "first": "Mike",
+   "last": "Piazza",
+   "number": 31,
+   "own_number": true,
+   "age": 54,
+   "job": "manager"
+  },
+  {
+   "team": "ITA",
+   "place": "hitting",
+   "first": "Joe",
+   "last": "Hsu",
+   "number": 55,
+   "own_number": true,
+   "age": null,
+   "job": "coach"
+  },
+  {
+   "team": "ITA",
+   "place": "pitching",
+   "first": "Michael",
+   "last": "Borzello",
+   "number": 58,
+   "own_number": true,
+   "age": 52,
+   "job": "pitching"
+  },
+  {
+   "team": "ITA",
+   "place": "first base",
+   "first": "Jack",
+   "last": "Santora",
+   "number": 4,
+   "own_number": true,
+   "age": 46,
+   "job": "first base"
+  },
+  {
+   "team": "ITA",
+   "place": "third base",
+   "first": "Chris",
+   "last": "Denorfia",
+   "number": 13,
+   "own_number": true,
+   "age": 42,
+   "job": "third base"
+  },
+  {
+   "team": "CAN",
+   "place": "manager",
+   "first": "Ernie",
+   "last": "Whitt",
+   "number": 12,
+   "own_number": true,
+   "age": 70,
+   "job": "manager"
+  },
+  {
+   "team": "CAN",
+   "place": "hitting",
+   "first": "Greg",
+   "last": "Hamilton",
+   "number": 60,
+   "own_number": false,
+   "age": null,
+   "job": "coach"
+  },
+  {
+   "team": "CAN",
+   "place": "pitching",
+   "first": "Denis",
+   "last": "Boucher",
+   "number": 35,
+   "own_number": true,
+   "age": 55,
+   "job": "pitching"
+  },
+  {
+   "team": "CAN",
+   "place": "first base",
+   "first": "Larry",
+   "last": "Walker",
+   "number": 33,
+   "own_number": true,
+   "age": 56,
+   "job": "first base"
+  },
+  {
+   "team": "CAN",
+   "place": "third base",
+   "first": "Tim",
+   "last": "Leiper",
+   "number": 34,
+   "own_number": true,
+   "age": 56,
+   "job": "third base"
+  },
+  {
+   "team": "AUS",
+   "place": "manager",
+   "first": "David",
+   "last": "Nilsson",
+   "number": 14,
+   "own_number": true,
+   "age": 53,
+   "job": "manager"
+  },
+  {
+   "team": "AUS",
+   "place": "hitting",
+   "first": "Chris",
+   "last": "Adamson",
+   "number": 32,
+   "own_number": true,
+   "age": null,
+   "job": "hitting"
+  },
+  {
+   "team": "AUS",
+   "place": "pitching",
+   "first": "Jim",
+   "last": "Bennett",
+   "number": 33,
+   "own_number": true,
+   "age": null,
+   "job": "pitching"
+  },
+  {
+   "team": "AUS",
+   "place": "first base",
+   "first": "Michael",
+   "last": "Collins",
+   "number": 18,
+   "own_number": true,
+   "age": 38,
+   "job": "first base"
+  },
+  {
+   "team": "AUS",
+   "place": "third base",
+   "first": "Andrew",
+   "last": "Graham",
+   "number": 19,
+   "own_number": true,
+   "age": 40,
+   "job": "third base"
+  },
+  {
+   "team": "PAN",
+   "place": "manager",
+   "first": "Luis",
+   "last": "Ortiz",
+   "number": 21,
+   "own_number": true,
+   "age": 52,
+   "job": "manager"
+  },
+  {
+   "team": "PAN",
+   "place": "hitting",
+   "first": "Earl",
+   "last": "Agnoly",
+   "number": 4,
+   "own_number": true,
+   "age": null,
+   "job": "hitting"
+  },
+  {
+   "team": "PAN",
+   "place": "pitching",
+   "first": "Enrique",
+   "last": "Burgos",
+   "number": 73,
+   "own_number": true,
+   "age": 57,
+   "job": "pitching"
+  },
+  {
+   "team": "PAN",
+   "place": "first base",
+   "first": "Cirilo",
+   "last": "Cumberbatch",
+   "number": 60,
+   "own_number": false,
+   "age": null,
+   "job": "first base"
+  },
+  {
+   "team": "PAN",
+   "place": "third base",
+   "first": "Vicente",
+   "last": "Garibaldo",
+   "number": 44,
+   "own_number": true,
+   "age": null,
+   "job": "third base"
+  },
+  {
+   "team": "COL",
+   "place": "manager",
+   "first": "Jolbert",
+   "last": "Cabrera",
+   "number": 8,
+   "own_number": true,
+   "age": 50,
+   "job": "manager"
+  },
+  {
+   "team": "COL",
+   "place": "hitting",
+   "first": "Jorge",
+   "last": "Cortés",
+   "number": 23,
+   "own_number": true,
+   "age": null,
+   "job": "hitting"
+  },
+  {
+   "team": "COL",
+   "place": "pitching",
+   "first": "Walter",
+   "last": "Miranda",
+   "number": 44,
+   "own_number": true,
+   "age": null,
+   "job": "pitching"
+  },
+  {
+   "team": "COL",
+   "place": "first base",
+   "first": "Ronald",
+   "last": "Ramirez",
+   "number": 10,
+   "own_number": true,
+   "age": null,
+   "job": "first base"
+  },
+  {
+   "team": "COL",
+   "place": "third base",
+   "first": "Jair",
+   "last": "Fernandez",
+   "number": 5,
+   "own_number": true,
+   "age": null,
+   "job": "third base"
+  },
+  {
+   "team": "ISR",
+   "place": "manager",
+   "first": "Ian",
+   "last": "Kinsler",
+   "number": 3,
+   "own_number": true,
+   "age": 40,
+   "job": "manager"
+  },
+  {
+   "team": "ISR",
+   "place": "hitting",
+   "first": "Kevin",
+   "last": "Youkilis",
+   "number": 20,
+   "own_number": true,
+   "age": 43,
+   "job": "hitting"
+  },
+  {
+   "team": "ISR",
+   "place": "pitching",
+   "first": "Josh",
+   "last": "Zeid",
+   "number": 28,
+   "own_number": true,
+   "age": 35,
+   "job": "pitching"
+  },
+  {
+   "team": "ISR",
+   "place": "first base",
+   "first": "Tyger",
+   "last": "Pederson",
+   "number": 5,
+   "own_number": true,
+   "age": 63,
+   "job": "first base"
+  },
+  {
+   "team": "ISR",
+   "place": "third base",
+   "first": "Blake",
+   "last": "Gailen",
+   "number": 2,
+   "own_number": true,
+   "age": 37,
+   "job": "third base"
+  }
+ ]
+}
