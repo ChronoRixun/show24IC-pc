@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 sys.dont_write_bytecode = True
 
+import cup  # noqa: E402
 import originals  # noqa: E402
 import players  # noqa: E402
 import texbank  # noqa: E402
@@ -149,7 +150,7 @@ def load_players(recipe):
     return roster["teams"]
 
 
-def build(game, out):
+def build(game, out, tournament=None):
     with open(os.path.join(HERE, "recipe.json"), "r", encoding="utf-8") as f:
         recipe = json.load(f)
     revision = recipe.get("revision", "")
@@ -181,6 +182,10 @@ def build(game, out):
         raise Refused("duplicate uniform and edition paths")
     base.update(uniform_base)
     outputs.update(kits)
+    if tournament is not None:
+        changed, sources = cup.build(tournament, outputs)
+        outputs.update(changed)
+        base.update(sources)
 
     files = []
     for rel in sorted(outputs):
@@ -206,6 +211,7 @@ def main():
     parser = ArgumentParser()
     parser.add_argument("--game", required=True)
     parser.add_argument("--out")
+    parser.add_argument("--tournament", action="store_true", help="private test: also the look of the knockout")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--check", action="store_true")
     modes.add_argument("--collect", action="store_true")
@@ -228,7 +234,7 @@ def main():
         out = Path(os.path.abspath(args.out))
         if args.originals is not None:
             originals.verify_build_store(game, args.originals, out)
-        build(str(args.originals or game), str(out))
+        build(str(args.originals or game), str(out), game if args.tournament else None)
     except Exception as error:  # one line for the launcher, never a traceback
         lines = str(error).strip().splitlines()
         if isinstance(error, Refused) and lines:

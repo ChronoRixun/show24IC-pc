@@ -1,0 +1,262 @@
+"""Look of the knockout tournament: our own round logos, grass and jersey marks and result sentences.
+
+Only used with build_overlay.py --tournament. Every picture keeps its size and format in the player's own
+1.00 files, so the game reads them as before. All pictures in cup/ are original drawings.
+"""
+import hashlib
+import json
+from pathlib import Path
+import re
+import struct
+
+import texbank
+
+HERE = Path(__file__).resolve().parent
+BANKS = {  # game file: SHA-256 of the 1.00 original
+    "PS4/UI/FRONTEND/FRONTEND.TEX":
+        "2382ed6daf941a951e472629116c6605cda7706b634412e87046b278a57f337f",
+    "PS4/UI/FRONTEND/FRONTEND.TEX_SMALL":
+        "c8b88fbf35a8181ced8a0df2199cae193d54a11402e631f4fa6c187b8789808e",
+    "PS4/UI/GAME/THEME1.TEX":
+        "4b737fe29228fa2264a79ac9ec4de81eed7709dd4857de52ee26f73048bd170a",
+    "PS4/UI/GAME/THEME1.TEX_SMALL":
+        "731016aeecedcfa5cc8c4dd2dc083cd79dc58a722da7a69347c73d1385202e40",
+    "PS4/UI/GAME/PRES/PRESOSDS1.TEX":
+        "542f10bf00dc2366d9ba5694503fc21cce2f6db5cff116c1fa832320119c0d10",
+    "PS4/UI/GAME/PRES/PRESOSDS1.TEX_SMALL":
+        "03a8baccf0d85c0cc8b441b43550de3a1b6da038d57dc0637640245df3100672",
+    "PS4/UI/GAME/PRES/PRESOSDS2.TEX":
+        "c10f7043759075f2540fb3bd8eca0ece85b146091ebce276e6ade4c92a313aa9",
+    "PS4/UI/GAME/PRES/PRESOSDS2.TEX_SMALL":
+        "cbf772987f51c0c36b618be4087633bee3985c22a90fe0e9112ff05822be072f",
+    "PS4/UI/ART/TEXTURES/SPECIALTYLOGOS.TEX":
+        "440b0216407478cd043773dac3654fe17a530d4a8e21980991603958d83a2625",
+    "PS4/UI/ART/TEXTURES/SPECIALTYLOGOSNORMALMAP.TEX":
+        "87d7a7c204a107e85113310d9b8e42a898affcf8b7f41ffcc4847d67d76504f7",
+    "PS4/UI/ART/TEXTURES/LEAGUELOGOS.TEX":
+        "46335b1f396fe45c9f5d4194bc63131b79b3897398ac3fb5106303e7557cf7f0",
+    "PS4/UI/ART/TEXTURES/LEAGUELOGOS.TEX_SMALL":
+        "019ffca89b67f662d7bdf4435431c75725ef57673bcdd8546e68ed7f1ff6fb17",
+    "PS4/UI/ART/TEXTURES/LOGO1.TEX":
+        "dcce64be3cab165acde057f8a1cf1fda88c0b00ee1441e57b34f4b8b9b85201e",
+    "PS4/UI/ART/TEXTURES/LOGO1.TEX_SMALL":
+        "e7b655d6bfabbed7c6014d10ea26aa4e062f1fe8517cfe086081e99ec574136f",
+    "PS4/UI/ART/TEXTURES/LOGO2.TEX":
+        "50a2c7e0596375b4bf74840ec9c4c61ee043b6197a9a162c7241549abec08ac7",
+    "PS4/UI/ART/TEXTURES/LOGO2.TEX_SMALL":
+        "f6cbc4c9ac1f450066eee8891b02c107689d2791a6cc4fbc54192c93740fc5ed",
+    "PS4/UI/ART/TEXTURES/LOGO3.TEX":
+        "ddd56e3b528d0ac00e542e5bdef1576c6f3fedccc7a6f2f6f7c3cf92ba54388f",
+    "PS4/UI/ART/TEXTURES/LOGO3.TEX_SMALL":
+        "be19c1c15aef74edd5a699955c7840cd3d0b84d435c572cbe8b5290638cee636",
+    "PS4/UI/ART/TEXTURES/LOGO4.TEX":
+        "7048c749127f8e3e715df0764deb9b476a78b8e15d84a8bc3ec2496af767e155",
+    "PS4/UI/ART/TEXTURES/LOGO4.TEX_SMALL":
+        "01f4e4f7bdabb5ffe4bb983a88d3d0e5b1d3499d459699170bcfd26484fa8643",
+    "PS4/UI/ART/TEXTURES/LOGO5.TEX":
+        "d24a2e578f9748de7098360e8681b26f6def2a10cb65b88a8948b0150fee3e9f",
+    "PS4/UI/ART/TEXTURES/LOGO5.TEX_SMALL":
+        "f7b026c6a12c5034402e3cd04c943c23c372ff94947baa5c9bd7e9da658cce1b",
+    "PS4/UI/ART/TEXTURES/LOGONORMALMAP3.TEX":
+        "48fed12f43f9f5d4f7a5b614740b40c590ab866b67284383168c3567319514d3",
+    "PS4/UI/ART/TEXTURES/LOGONORMALMAP3.TEX_SMALL":
+        "2fdde38eecc4ddf9610b79cf90a802fdcc2b2a456cb296b2c9e986f30ebd2ddd",
+    "PS4/UI/ART/TEXTURES/LOGONORMALMAP5.TEX":
+        "439093a069b7ddc9db3d70ea5e317508f0b5d2d590b6c069d45f63ba09d1d2bd",
+    "PS4/UI/ART/TEXTURES/LOGONORMALMAP5.TEX_SMALL":
+        "d779d805999c2c98f6df882c68a3f124f5bc1c03b3ccfc09e5ede4ba8b927460",
+    "PS4/STADIUMS/COMMON/SCOREBOARD/SCOREBOARDIMAGES.TEX":
+        "457415b66cf27c78767211a8eb4ccb57c14186162ef2eb57e45bc3fffb61cc92",
+    "PS4/STADIUMS/COMMON/FIELDLOGOS.TEX":
+        "dbb839c3d90d3b2400d2dc68ef2b049da2a1c8ac13ecc12a15c2bd4399f419cf",
+    "PS4/CHARACTERS/MASTERFILES/PLAYERTEXTURES.TEX":
+        "82f6b46c885b6ce725a8dc1120c85207db16a958b8d70bb313edc933221d8ab4",
+    "PS4/CHARACTERS/MASTERFILES/PLAYERTEXTURES.TEX_SMALL":
+        "2ed6fc9123fc3da53a7d449380dd3ff6ad0a298803faae884be52741633fd830",
+    "PS4/UI/DISPLAYTEXT/FRONTEND.PS4_EN":
+        "08ec240c6c082f45c0bf01236e33080991e7a3a2da01d04872f9e85044722d8b",
+    "PS4/UI/DISPLAYTEXT/COMMON.PS4_EN":
+        "37bffc7e86bd0174d99ea5df9737fb51d3c88e9f413dd9fe4b67131df029f51a",
+}
+SPORT = "PS4/CHARACTERS/MASTERFILES/PLAYERTEXTURES.TEX"
+GRASS = "PS4/STADIUMS/COMMON/FIELDLOGOS.TEX"
+FORMATS = {texbank.BC1: "bc1", texbank.BC3: "bc3", texbank.BC7: "bc7"}
+ROUNDS = {"wildcard": "round1", "wildcard_american": "round1", "wildcard_national": "round1",
+          "alds": "quarterfinals", "nlds": "quarterfinals", "alcs": "semifinals", "nlcs": "semifinals",
+          "worldseries": "final", "postseason": "tournament"}
+ROUND = re.compile("(" + "|".join(sorted(ROUNDS, key=len, reverse=True)) + r")(?:_(?:128|256|512))?(_dark)?(_n)?")
+LEAGUE = re.compile(r"(?:logo[1-5]_[an]l|american_league|national_league)(_n)?")
+SINGLE = {"worldseriestext_512": "strip-final", "postseason_horizontal_512": "strip-tournament",
+          "pattern_worldseries_1024": "pattern", "pattern_worldseries_1024_n": "flat",
+          "worldseries_trophy_background": "background", "playoffs_trophy": "trophy"}
+CHEST = {"postseason-color": "patch", "worldseries-color": "patch",
+         "postseason-normal": "patch-flat", "worldseries-normal": "patch-flat"}
+# Same length as before, filled with spaces: the game finds these texts by their place in the file.
+TEXTS = {
+    "PS4/UI/DISPLAYTEXT/FRONTEND.PS4_EN": (
+        ("The %1 have defeated the %2 in the %3 World Series. Do you wish to exit the mode?",
+         "%1 beat %2 in the %3 Final. Do you wish to exit the mode?"),
+        ("The %1 have defeated the %2 in the %3 World Series.", "%1 beat %2 in the %3 Final."),
+        ("End of Postseason", "The Champion"),
+    ),
+    "PS4/UI/DISPLAYTEXT/COMMON.PS4_EN": (
+        ("The %1 have defeated the %2 %3-%4.", "%1 beat %2 %3-%4."),
+        ("AL Wild Card", "First Round"),
+        ("NL Wild Card", "First Round"),
+        ("American League^e^ Wild Card", "First Round"),
+        ("National League^e^ Wild Card", "First Round"),
+    ),
+}
+TWICE = ("AL Wild Card", "NL Wild Card")
+
+
+def picture(path, name):
+    """The drawing for one texture of a bank, or None if it stays."""
+    if path == SPORT:
+        return CHEST.get(name)
+    if path == GRASS:
+        root = name[:-2] if name.endswith("_c") else name
+        return "grass-" + ROUNDS[root] if root in ROUNDS else None
+    if name in SINGLE:
+        return SINGLE[name]
+    match = ROUND.fullmatch(name)
+    if match:
+        return "flat" if match[3] else ROUNDS[match[1]]
+    match = LEAGUE.fullmatch(name)
+    if match:
+        return "flat" if match[1] else "tournament"
+    return None
+
+
+def key(drawing, width, height, fmt, mips):
+    return f"{drawing}_{width}x{height}_{mips}.{FORMATS[fmt]}"
+
+
+def directory(data):
+    """Name -> (record, width, height, format, mips, size, small size). Other formats are only copied."""
+    if len(data) < 48 or data[:8] != b"TXSTPS4\0":
+        raise ValueError("invalid texture header")
+    version, stored, unpacked, count, surfaces = struct.unpack_from("<5I", data, 8)
+    base = len(data) - stored
+    if version != 8 or not count or base != 48 + count * 208 + surfaces * 32:
+        raise ValueError("unsupported texture directory")
+    entries, end, total = {}, 0, 0
+    for i in range(count):
+        at = 48 + i * 208
+        name = data[at:at + 64].split(b"\0", 1)[0].decode("ascii")
+        rel, size, length = struct.unpack_from("<III", data, at + 0xa8)
+        fmt, width, height = struct.unpack_from("<HHH", data, at + 0xbc)
+        if rel != end or not length or rel + length > stored:
+            raise ValueError(f"{name}: invalid block range")
+        end += (length + 15) & ~15
+        total += size
+        entries[name if name not in entries else f"{name}#{i}"] = (
+            i, width, height, fmt, data[at + 0xc6], size, (data[at + 0xc8], data[at + 0xc9]))
+    if end != stored or total != unpacked:
+        raise ValueError("texture bank size mismatch")
+    return entries
+
+
+def slots(path, data, small):
+    """Texture name -> payload file. small: the companion file with one tiny picture per texture."""
+    result = {}
+    for name, (_, width, height, fmt, mips, _, tiny) in directory(data).items():
+        drawing = picture(path, name.split("#")[0])
+        if drawing is None:
+            continue
+        if fmt not in FORMATS:
+            raise ValueError(f"{name}: unexpected format {fmt:#x}")
+        result[name] = key(drawing, *tiny, fmt, 1) if small else key(drawing, width, height, fmt, mips)
+    if not result:
+        raise ValueError(f"{path}: nothing to replace")
+    return result
+
+
+def rewrite(data, replacements, cache):
+    entries = directory(data)
+    base = len(data) - struct.unpack_from("<I", data, 12)[0]
+    out = bytearray(data[:base])
+    for name, (i, *_, size, _) in entries.items():
+        at = 48 + i * 208
+        rel, _, length = struct.unpack_from("<III", data, at + 0xa8)
+        block = data[base + rel:base + rel + length]
+        if name in replacements:
+            pixels = replacements[name]
+            if len(pixels) != size:
+                raise ValueError(f"{name}: wrong payload length")
+            if pixels not in cache:
+                cache[pixels] = texbank.compress(pixels)
+                if texbank.decompress(cache[pixels], size) != pixels:
+                    raise ValueError(f"{name}: compression failed")
+            block = cache[pixels]
+        struct.pack_into("<I", out, at + 0x50, len(block))
+        struct.pack_into("<III", out, at + 0xa8, len(out) - base, size, len(block))
+        out += block + bytes(-len(block) % 16)
+    struct.pack_into("<I", out, 12, len(out) - base)
+    result = bytes(out)
+    if [(k, v) for k, v in directory(result).items()] != [(k, v) for k, v in entries.items()]:
+        raise ValueError("the rewritten bank has another directory")
+    return result
+
+
+def rewrite_small(data, bank, replacements):
+    entries = directory(bank)
+    if len(data) != len(entries) * texbank.RECORD:
+        raise ValueError("wrong companion file size")
+    out = bytearray(data)
+    for name, pixels in replacements.items():
+        if len(pixels) != texbank.RECORD:
+            raise ValueError(f"{name}: invalid companion record")
+        at = entries[name][0] * texbank.RECORD
+        out[at:at + texbank.RECORD] = pixels
+    return bytes(out)
+
+
+def edit_texts(path, data):
+    for old, new in TEXTS[path]:
+        before, after = old.encode("ascii"), new.encode("ascii")
+        if len(after) > len(before) or re.findall("%[0-9]", old) != re.findall("%[0-9]", new):
+            raise ValueError(f"{path}: the new text does not fit")
+        if data.count(b"\0" + before + b"\0") != (2 if old in TWICE else 1):
+            raise ValueError(f"{path}: text not found as expected")
+        data = data.replace(b"\0" + before + b"\0", b"\0" + after.ljust(len(before)) + b"\0")
+    return data
+
+
+def load_art():
+    folder = HERE / "cup"
+    art = {}
+    for name, expected in json.loads((folder / "manifest.json").read_text(encoding="utf-8")).items():
+        if not re.fullmatch(r"[a-z0-9-]+_\d+x\d+_\d+\.bc[137]", name):
+            raise ValueError(f"tournament art: invalid file name {name!r}")
+        data = (folder / name).read_bytes()
+        if hashlib.sha256(data).hexdigest() != expected:
+            raise ValueError(f"tournament art: incorrect hash for {name}")
+        art[name] = data
+    return art
+
+
+def build(game, outputs):
+    """Edit on top of the edition's own files. Returns the changed files and the originals they came from."""
+    art, used, cache, changed, base = load_art(), set(), {}, {}, {}
+    original = {}
+    for path, expected in BANKS.items():
+        data = game.joinpath(*path.split("/")).read_bytes()
+        if hashlib.sha256(data).hexdigest() != expected:
+            raise ValueError(f"game file {path} is not the MLB The Show 24 1.00 original")
+        base[path] = expected
+        original[path] = data
+    for path, data in original.items():
+        current = outputs.get(path, data)
+        if path in TEXTS:
+            changed[path] = edit_texts(path, current)
+            continue
+        small = path.endswith("_SMALL")
+        bank = original[path[:-6]] if small else data
+        wanted = slots(path[:-6] if small else path, bank, small)
+        used.update(wanted.values())
+        pixels = {name: art[file] for name, file in wanted.items()}
+        changed[path] = rewrite_small(current, bank, pixels) if small else rewrite(current, pixels, cache)
+    if used != set(art):
+        raise ValueError("tournament art: files and pictures do not match")
+    return changed, base
