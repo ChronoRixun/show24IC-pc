@@ -12,7 +12,7 @@ import struct
 import subprocess
 import tempfile
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from edition_paths import RUNTIME
 import cup
@@ -20,7 +20,10 @@ import texart
 import texbank
 
 DRAWINGS = RUNTIME.parents[2] / "art" / "tournament"
-DXGI = {texbank.BC3: "BC3_UNORM", texbank.BC7: "BC7_UNORM"}
+DXGI = {texbank.BC1: "BC1_UNORM", texbank.BC3: "BC3_UNORM", texbank.BC7: "BC7_UNORM"}
+# The values around the original drawings: no relief, the same surface everywhere.
+SOLID = {"blank": (6, 39, 32, 0), "patch-flat": (128, 128, 128, 0), "sign-flat": (128, 128, 0, 0),
+         "sign-rough": (132, 130, 132, 255), "sign-ao": (247, 247, 247, 255)}
 FLAT = struct.pack("<HHI", 0x8c3f, 0x7bff, 0xffffffff)  # (128,128,255), as in texart.py
 
 
@@ -37,8 +40,17 @@ def entry(width, height, fmt, mips):
 
 def frame(name, width, height):
     """The drawing inside its frame: whole, centred, never stretched."""
-    if name == "patch-flat":
-        return Image.new("RGBA", (width, height), (128, 128, 128, 0))
+    if name in SOLID:
+        return Image.new("RGBA", (width, height), SOLID[name])
+    if name == "sign":
+        # Opaque, on our dark green, with a thin gold line around it.
+        board = Image.new("RGBA", (width, height), (6, 39, 32, 255))
+        line, inner = max(1, width // 64), width * 82 // 100
+        ImageDraw.Draw(board).rectangle((line * 2, line * 2, width - 1 - line * 2, height - 1 - line * 2),
+                                        outline=(250, 194, 0, 255), width=line)
+        logo = frame("final", inner, inner)
+        board.alpha_composite(logo, ((width - inner) // 2, (height - inner) // 2))
+        return board
     small = DRAWINGS / f"{name}-small.png"
     source = Image.open(small if small.exists() and min(width, height) <= 128 else DRAWINGS / f"{name}.png").convert("RGBA")
     if source.width * height == source.height * width:
@@ -73,7 +85,7 @@ def generate(game, encoder, output, preview, cache):
             name, width, height, mips, suffix = re.fullmatch(r"(.+)_(\d+)x(\d+)_(\d+)\.(bc\d)", key).groups()
             width, height, mips, fmt = int(width), int(height), int(mips), formats[suffix]
             target = entry(width, height, fmt, mips)
-            if fmt == texbank.BC1:
+            if name == "flat":
                 pixels = FLAT * (target.size // 8)
             else:
                 png = Path(tmp) / f"{key}.png"

@@ -51,6 +51,7 @@ def synthetic():
         assert cup.picture(ui, name) is None, name
     assert cup.picture(grass, "alds_c") == "grass-quarterfinals" and cup.picture(grass, "openingday") is None
     assert cup.picture(chest, "postseason-color") == "patch" and cup.picture(chest, "arm-rough") is None
+    assert cup.picture(cup.TABLE, "ws_signlogo_basecolor") == "sign" and cup.picture(cup.TABLE, "podm_top_basecolor") is None
     old = bank([("one", 32, 32, 0x13, 1, b"a" * 1024), ("alds_128", 32, 32, 0x16, 1, b"b" * 1024), ("two", 32, 32, 2, 1, b"c" * 4096)])
     new = cup.rewrite(old, {"alds_128": b"d" * 1024}, {})
     assert cup.directory(new) == cup.directory(old)

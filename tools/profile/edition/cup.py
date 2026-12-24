@@ -67,6 +67,8 @@ BANKS = {  # game file: SHA-256 of the 1.00 original
         "d779d805999c2c98f6df882c68a3f124f5bc1c03b3ccfc09e5ede4ba8b927460",
     "PS4/STADIUMS/COMMON/SCOREBOARD/SCOREBOARDIMAGES.TEX":
         "457415b66cf27c78767211a8eb4ccb57c14186162ef2eb57e45bc3fffb61cc92",
+    "PS4/STADIUMS/PROPS/WS_PODIUM.TEX":
+        "8b4cbb2ecfa8136a77a51323292f462f62ca3acc646b0ec4da0b3dbaf4d813cc",
     "PS4/STADIUMS/COMMON/FIELDLOGOS.TEX":
         "dbb839c3d90d3b2400d2dc68ef2b049da2a1c8ac13ecc12a15c2bd4399f419cf",
     "PS4/CHARACTERS/MASTERFILES/PLAYERTEXTURES.TEX":
@@ -82,6 +84,7 @@ BANKS = {  # game file: SHA-256 of the 1.00 original
 }
 SPORT = "PS4/CHARACTERS/MASTERFILES/PLAYERTEXTURES.TEX"
 GRASS = "PS4/STADIUMS/COMMON/FIELDLOGOS.TEX"
+TABLE = "PS4/STADIUMS/PROPS/WS_PODIUM.TEX"
 FORMATS = {texbank.BC1: "bc1", texbank.BC3: "bc3", texbank.BC7: "bc7"}
 ROUNDS = {"wildcard": "round1", "wildcard_american": "round1", "wildcard_national": "round1",
           "alds": "quarterfinals", "nlds": "quarterfinals", "alcs": "semifinals", "nlcs": "semifinals",
@@ -89,10 +92,14 @@ ROUNDS = {"wildcard": "round1", "wildcard_american": "round1", "wildcard_nationa
 ROUND = re.compile("(" + "|".join(sorted(ROUNDS, key=len, reverse=True)) + r")(?:_(?:128|256|512))?(_dark)?(_n)?")
 LEAGUE = re.compile(r"(?:logo[1-5]_[an]l|american_league|national_league)(_n)?")
 SINGLE = {"worldseriestext_512": "strip-final", "postseason_horizontal_512": "strip-tournament",
-          "pattern_worldseries_1024": "pattern", "pattern_worldseries_1024_n": "flat",
+          # A trophy picture that stands in front of the champions' team photo.
+          "pattern_worldseries_1024": "blank", "pattern_worldseries_1024_n": "flat",
           "worldseries_trophy_background": "background", "playoffs_trophy": "trophy"}
 CHEST = {"postseason-color": "patch", "worldseries-color": "patch",
          "postseason-normal": "patch-flat", "worldseries-normal": "patch-flat"}
+# The sign on the table where the trophy is handed over.
+SIGN = {"ws_signlogo_basecolor": "sign", "ws_signlogo_roughness": "sign-rough",
+        "ws_signlogo_ao": "sign-ao", "ws_signlogo_normal": "sign-flat"}
 # Same length as before, filled with spaces: the game finds these texts by their place in the file.
 TEXTS = {
     "PS4/UI/DISPLAYTEXT/FRONTEND.PS4_EN": (
@@ -100,6 +107,11 @@ TEXTS = {
          "%1 beat %2 in the %3 Final. Do you wish to exit the mode?"),
         ("The %1 have defeated the %2 in the %3 World Series.", "%1 beat %2 in the %3 Final."),
         ("End of Postseason", "The Champion"),
+        ("The %1 have won the %2! Do you wish to exit the mode?", "%1 won the %2! Do you wish to exit the mode?"),
+        ("The %1 have won the %2!", "%1 won the %2!"),
+        ("The %1 have won the %2 and will be taking on the %3 in the %4!", "%1 won the %2 and will be taking on %3 in the %4!"),
+        ("The %1 have won the %2 and will be taking on the %3 or the %4 in the %5!",
+         "%1 won the %2 and will be taking on %3 or %4 in the %5!"),
     ),
     "PS4/UI/DISPLAYTEXT/COMMON.PS4_EN": (
         ("The %1 have defeated the %2 %3-%4.", "%1 beat %2 %3-%4."),
@@ -129,6 +141,8 @@ def picture(path, name):
     """The drawing for one texture of a bank, or None if it stays."""
     if path == SPORT:
         return CHEST.get(name)
+    if path == TABLE:
+        return SIGN.get(name)
     if path == GRASS:
         root = name[:-2] if name.endswith("_c") else name
         return "grass-" + ROUNDS[root] if root in ROUNDS else None
