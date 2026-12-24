@@ -2,6 +2,7 @@
 from functools import lru_cache
 import hashlib
 import struct
+import zlib
 
 import ovr as overall
 import rosterpack as rp
@@ -243,11 +244,32 @@ def neutral_pa(data, ids):
     return bytes(out)
 
 
+def add_hair(roster, teams, chosen):
+    """Our players sit in rows of scanned stars, whose hair is part of the scan. With the generic face it is gone.
+
+    Each of them gets hair, beard and brow colors of one of the 40 generic players with the closest skin tone.
+    The name decides which, so a player looks the same in every file and every build.
+    """
+    for team in teams:
+        rows = {roster.player(row)["first"] + " " + roster.player(row)["last"]: row for row in roster.slots(team["id"]).values()}
+        for player in team["players"]:
+            name = player["first"] + " " + player["last"]
+            row = rows[name]
+            if not roster.scanned_look(row):
+                continue
+            key = team["id"], name
+            if key not in chosen:
+                pick = zlib.crc32(f"{team['code']} {name}".encode("utf-8"))
+                chosen[key] = roster.give_hair(row, lambda donors: donors[pick % min(40, len(donors))])
+            roster.set_hair(row, chosen[key])
+
+
 def build(sources, teams, team_editor):
-    files, all_ids = {}, set()
+    files, all_ids, hair = {}, set(), {}
     for name in ("PLAYERS.BIN", "ROSTER.DAT", "ROSTER_LIVE.DAT", "ROSTER_INJ.DAT", "ROSTER_MTO.DAT"):
         roster = rp.Roster.from_source(name, lambda key: sources[STATS+key])
         ids, rows = populate(roster, teams)
+        add_hair(roster, teams, hair)
         all_ids.update(ids)
         roster.edit_sections(team_editor, clear_stats)
         files.update({STATS+k: v for k, v in roster.outputs().items()})

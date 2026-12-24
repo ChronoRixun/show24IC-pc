@@ -83,6 +83,34 @@ class PlayerTests(unittest.TestCase):
                                      players.ARSENALS[p["role"], p["throws"]])
 
     @unittest.skipUnless((GAME / overlay.ROSTERS).exists(), "set SHOW24_BASE for disc tests")
+    def test_hair(self):
+        """Nobody stays bald because the scan is off. Only hair, beard and brows change, the same in every file."""
+        allowed = {*range(12, 16), *range(29, 35), 36, 38}
+        chosen, again = {}, {}
+        for name in ("PLAYERS.BIN", "ROSTER.DAT", "ROSTER_LIVE.DAT", "ROSTER_INJ.DAT", "ROSTER_MTO.DAT"):
+            roster = rp.Roster.from_source(name, lambda key: (GAME / "FRONTEND/STATS" / key).read_bytes())
+            players.populate(roster, TEAMS)
+            before, look = bytes(roster._players), roster._look
+            empty = [row for team in range(16) for row in roster.slots(team).values() if roster.scanned_look(row)]
+            self.assertGreater(len(empty), 350)
+            players.add_hair(roster, TEAMS, chosen)
+            after = bytes(roster._players)
+            changed = {i for i, (x, y) in enumerate(zip(before, after)) if x != y}
+            self.assertEqual({(i - look) // 236 for i in changed} - set(empty), set())
+            self.assertLessEqual({(i - look) % 236 for i in changed}, allowed)
+            for row in empty:
+                self.assertIn(after[look + 236*row + 38], rp.HAIR_STYLES)
+                self.assertTrue(any(after[look + 236*row + 29:look + 236*row + 31]))
+                self.assertFalse(roster.scanned_look(row))
+            if name == "PLAYERS.BIN":
+                first = after
+                second = rp.Roster.from_source(name, lambda key: (GAME / "FRONTEND/STATS" / key).read_bytes())
+                players.populate(second, TEAMS)
+                players.add_hair(second, TEAMS, again)
+                self.assertEqual(bytes(second._players), first)
+        self.assertGreater(len({hair[4] for hair in chosen.values()}), 20)
+
+    @unittest.skipUnless((GAME / overlay.ROSTERS).exists(), "set SHOW24_BASE for disc tests")
     def test_all_variants(self):
         sources = {k: (GAME / k).read_bytes() for k in RECIPE["base"] if ".TEX" not in k}
         outputs = players.build(sources, TEAMS, lambda data: overlay.edit_rosters(data, RECIPE["teams"]))
