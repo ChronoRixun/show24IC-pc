@@ -75,6 +75,8 @@ BANKS = {  # game file: SHA-256 of the 1.00 original
         "2ed6fc9123fc3da53a7d449380dd3ff6ad0a298803faae884be52741633fd830",
     "PS4/UI/DISPLAYTEXT/FRONTEND.PS4_EN":
         "08ec240c6c082f45c0bf01236e33080991e7a3a2da01d04872f9e85044722d8b",
+    "PS4/UI/OPTIONS.PS4_EN":
+        "a02a97b62ea98069449e0a64791d939bc8d7a2fab9c2946d1950c7474275adc7",
     "PS4/UI/DISPLAYTEXT/COMMON.PS4_EN":
         "37bffc7e86bd0174d99ea5df9737fb51d3c88e9f413dd9fe4b67131df029f51a",
 }
@@ -105,6 +107,19 @@ TEXTS = {
         ("NL Wild Card", "First Round"),
         ("American League^e^ Wild Card", "First Round"),
         ("National League^e^ Wild Card", "First Round"),
+        ("AL Division Series", "Quarterfinals"), ("ALDS", "QF"), ("American League Division Series^e^", "Quarterfinals"),
+        ("NL Division Series", "Quarterfinals"), ("NLDS", "QF"), ("National League Division Series^e^", "Quarterfinals"),
+        ("AL Championship Series", "Semifinals"), ("ALCS", "SF"), ("American League Championship Series^e^", "Semifinals"),
+        ("NL Championship Series", "Semifinals"), ("NLCS", "SF"), ("National League Championship Series^e^", "Semifinals"),
+        ("World Series", "Final"), ("World Series^e^", "Final"),
+    ),
+    "PS4/UI/OPTIONS.PS4_EN": (
+        ("Division Series Length", "Quarterfinals Length"),
+        ("Set your desired Division Series length.", "Set your desired Quarterfinals length."),
+        ("Championship Series Length", "Semifinals Length"),
+        ("Set your desired Championship Series length.", "Set your desired Semifinals length."),
+        ("World Series Length", "Final Length"),
+        ("Set your desired World Series length.", "Set your desired Final length."),
     ),
 }
 TWICE = ("AL Wild Card", "NL Wild Card")

@@ -46,6 +46,8 @@ def frame(name, width, height):
     else:
         fitted = source.crop(source.getchannel("A").getbbox())
     scale = min(width / fitted.width, height / fitted.height) * (1 if fitted is source else 0.94)
+    if name == "round1" and max(width, height) <= 128:
+        scale *= 0.72  # the bracket shows this slot larger than the other rounds, it would touch the team bars
     size = max(1, round(fitted.width * scale)), max(1, round(fitted.height * scale))
     # Premultiplied, so that the invisible background does not bleed into the edges.
     picture = fitted.convert("RGBa").resize(size, Image.LANCZOS).convert("RGBA")
