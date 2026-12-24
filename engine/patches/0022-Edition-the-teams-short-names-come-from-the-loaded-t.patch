@@ -1,0 +1,119 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ChronoRixun <174843372+ChronoRixun@users.noreply.github.com>
+Date: Thu, 24 Dec 2026 12:07:29 -0600
+Subject: [PATCH 22/22] Edition: the teams' short names come from the loaded
+ team table, for packs with their own teams
+
+---
+ src/runtime_file.c     | 37 ++++++++++++++++++++++++++++++++-----
+ tests/test_file_mods.c | 16 ++++++++++++++++
+ 2 files changed, 48 insertions(+), 5 deletions(-)
+
+diff --git a/src/runtime_file.c b/src/runtime_file.c
+index c4136ba..c1cceb7 100644
+--- a/src/runtime_file.c
++++ b/src/runtime_file.c
+@@ -304,6 +304,7 @@ typedef struct {
+ static ModRule *mod_rules;
+ static size_t mod_count;
+ static char mod_root[1024], mod_game_root[1024];
++static int edition_codes_read; /* 0 again when another pack is loaded */
+ static int mod_trace_enabled;
+ static const char commentary_descriptor[]="PS4/AUDIO/PXP.commentary";
+ static const char *const commentary_names[COMMENTARY_FILES]={
+@@ -438,6 +439,7 @@ static void log_missing_mod_source(ModRule *rule) {
+ }
+ 
+ static void configure_mods(const char *app0) {
++    edition_codes_read=0;
+     commentary_file_clear();
+     commentary_trace_bank_clear();
+     free(mod_rules);
+@@ -730,19 +732,45 @@ static const EditionAsset *edition_asset(const char *relative) {
+     return NULL;
+ }
+ 
++static int lookup_mods(const char *guest,char *out,size_t size,ModView *view,int virtual_dirs);
++
++/* The 16 teams' three-letter codes, from the team table the game loads: a pack may bring its own teams.
++ * Ours if there is no table or it isn't laid out like the one of 01.00. */
++static const char *edition_code(unsigned team) {
++    static pthread_mutex_t guard=PTHREAD_MUTEX_INITIALIZER;
++    static char codes[16][4];
++    pthread_mutex_lock(&guard);
++    if (!edition_codes_read) {
++        enum { TABLE=0x1704, COUNT=0x1714, FIRST=0x1718, STRIDE=95, CODE=40, ID=46, BYTES=FIRST+16*STRIDE };
++        static const char ours[]="CUBJPNMEXVENDOMPURUSAKORTPENEDITACANAUSPANCOLISR";
++        unsigned char table[BYTES]; char host[1024]; ModView view={0}; FILE *file=NULL;
++        int good=!lookup_mods("/app0/FRONTEND/STATS/ROSTERS.BIN",host,sizeof(host),&view,0) && (file=fopen(host,"rb")) &&
++            fread(table,1,BYTES,file)==BYTES && !memcmp(table,"LE77",4) && !memcmp(table+TABLE,"D_TEAM_PROF",12) &&
++            table[COUNT]==131 && !table[COUNT+1];
++        if (file) fclose(file);
++        for (unsigned i=0;i<16;++i) {
++            const unsigned char *row=table+FIRST+STRIDE*i;
++            for (int k=0;good && k<3;++k) good=(row[CODE+k]>='A' && row[CODE+k]<='Z') || (row[CODE+k]>='0' && row[CODE+k]<='9');
++            if (good) good=!row[CODE+3] && row[ID]==i && !row[ID+1];
++        }
++        for (unsigned i=0;i<16;++i) memcpy(codes[i],good ? (const char *)table+FIRST+STRIDE*i+CODE : ours+3*i,3);
++        edition_codes_read=1;
++    }
++    pthread_mutex_unlock(&guard);
++    return codes[team];
++}
++
+ /* The game names its club animations by team code (TRANSPLAYER_BAL.BK2). The edition's codes have
+  * none, and a player card then stays on the screen because the animation that wipes it off never
+  * plays. The game's own neutral version stands in. COL is Colombia here, not Colorado. */
+ static int edition_clip(const char *guest,const char *relative,char *neutral,size_t size) {
+-    static const char *const codes[]={"CUB","JPN","MEX","VEN","DOM","PUR","USA","KOR",
+-                                      "TPE","NED","ITA","CAN","AUS","PAN","COL","ISR"};
+     const char *name=strrchr(relative,'/'), *dot=strrchr(relative,'.');
+     if (!name || !dot || dot<name || (strcasecmp(dot,".BK2") && strcasecmp(dot,".BIK"))) return 0;
+     const char *code=dot-3;
+     if (code<=name+1 || code[-1]!='_' ||
+         (strncasecmp(relative,"CROSS/MOVIES/",13) && strncasecmp(relative,"PS4/UI/MOVIES/",14))) return 0;
+-    for (unsigned i=0;i<sizeof(codes)/sizeof(*codes);++i) {
+-        if (strncasecmp(code,codes[i],3)) continue;
++    for (unsigned i=0;i<16;++i) {
++        if (strncasecmp(code,edition_code(i),3)) continue;
+         const size_t head=strlen(guest)-strlen(dot)-3;
+         return (size_t)snprintf(neutral,size,"%.*sMLBTHESHOW%s",(int)head,guest,dot)<size;
+     }
+@@ -751,7 +779,6 @@ static int edition_clip(const char *guest,const char *relative,char *neutral,siz
+ 
+ /* Highest priority ancestor supplies the backing subtree. A more recent
+  * descendant can create a virtual directory over a missing path or file. */
+-static int lookup_mods(const char *guest,char *out,size_t size,ModView *view,int virtual_dirs);
+ static int lookup_read_path(const char *guest,char *out,size_t size,ModView *view,int virtual_dirs) {
+     view->first=0;
+     view->active=view->synthetic=view->redirected=view->commentary=0;
+diff --git a/tests/test_file_mods.c b/tests/test_file_mods.c
+index 6e3136b..dd65202 100644
+--- a/tests/test_file_mods.c
++++ b/tests/test_file_mods.c
+@@ -760,6 +760,22 @@ int main(int argc,char **argv) {
+     expect_file("/app0/CROSS/MOVIES/T/WIPE_BAL.BK2","orioles");
+     manifest("BBMODS1\nF\tCROSS/MOVIES/T/WIPE_CUB.BK2\tClips/gone.bk2\n");
+     expect_file("/app0/CROSS/MOVIES/T/WIPE_CUB.BK2","neutral");
++    /* A pack with its own teams: their codes count, ours don't any more. A broken table: ours again. */
++    for (int broken=0;broken<=1;++broken) {
++        static unsigned char table[0x1718+17*95];
++        memset(table,0,sizeof(table)); memcpy(table,"LE77",4); memcpy(table+0x1704,"D_TEAM_PROF",11); table[0x1714]=131;
++        for (int i=0;i<17;++i) { memcpy(table+0x1718+95*i+40,"T00",3); table[0x1718+95*i+41]+=i/10; table[0x1718+95*i+42]+=i%10; table[0x1718+95*i+46]=(unsigned char)i; }
++        if (broken) table[0x1718+95*9+46]=3;
++        FILE *own=fopen("mods/Clips/ROSTERS.BIN","wb"); assert(own && fwrite(table,1,sizeof(table),own)==sizeof(table) && !fclose(own));
++        manifest("BBMODS1\nF\tFRONTEND/STATS/ROSTERS.BIN\tClips/ROSTERS.BIN\n");
++        assert(do_stat("/app0/CROSS/MOVIES/T/WIPE_CUB.BK2",&gone)==(broken ? 0 : -ENOENT));
++        assert(do_stat("/app0/CROSS/MOVIES/T/WIPE_T07.BK2",&gone)==(broken ? -ENOENT : 0));
++        assert(do_stat("/app0/CROSS/MOVIES/T/WIPE_T16.BK2",&gone)==-ENOENT);
++        expect_file("/app0/CROSS/MOVIES/T/WIPE_COL.BK2",broken ? "neutral" : "rockies");
++        if (!broken) expect_file("/app0/CROSS/MOVIES/T/WIPE_T15.BK2","neutral");
++    }
++    manifest("BBMODS1\n");
++    expect_file("/app0/CROSS/MOVIES/T/WIPE_CUB.BK2","neutral");
+     runtime_edition_ui=NULL;
+     puts("Guest mod files: replacement, file and folder redirects, order, case, merged and virtual directories, read-only assets, writable saves, escape refusal PASS");
+ }
+-- 
+2.50.1.windows.1
+

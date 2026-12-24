@@ -1,0 +1,58 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ChronoRixun <174843372+ChronoRixun@users.noreply.github.com>
+Date: Thu, 24 Dec 2026 11:55:48 -0600
+Subject: [PATCH 21/22] Edition: managers and coaches keep their number, a
+ national team has no retired ones
+
+---
+ src/runtime_edition.c | 6 ++++++
+ tests/test_edition.c  | 9 ++++++++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/src/runtime_edition.c b/src/runtime_edition.c
+index ae798e9..3547e21 100644
+--- a/src/runtime_edition.c
++++ b/src/runtime_edition.c
+@@ -174,6 +174,12 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+         {0xb8468b,9,{0x83,0xf8,0xff,0x0f,0x84,0xd2,1,0,0},{0x83,0xf8,n,0x0f,0x83,0xd2,1,0,0}},
+         {0xb81327,5,{0xbf,14,0,0,0},{0xbf,1,0,0,0}},
+         {0xb81331,5,{0xbf,25,0,0,0},{0xbf,0,0,0,0}},
++        /* Retired numbers per club, first entry and count. A national team has none, or its manager and coaches
++         * would get the next free number instead of their own. Clubs 16 to 29 keep theirs. */
++        {0x20cbb80,16,{0,0,6,0,6,0,10,0,16,0,22,0,38,0,2,0},{0,0,0,0,6,0,0,0,16,0,0,0,38,0,0,0}},
++        {0x20cbb90,16,{40,0,2,0,42,0,11,0,53,0,8,0,61,0,9,0},{40,0,0,0,42,0,0,0,53,0,0,0,61,0,0,0}},
++        {0x20cbba0,16,{70,0,3,0,73,0,9,0,82,0,9,0,91,0,5,0},{70,0,0,0,73,0,0,0,82,0,0,0,91,0,0,0}},
++        {0x20cbbb0,16,{96,0,6,0,102,0,2,0,104,0,5,0,109,0,10,0},{96,0,0,0,102,0,0,0,104,0,0,0,109,0,0,0}},
+     };
+     enum { SETTINGS=0x3463038, INIT=36, RESTORE=52, RELOAD=68, ADVANCE=84, LABEL=108, FAVORITE=160 };
+     const struct { uint32_t site, thunk; unsigned char bytes[5]; } calls[]={
+diff --git a/tests/test_edition.c b/tests/test_edition.c
+index c510f0e..9af4f02 100644
+--- a/tests/test_edition.c
++++ b/tests/test_edition.c
+@@ -84,7 +84,11 @@ static const struct { unsigned at; const char *bytes; size_t len; } sites[]={
+     SITE(0x19da82b,"\x48\x89\x06\xb0\x01\xb1\x01\xc3"),
+     SITE(0x19da86b,"\x48\x89\x06\xb0\x01\xb1\x01\xc3"),
+     SITE(0x4f7b24,"\xe8\x37\x84\x28\0"), SITE(0x4f7bfa,"\xe8\x61\x83\x28\0"),
+-    SITE(0x2188e44,"MAJOR LEAGUE BASEBALL\0")
++    SITE(0x2188e44,"MAJOR LEAGUE BASEBALL\0"),
++    SITE(0x20cbb80,"\x00\0\x06\0\x06\0\x0a\0\x10\0\x16\0\x26\0\x02\0"),
++    SITE(0x20cbb90,"\x28\0\x02\0\x2a\0\x0b\0\x35\0\x08\0\x3d\0\x09\0"),
++    SITE(0x20cbba0,"\x46\0\x03\0\x49\0\x09\0\x52\0\x09\0\x5b\0\x05\0"),
++    SITE(0x20cbbb0,"\x60\0\x06\0\x66\0\x02\0\x68\0\x05\0\x6d\0\x0a\0")
+ };
+ static void setting(const char *key,const char *value) {
+ #ifdef _WIN32
+@@ -168,6 +172,9 @@ static void exercise(int n) {
+     assert(image[0xb83b21]==n && image[0xb83bc5]==n-1);
+     assert(image[0xb84b0d]==n && image[0xb84b22]==0xeb && image[0xb8468d]==n);
+     assert(image[0xb81328]==1 && image[0xb81332]==0);
++    /* No retired numbers for the 16 places: the first entry stays, the count is 0. */
++    for (int team=0;team<16;++team) assert(image[0x20cbb80+4*team+2]==0 && image[0x20cbb80+4*team+3]==0);
++    assert(image[0x20cbb80+4*1]==6 && image[0x20cbb80+4*15]==109);
+     for (int i=4;i<=6;++i) assert(!memcmp(image+sites[i].at,"\x31\xc0\xc3\x90",4));
+     unsigned char settings[65]={0}, *p=settings;
+     memcpy(image+0x3463038,&p,sizeof(p));
+-- 
+2.50.1.windows.1
+
