@@ -350,7 +350,7 @@ class Roster:
         raw = self._players[self._coach + 453*row:self._coach + 453*(row+1)]
         return dict(id=struct.unpack_from("<H", raw, 5)[0], first=raw[9:25].split(b"\0", 1)[0].decode("latin-1"),
                     last=raw[25:41].split(b"\0", 1)[0].decode("latin-1"), age=raw[41], number=raw[49],
-                    invented=raw[50] == 1, skin=(raw[233], raw[234]), hair=raw[255], record=bytes(raw[42:43] + raw[51:59]))
+                    invented=raw[50] == 1, generic_face=bool(raw[45] & 1), skin=(raw[233], raw[234]), hair=raw[255], record=bytes(raw[42:43] + raw[51:59]))
 
     def coach_models(self):
         """The game's own invented coaches with everyday hair, none of them on an edition club: (row, look).
@@ -371,7 +371,8 @@ class Roster:
         raw = self._players[at:at+453]
         raw[9:25], raw[25:41] = _name(first, True), _name(last, True)
         raw[41], raw[42] = _integer("age", age, 18, 99), 1
-        raw[49], raw[50] = _integer("number", number, 0, 99), 1  # 1: invented, so no scanned face
+        raw[45] |= 1  # generic head: without it the game looks for a scanned face by last and first name
+        raw[49], raw[50] = _integer("number", number, 0, 99), 1  # 1: marked as invented
         raw[51:59] = bytes(8)  # wins, losses, playoffs, titles
         raw[46:49], raw[111:197], raw[217:453] = look
         self._players[at:at+453] = raw
