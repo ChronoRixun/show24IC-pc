@@ -314,11 +314,14 @@ class Roster:
         return self._players[at], self._players[at+1]
 
     def everybody(self):
-        """All players of the file by name, throwing hand, age, position and skin tone. Read before ours move in."""
+        """Players with a scanned head by name, throwing hand, age, position and skin tone. Read before ours move in.
+
+        A made-up head has a made-up tone: for players who were scanned a year or two later it was right no more
+        often than for two people picked at random (22 to 29 against 22 percent). It counts as unknown."""
         found = []
         for row in range(3335):
             prof = self._players[self._prof + 299*row:self._prof + 299*(row+1)]
-            if prof[36]:
+            if prof[36] and not prof[239] & 4:
                 name = [bytes(prof[at:at+16]).split(b"\0", 1)[0].decode("latin-1") for at in (36, 52)]
                 values = [_get(prof, *FIELDS[key][:3]) for key in ("throws", "position", "age")]
                 choices = [FIELDS[key][3] for key in ("throws", "position")]
