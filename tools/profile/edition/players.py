@@ -250,7 +250,7 @@ def plain(name):
     return "".join(c for c in text.replace("jr.", "") if c.isalpha())
 
 
-def known_tones(everybody, teams):
+def known_tones(everybody, teams, listed=()):
     """The skin tone the game itself has for our players: same name, age and throwing hand. Place in the team -> tone.
     For everybody but pitchers the same position will do instead of the hand.
 
@@ -268,6 +268,12 @@ def known_tones(everybody, teams):
                 same = [p for p in same if p[1] == profile_position(player)]
             found = {p[3] for p in same}
             tones[team["id"], index] = found.pop() if len(found) == 1 else rp.DEFAULT_TONE
+    # A few the game of 2024 no longer has, but an earlier one had scanned.
+    place = {(t["code"], p["first"] + " " + p["last"]): (t["id"], i) for t in teams for i, p in enumerate(t["players"])}
+    for person in listed:
+        key = place[person["team"], person["name"]]
+        if tones[key] == rp.DEFAULT_TONE:
+            tones[key] = tuple(person["tone"])
     return tones
 
 
@@ -353,11 +359,11 @@ def add_coaches(roster, teams, coaches, chosen):
     return ids
 
 
-def build(sources, teams, team_editor, coaches):
+def build(sources, teams, team_editor, coaches, listed=()):
     files, all_ids, staff_ids, hair, looks, tones = {}, set(), set(), {}, {}, None
     for name in ("PLAYERS.BIN", "ROSTER.DAT", "ROSTER_LIVE.DAT", "ROSTER_INJ.DAT", "ROSTER_MTO.DAT"):
         roster = rp.Roster.from_source(name, lambda key: sources[STATS+key])
-        tones = tones or known_tones(roster.everybody(), teams)
+        tones = tones or known_tones(roster.everybody(), teams, listed)
         ids, rows = populate(roster, teams)
         all_ids.update(ids)
         # Tones come last: a coach's look must not become a guess from his country's players.

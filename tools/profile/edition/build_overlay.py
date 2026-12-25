@@ -6,7 +6,7 @@ Reads recipe.json beside this script. Every source file must match its known 1.0
 Use --check --game <folder> [--originals <store>] [--source <folder>] --report <file> to check the base.
 Use --collect --game <folder> --originals <store> [--source <folder>] --report <file> to keep verified copies.
 Use --game <folder> --out <pack folder> --originals <store> to build from the store.
-Ship this folder including rosters-r2.json, coaches-r1.json and birthplaces.json. Regenerate
+Ship this folder including rosters-r2.json, coaches-r1.json, tones-r1.json and birthplaces.json. Regenerate
 both in the source tree when changing the roster or its order.
 Writes <out>/files/<game-relative path> for each replaced file and <out>/pack.json.
 The same recipe and the same game files always give byte-identical output.
@@ -149,6 +149,13 @@ def load_players(recipe):
     return roster["teams"]
 
 
+def load_tones(recipe):
+    data = (Path(HERE) / "tones-r1.json").read_bytes().replace(b"\r\n", b"\n")
+    if sha256(data) != recipe["tones_sha256"]:
+        raise Refused("edition roster: incorrect tones-r1.json hash")
+    return json.loads(data)["players"]
+
+
 def load_coaches(recipe):
     data = (Path(HERE) / "coaches-r1.json").read_bytes().replace(b"\r\n", b"\n")
     if sha256(data) != recipe["coaches_sha256"]:
@@ -182,7 +189,8 @@ def build(game, out):
         sources[rel] = data
 
     outputs = players.build(sources, load_players(recipe),
-                            lambda data: edit_rosters(data, recipe["teams"]), load_coaches(recipe))
+                            lambda data: edit_rosters(data, recipe["teams"]), load_coaches(recipe),
+                            load_tones(recipe))
     outputs.update(edit_textures({k: v for k, v in sources.items() if k.endswith((".TEX", ".TEX_SMALL"))}))
     if outputs.keys() != sources.keys():
         raise Refused("recipe: inconsistent input and output paths")

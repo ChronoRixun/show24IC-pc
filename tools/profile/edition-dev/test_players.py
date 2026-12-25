@@ -107,6 +107,10 @@ class PlayerTests(unittest.TestCase):
                                           ("USA", "Will Smith", 27, (106, 5)), ("PAN", "Luis Castillo", 33, rp.DEFAULT_TONE),
                                           ("KOR", "Cheol-won Jeong", 23, rp.DEFAULT_TONE)):
             self.assertEqual(tone[code, name, age], expected, name)
+        listed = overlay.load_tones(RECIPE)
+        more = players.known_tones(everybody, TEAMS, listed)
+        self.assertEqual((len(listed), sum(more[k] != tones[k] for k in tones)), (15, 15))
+        self.assertTrue(all(tones[k] == rp.DEFAULT_TONE for k in tones if more[k] != tones[k]))
         seen = set()
         for name in ("PLAYERS.BIN", "ROSTER.DAT", "ROSTER_LIVE.DAT", "ROSTER_INJ.DAT", "ROSTER_MTO.DAT"):
             roster = rp.Roster.from_source(name, source)

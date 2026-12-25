@@ -1,0 +1,139 @@
+{
+ "players": [
+  {
+   "team": "CUB",
+   "name": "Ronald Bolaños",
+   "tone": [
+    104,
+    85
+   ],
+   "source": "MLB The Show 23, disc version 1.00, PLAYERS.BIN, scanned head"
+  },
+  {
+   "team": "MEX",
+   "name": "Julio Urías",
+   "tone": [
+    107,
+    29
+   ],
+   "source": "MLB The Show 23, disc version 1.00, PLAYERS.BIN, scanned head"
+  },
+  {
+   "team": "VEN",
+   "name": "Miguel Cabrera",
+   "tone": [
+    62,
+    45
+   ],
+   "source": "MLB The Show 23, disc version 1.00, PLAYERS.BIN, scanned head"
+  },
+  {
+   "team": "PUR",
+   "name": "Vimael Machín",
+   "tone": [
+    111,
+    34
+   ],
+   "source": "MLB The Show 23, disc version 1.00, PLAYERS.BIN, scanned head"
+  },
+  {
+   "team": "KOR",
+   "name": "Kwang-hyun Kim",
+   "tone": [
+    76,
+    24
+   ],
+   "source": "MLB The Show 22, disc version 1.00, PLAYERS.BIN, scanned head"
+  },
+  {
+   "team": "NED",
+   "name": "Didi Gregorius",
+   "tone": [
+    69,
+    185
+   ],
+   "source": "MLB The Show 23, disc version 1.00, PLAYERS.BIN, scanned head"
+  },
+  {
+   "team": "ITA",
+   "name": "Robel García",
+   "tone": [
+    175,
+    97
+   ],
+   "source": "MLB The Show 21, disc version 1.00, PLAYERS.BIN, scanned head"
+  },
+  {
+   "team": "ITA",
+   "name": "Ben DeLuzio",
+   "tone": [
+    133,
+    35
+   ],
+   "source": "MLB The Show 23, disc version 1.00, PLAYERS.BIN, scanned head"
+  },
+  {
+   "team": "CAN",
+   "name": "Jacob Robson",
+   "tone": [
+    118,
+    19
+   ],
+   "source": "MLB The Show 22, disc version 1.00, PLAYERS.BIN, scanned head"
+  },
+  {
+   "team": "PAN",
+   "name": "Javy Guerra",
+   "tone": [
+    128,
+    65
+   ],
+   "source": "MLB The Show 23, disc version 1.00, PLAYERS.BIN, scanned head"
+  },
+  {
+   "team": "PAN",
+   "name": "Humberto Mejía",
+   "tone": [
+    95,
+    64
+   ],
+   "source": "MLB The Show 23, disc version 1.00, PLAYERS.BIN, scanned head"
+  },
+  {
+   "team": "PAN",
+   "name": "Alberto Baldonado",
+   "tone": [
+    131,
+    115
+   ],
+   "source": "MLB The Show 22, disc version 1.00, PLAYERS.BIN, scanned head"
+  },
+  {
+   "team": "COL",
+   "name": "Dilson Herrera",
+   "tone": [
+    64,
+    118
+   ],
+   "source": "MLB The Show 21, disc version 1.00, PLAYERS.BIN, scanned head"
+  },
+  {
+   "team": "ISR",
+   "name": "Rob Kaminsky",
+   "tone": [
+    103,
+    23
+   ],
+   "source": "MLB The Show 21, disc version 1.00, PLAYERS.BIN, scanned head"
+  },
+  {
+   "team": "ISR",
+   "name": "Alex Dickerson",
+   "tone": [
+    132,
+    21
+   ],
+   "source": "MLB The Show 23, disc version 1.00, PLAYERS.BIN, scanned head"
+  }
+ ]
+}
