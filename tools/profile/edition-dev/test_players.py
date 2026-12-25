@@ -141,6 +141,7 @@ class PlayerTests(unittest.TestCase):
             changed = {i - at for i, (x, y) in enumerate(zip(before, after)) if x != y}
             self.assertEqual((len(set(rows)), len(ids)), (80, 80))
             self.assertLessEqual({i // 453 for i in changed}, set(rows))
+            self.assertTrue(all(after[at + 453*row + 248:at + 453*row + 250] == after[at + 453*row + 250:at + 453*row + 252] for row in rows))
             self.assertLessEqual({i % 453 for i in changed}, allowed)
             for team in TEAMS:
                 worn = {roster.player(row)["jersey"] for row in roster.slots(team["id"]).values()}
@@ -180,6 +181,7 @@ class PlayerTests(unittest.TestCase):
                 self.assertNotEqual(after[look + 236*row + 38], rp.TOO_SHORT)
                 self.assertTrue(any(after[look + 236*row + 29:look + 236*row + 31]))
                 self.assertFalse(roster.scanned_look(row))
+                self.assertEqual(after[look + 236*row + 31:look + 236*row + 33], after[look + 236*row + 33:look + 236*row + 35])
             for team in TEAMS:
                 for row in roster.slots(team["id"]).values():
                     p = roster.player(row)

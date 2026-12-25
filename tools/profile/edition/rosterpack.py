@@ -356,12 +356,14 @@ class Roster:
         return choose(ordered)
 
     def set_hair(self, row, hair):
-        """Change nothing but hair, beard and brow bytes of one edition player."""
+        """Change nothing but hair, beard and brow bytes of one edition player.
+
+        The game deals out beard colors by chance, a red beard under black hair included. Ours match the hair."""
         self._rows(row)
         at = self._look + 236*row
         _, beard, colors, roughness, style = hair
         self._players[at+12:at+16] = beard
-        self._players[at+29:at+35] = colors
+        self._players[at+29:at+35] = colors[:2] + colors[4:] + colors[4:]
         self._players[at+36] = roughness
         self._players[at+38] = style
 
@@ -403,6 +405,7 @@ class Roster:
         raw[49], raw[50] = _integer("number", number, 0, 99), 1  # 1: marked as invented
         raw[51:59] = bytes(8)  # wins, losses, playoffs, titles
         raw[46:49], raw[111:197], raw[217:453] = look
+        raw[248:250] = raw[250:252]  # the beard has the color of the hair
         self._players[at:at+453] = raw
 
     def set_club(self, team, slots, lineups):
