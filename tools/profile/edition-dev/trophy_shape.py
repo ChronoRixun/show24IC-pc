@@ -9,7 +9,7 @@ import struct
 GOLD_PART, PAINTED = 1, 0
 # Swatches of the 1024 atlas: name -> centre in UV. The ball has its own square, see ball_uv().
 SWATCH = {"forest": (0.0625, 0.0625), "green": (0.1875, 0.0625), "cream": (0.3125, 0.0625), "gold": (0.4375, 0.0625),
-          "light": (0.5625, 0.0625), "teal": (0.6875, 0.0625)}
+          "light": (0.5625, 0.0625), "teal": (0.6875, 0.0625), "bowl": (0.8125, 0.0625)}
 BALL = (0.0, 0.5, 1.0, 0.5)  # u, v, width, height
 
 
@@ -37,8 +37,9 @@ def unit(a):
 def normal(a, b, c): return unit(cross(sub(b, a), sub(c, a)))
 
 
-def lathe(mesh, part, profile, sides, uv, smooth=True, turn=0.0):
-    """Turn a line of (radius, y) around the y axis, bottom to top for an outside. Flat facets if not smooth."""
+def lathe(mesh, part, profile, sides, uv, smooth=True, turn=0.0, lift=None):
+    """Turn a line of (radius, y) around the y axis, bottom to top for an outside. Flat facets if not smooth.
+    lift: how far up a flat facet looks for the light, whatever its real slope is."""
     ring = [2 * math.pi * (i + turn) / sides for i in range(sides)]
     slopes = []
     for (r0, y0), (r1, y1) in zip(profile, profile[1:]):
@@ -69,7 +70,9 @@ def lathe(mesh, part, profile, sides, uv, smooth=True, turn=0.0):
             quad = [p for k, p in enumerate(quad) if k == 0 or p != quad[k-1]]
             if r0 < 1e-6: quad = quad[-3:]
             if r1 < 1e-6: quad = quad[:3]
-            mesh.face(part, quad, uv)
+            middle = a + math.pi / sides
+            look = None if lift is None else [unit((math.sin(middle), lift, math.cos(middle)))] * len(quad)
+            mesh.face(part, quad, uv, look)
 
 
 def prism(mesh, part, shape, low, high, uv, back=False, rim=None, sides=None):
@@ -164,7 +167,9 @@ def build():
         path = [(0.290, 1.188), (0.452, 1.188), (0.478, 1.160), (0.478, 1.000), (0.462, 0.960), (0.262, 0.735)]
         rod(m, GOLD_PART, [(side * x, y) for x, y in path], 0.050, 0.031, s["gold"])
     # The bowl: twelve flat sides that meet in a point, a dark green band, a gold lip, and the inside.
-    lathe(m, GOLD_PART, [(0.0, 0.775), (0.262, 0.965), (0.333, 1.212)], 12, s["gold"], False, 0.5)
+    # Its sides lean out, so with their real direction they show nothing but the grass below: gold turns olive.
+    lathe(m, GOLD_PART, [(0.0, 0.775), (0.262, 0.965)], 12, s["bowl"], False, 0.5, lift=0.0)
+    lathe(m, GOLD_PART, [(0.262, 0.965), (0.333, 1.212)], 12, s["bowl"], False, 0.5, lift=0.18)
     lathe(m, PAINTED, [(0.336, 1.212), (0.340, 1.250)], 12, s["forest"], False, 0.5)
     lathe(m, GOLD_PART, [(0.340, 1.250), (0.354, 1.256), (0.354, 1.284), (0.342, 1.294), (0.312, 1.294), (0.262, 1.105), (0.0, 1.095)], 12, s["gold"], False, 0.5)
     ball(m, (0.0, 1.327, 0.0), 0.206, 18, 30)

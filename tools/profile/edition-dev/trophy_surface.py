@@ -3,8 +3,9 @@ import struct
 
 import numpy as np
 from PIL import Image
-COLORS = {"forest": (0, 44, 31), "green": (0, 107, 67), "cream": (255, 243, 213), "gold": (255, 199, 59), "light": (255, 226, 140), "teal": (40, 235, 205)}
-ORDER = ("forest", "green", "cream", "gold", "light", "teal")
+COLORS = {"forest": (0, 44, 31), "green": (0, 107, 67), "cream": (255, 243, 213), "gold": (255, 199, 59), "light": (255, 226, 140), "teal": (40, 235, 205),
+          "bowl": (255, 197, 64)}  # a touch warmer than the rest: it stands in the shade over green grass
+ORDER = ("forest", "green", "cream", "gold", "light", "teal", "bowl")
 
 
 def color(size=1024):
@@ -40,19 +41,22 @@ def color(size=1024):
 def roughness(size=1024):
     """Gold is polished, enamel a little less, the ball is dull. As grey."""
     a = np.full((size, size), 150, np.uint8)
-    values = {"gold": 66, "light": 60, "forest": 95, "green": 80, "teal": 80, "cream": 105}
+    values = {"gold": 66, "light": 60, "forest": 150, "green": 110, "teal": 80, "cream": 105, "bowl": 92}
     for i, name in enumerate(ORDER):
         a[: size // 8, i * size // 8:(i + 1) * size // 8] = values[name]
     return Image.fromarray(np.stack([a] * 3, -1))
 
 
 def metal(target):
-    """8x8: one dot per swatch in the first row, light grey for gold and light gold: with pure metal
-    the bowl mirrored nothing but dark grass in the game. Smaller copies are not metal."""
+    """8x8: one dot per swatch in the first row, light grey for gold and light gold, a third of that for the bowl:
+    with pure metal it mirrored nothing but dark grass in the game. Smaller copies are not metal."""
+    def dot(x):  # 0 light grey, 1 black, 3 a third of the grey
+        name = ORDER[x] if x < len(ORDER) else ""
+        return 0 if name in ("gold", "light") else 3 if name == "bowl" else 1
     black = struct.pack("<HHI", 0, 0, 0)
-    dots = sum((0 if ORDER[x] in ("gold", "light") else 1) << (2 * x) for x in range(4)) | 0x55555500
+    dots = sum(dot(x) << (2 * x) for x in range(4)) | 0x55555500
     first = struct.pack("<HHI", 0xce79, 0, dots)
-    dots = sum((0 if x + 4 < len(ORDER) and ORDER[x + 4] in ("gold", "light") else 1) << (2 * x) for x in range(4)) | 0x55555500
+    dots = sum(dot(x + 4) << (2 * x) for x in range(4)) | 0x55555500
     second = struct.pack("<HHI", 0xce79, 0, dots)
     out = bytearray(black * (target.size // 8))
     out[0:8], out[8:16] = first, second  # neighbours in the tiled order, too
