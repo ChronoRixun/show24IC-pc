@@ -108,7 +108,7 @@ class PlayerTests(unittest.TestCase):
                                  [(p["first"], p["last"], p["number"]) for p in COACHES[team["code"]]])
                 self.assertEqual(len({c["number"] for c in staff} | worn), len(worn) + 5)
                 for c in staff:
-                    self.assertTrue(c["invented"] and c["generic_face"] and c["hair"] in rp.HAIR_STYLES and not any(c["record"][1:]))
+                    self.assertTrue(c["invented"] and c["generic_face"] and c["hair"] in rp.HAIR_STYLES - {rp.TOO_SHORT} and not any(c["record"][1:]))
                     self.assertNotIn(c["first"] + " " + c["last"], old)
             tables.add(after[at:at + 453*575])
         self.assertEqual(len(tables), 1)
@@ -133,6 +133,8 @@ class PlayerTests(unittest.TestCase):
             self.assertLessEqual({(i - look) % 236 for i in changed}, allowed)
             for row in ours:
                 self.assertIn(after[look + 236*row + 38], rp.HAIR_STYLES)
+                self.assertLess(after[look + 236*row + 34], rp.LIGHT_HAIR)
+                self.assertNotEqual(after[look + 236*row + 38], rp.TOO_SHORT)
                 self.assertTrue(any(after[look + 236*row + 29:look + 236*row + 31]))
                 self.assertFalse(roster.scanned_look(row))
             for team in TEAMS:

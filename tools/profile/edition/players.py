@@ -244,6 +244,15 @@ def neutral_pa(data, ids):
     return bytes(out)
 
 
+def next_fitting(options, start, fits):
+    """The picked one, or the first after it that fits. So a new rule changes only the people it is about."""
+    for step in range(len(options)):
+        option = options[(start + step) % len(options)]
+        if fits(option):
+            return option
+    raise ValueError("no look fits")
+
+
 def add_hair(roster, teams, chosen):
     """Our players sit in rows of scanned stars, whose hair is part of the scan. With the generic face it is gone.
     The others would keep the hair the game made for somebody else, a bald head included, and another one per file.
@@ -261,7 +270,8 @@ def add_hair(roster, teams, chosen):
             key, names = (team["id"], name, names.count(name)), names + [name]
             if key not in chosen:
                 pick = zlib.crc32(f"{team['code']} {name}".encode("utf-8")) + key[2]
-                chosen[key] = roster.give_hair(row, lambda donors: donors[pick % min(40, len(donors))])
+                chosen[key] = roster.give_hair(row, lambda donors: next_fitting(
+                    donors[:40], pick % min(40, len(donors)), lambda d: d[4] != rp.TOO_SHORT and d[2][5] < rp.LIGHT_HAIR))
             roster.set_hair(row, chosen[key])
 
 
@@ -274,23 +284,32 @@ def add_coaches(roster, teams, coaches, chosen):
     Skin tone follows one of the team's players and the hair fits the age. Nobody gets the look a second time.
     The name decides, so everybody looks the same in every file and every build. Returns their roster IDs.
     """
-    ids, models = set(), roster.coach_models()
+    ids, models, everybody = set(), roster.coach_models(), []
     for team in teams:
         rows, slots = roster.staff(team["id"]), sorted(roster.slots(team["id"]).values())
         people = coaches[team["code"]]
         if len(people) != len(rows):
             raise ValueError(f"{team['code']} needs {len(rows)} coaches")
         for row, person in zip(rows, people):
-            key, age = (team["id"], row), person["age"] or COACH_AGE
-            if key not in chosen:
-                pick = zlib.crc32(f"{team['code']} {person['first']} {person['last']}".encode("utf-8"))
-                skin = roster.skin(slots[pick % len(slots)])
-                taken = {used for used, _ in chosen.values()}
-                near = sorted((m for m in models if m[0] not in taken),
-                              key=lambda m: (abs(m[1][2][16]-skin[0]) + abs(m[1][2][17]-skin[1]) + 2*abs(roster.coach(m[0])["age"]-age), m[0]))
-                chosen[key] = near[(pick >> 8) % 6]
-            roster.set_coach(row, person["first"], person["last"], person["number"], age, chosen[key][1])
-            ids.add(roster.coach(row)["id"])
+            age = person["age"] or COACH_AGE
+            pick = zlib.crc32(f"{team['code']} {person['first']} {person['last']}".encode("utf-8"))
+            everybody.append(((team["id"], row), person, age, pick, roster.skin(slots[pick % len(slots)])))
+
+    def nearest(skin, age):
+        taken = {used for used, _ in chosen.values()}
+        return sorted((m for m in models if m[0] not in taken),
+                      key=lambda m: (abs(m[1][2][16]-skin[0]) + abs(m[1][2][17]-skin[1]) + 2*abs(roster.coach(m[0])["age"]-age), m[0]))
+
+    if not chosen:
+        for key, _, age, pick, skin in everybody:
+            chosen[key] = nearest(skin, age)[(pick >> 8) % 6]
+        # Only then the ones with a cut that is too short, so that nobody else's look moves.
+        for key, _, age, pick, skin in everybody:
+            if chosen[key][1][2][38] == rp.TOO_SHORT:
+                chosen[key] = next_fitting(nearest(skin, age), (pick >> 8) % 6, lambda m: m[1][2][38] != rp.TOO_SHORT)
+    for key, person, age, _, _ in everybody:
+        roster.set_coach(key[1], person["first"], person["last"], person["number"], age, chosen[key][1])
+        ids.add(roster.coach(key[1])["id"])
     return ids
 
 
