@@ -126,7 +126,7 @@ class DiscTests(unittest.TestCase):
             self.assertEqual(size["schema"], 1)
             self.assertIn(size["bytes"] - built, range(65536))
             self.assertEqual(set(pack), {"edition", "revision", "base", "files"})
-            self.assertEqual(pack["revision"], "r8")
+            self.assertEqual(pack["revision"], "r9")
             self.assertEqual(pack["edition"], "intl-classic")
             paths = sorted(json.loads((ART.parent / "recipe.json").read_bytes())["base"])
             self.assertEqual(len(paths), 40)
