@@ -62,6 +62,9 @@ FIELDS = {
 # Short Thin to Pompadour, Parted Side, Retro Flip, Long Curly, Flowing Curly, Jersey Shore, Swoopy Top, Hawk Fade
 # to VIP, Fade Short Curls to Flared Hi Twists, Hi Straight Fade, Med Heavy Locks, Medium Dreads, Short Casual Wave,
 # Short Parted Wave to Taper Fade, Short Mid Fade.
+# Picked, but then passed over: TOO_SHORT looks bald under a cap when gray, on pale skin. LIGHT_HAIR and above is
+# very fair, and by chance it would land on players everybody knows with dark hair.
+TOO_SHORT, LIGHT_HAIR = 6, 151
 HAIR_STYLES = frozenset((*range(2, 13), 14, 19, 21, 22, 26, 27, *range(38, 43), 46, 47, 48, 51, 54, 55,
                          63, 65, 66, 68, 70, 74))
 
