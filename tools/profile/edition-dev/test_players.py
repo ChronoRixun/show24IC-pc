@@ -84,6 +84,43 @@ class PlayerTests(unittest.TestCase):
                                      players.ARSENALS[p["role"], p["throws"]])
 
     @unittest.skipUnless((GAME / overlay.ROSTERS).exists(), "set SHOW24_BASE for disc tests")
+    def test_tones(self):
+        """The game's own tone for players it knows, its default for the rest, the same in every file. Nothing else."""
+        source = lambda key: (GAME / "FRONTEND/STATS" / key).read_bytes()
+        stock = rp.Roster.from_source("PLAYERS.BIN", source)
+        everybody = stock.everybody()
+        tones = players.known_tones(everybody, TEAMS)
+        self.assertEqual(len(tones), 416)
+        known = {key for key, tone in tones.items() if tone != rp.DEFAULT_TONE}
+        self.assertGreater(len(known), 170)
+        by_name = {}
+        for first, last, throws, position, age, tone in everybody:
+            by_name.setdefault(players.plain(first + last), set()).add(tone)
+        for team in TEAMS:
+            for index, player in enumerate(team["players"]):
+                if (team["id"], index) in known:
+                    self.assertIn(tones[team["id"], index], by_name[players.plain(player["first"] + player["last"])])
+        # Namesakes: age, hand and position tell them apart.
+        tone = {(t["code"], p["first"] + " " + p["last"], p["age"]): tones[t["id"], i] for t in TEAMS for i, p in enumerate(t["players"])}
+        for code, name, age, expected in (("VEN", "Luis García", 26, (138, 60)), ("DOM", "Luis García", 36, (74, 66)),
+                                          ("DOM", "Julio Rodríguez", 22, (139, 57)), ("DOM", "Diego Castillo", 29, (88, 146)),
+                                          ("USA", "Will Smith", 27, (106, 5)), ("PAN", "Luis Castillo", 33, rp.DEFAULT_TONE),
+                                          ("KOR", "Cheol-won Jeong", 23, rp.DEFAULT_TONE)):
+            self.assertEqual(tone[code, name, age], expected, name)
+        seen = set()
+        for name in ("PLAYERS.BIN", "ROSTER.DAT", "ROSTER_LIVE.DAT", "ROSTER_INJ.DAT", "ROSTER_MTO.DAT"):
+            roster = rp.Roster.from_source(name, source)
+            players.populate(roster, TEAMS)
+            before, look = bytes(roster._players), roster._look
+            players.add_tones(roster, TEAMS, tones)
+            rows = {row for team in range(16) for row in roster.slots(team).values()}
+            changed = {i - look for i, (x, y) in enumerate(zip(before, roster._players)) if x != y}
+            self.assertLessEqual({i // 236 for i in changed}, rows)
+            self.assertLessEqual({i % 236 for i in changed}, {16, 17})
+            seen.add(tuple(sorted((roster.player(row)["last"], roster.player(row)["jersey"], roster.skin(row)) for row in rows)))
+        self.assertEqual(len(seen), 1)
+
+    @unittest.skipUnless((GAME / overlay.ROSTERS).exists(), "set SHOW24_BASE for disc tests")
     def test_coaches(self):
         """Eighty real names with looks of invented coaches. Nothing else in the five files changes."""
         allowed = {*range(9, 43), 45, *range(46, 59), *range(111, 197), *range(217, 453)}
@@ -120,13 +157,15 @@ class PlayerTests(unittest.TestCase):
         """Nobody stays bald because the scan is off. Only hair, beard and brows change, the same in every file."""
         allowed = {*range(12, 16), *range(29, 35), 36, 38}
         chosen, again, seen = {}, {}, {}
+        stock = rp.Roster.from_source("PLAYERS.BIN", lambda key: (GAME / "FRONTEND/STATS" / key).read_bytes())
+        tones = players.known_tones(stock.everybody(), TEAMS)
         for name in ("PLAYERS.BIN", "ROSTER.DAT", "ROSTER_LIVE.DAT", "ROSTER_INJ.DAT", "ROSTER_MTO.DAT"):
             roster = rp.Roster.from_source(name, lambda key: (GAME / "FRONTEND/STATS" / key).read_bytes())
             players.populate(roster, TEAMS)
             before, look = bytes(roster._players), roster._look
             ours = [row for team in range(16) for row in roster.slots(team).values()]
             self.assertEqual(len(ours), 416)
-            players.add_hair(roster, TEAMS, chosen)
+            players.add_hair(roster, TEAMS, chosen, tones)
             after = bytes(roster._players)
             changed = {i for i, (x, y) in enumerate(zip(before, after)) if x != y}
             self.assertEqual({(i - look) // 236 for i in changed} - set(ours), set())
@@ -148,7 +187,7 @@ class PlayerTests(unittest.TestCase):
                 first = after
                 second = rp.Roster.from_source(name, lambda key: (GAME / "FRONTEND/STATS" / key).read_bytes())
                 players.populate(second, TEAMS)
-                players.add_hair(second, TEAMS, again)
+                players.add_hair(second, TEAMS, again, tones)
                 self.assertEqual(bytes(second._players), first)
         self.assertGreater(len({hair[4] for hair in chosen.values()}), 20)
         self.assertEqual((len(chosen), len(seen)), (416, 416))
