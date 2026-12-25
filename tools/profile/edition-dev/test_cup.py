@@ -1,4 +1,5 @@
 """Checks of the tournament look. test_cup.py [--game <1.00 root> --pack <built with --tournament> --normal <built without>]"""
+import re
 import argparse
 import hashlib
 import json
@@ -118,6 +119,11 @@ def real(game, pack, normal):
     for path in cup.BANKS:
         before = ((normal / "files") if path in plain else game).joinpath(*path.split("/")).read_bytes()
         after = (pack / "files").joinpath(*path.split("/")).read_bytes()
+        if path in cup.BANDS:
+            assert len(before) == len(after) and not re.search(rb"WORLD SERIES|POSTSEASON|WILD CARD", after)
+            starts = lambda d: [m.end() for m in re.finditer(rb"\0(?=[ -~])", d)]
+            assert starts(before) == starts(after)  # every text still starts where its pointer says
+            continue
         if path in cup.TEXTS:
             assert len(before) == len(after) and before != after
             continue

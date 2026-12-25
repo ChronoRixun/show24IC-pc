@@ -13,6 +13,10 @@ import texbank
 
 HERE = Path(__file__).resolve().parent
 BANKS = {  # game file: SHA-256 of the 1.00 original
+    "PS4/UI/GAME/PRES/PRESOSDS1.LANG_EN":
+        "094d752a989ff18463bb43edfce0d1b7dbc3ae26941e96d6f8434f8a630bae9f",
+    "PS4/UI/GAME/THEME1.LANG_EN":
+        "50e4ac9d44ed2ffa86cf61610a26b8e75e0474d4af0ef76ccb4d3b0c1a77a55f",
     "PS4/UI/FRONTEND/FRONTEND.TEX":
         "2382ed6daf941a951e472629116c6605cda7706b634412e87046b278a57f337f",
     "PS4/UI/FRONTEND/FRONTEND.TEX_SMALL":
@@ -270,6 +274,30 @@ def edit_shape(data, shape):
     return bytes(out)
 
 
+# Words in the broadcast graphics: the band at the edge of the picture and what runs through it. How often each file has them.
+BANDS = {"PS4/UI/GAME/PRES/PRESOSDS1.LANG_EN": 11, "PS4/UI/GAME/THEME1.LANG_EN": 2}
+WORDS = ((b"WORLD SERIES", b"THE FINAL"), (b"POSTSEASON^e^", b"TOURNAMENT"), (b"POSTSEASON", b"TOURNAMENT"), (b"WILD CARD", b"ROUND 1"))
+
+
+def edit_bands(path, data):
+    """Every text has a pointer of its own, so a shorter one just ends earlier. A row of repeats stays as long as it was."""
+    out, count = bytearray(data), 0
+    for m in re.finditer(rb"(?<=\0)[ -~]*(?:WORLD SERIES|POSTSEASON|WILD CARD)[ -~]*(?=\0)", data):
+        old = new = m.group()
+        for word, ours in WORDS:
+            new = new.replace(word, ours)
+        unit = b"THE FINAL " if b"FINAL" in new else b"TOURNAMENT "
+        if new.count(unit.strip()) > 4:  # a long row: fill it up again
+            new = unit * (len(old) // len(unit))
+        if len(new) > len(old):
+            raise ValueError(f"{path}: the new text does not fit")
+        out[m.start():m.end()] = new.ljust(len(old), b"\0")
+        count += 1
+    if count != BANDS[path]:
+        raise ValueError(f"{path}: {count} texts instead of {BANDS[path]}")
+    return bytes(out)
+
+
 def edit_texts(path, data):
     fill = b"\0" if "/DISPLAYTEXT/" in path else b" "
     for old, new in TEXTS[path]:
@@ -307,6 +335,9 @@ def build(game, outputs):
         original[path] = data
     for path, data in original.items():
         current = outputs.get(path, data)
+        if path in BANDS:
+            changed[path] = edit_bands(path, current)
+            continue
         if path in TEXTS:
             changed[path] = edit_texts(path, current)
             continue
