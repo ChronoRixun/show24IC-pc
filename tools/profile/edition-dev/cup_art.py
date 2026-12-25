@@ -79,7 +79,7 @@ def generate(game, encoder, output, preview, cache):
         raise ValueError("unrecognized encoder")
     keys = set()
     for path in cup.BANKS:
-        if path in cup.TEXTS or path in cup.BANDS or path == cup.SHAPE:
+        if path in cup.TEXTS or path in cup.BANDS or path == cup.OSD2 or path == cup.SHAPE:
             continue
         small = path.endswith("_SMALL")
         bank = path[:-6] if small else path

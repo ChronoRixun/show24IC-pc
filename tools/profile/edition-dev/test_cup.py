@@ -120,8 +120,8 @@ def real(game, pack, normal):
     for path in cup.BANKS:
         before = ((normal / "files") if path in plain else game).joinpath(*path.split("/")).read_bytes()
         after = (pack / "files").joinpath(*path.split("/")).read_bytes()
-        if path in cup.BANDS:
-            assert len(before) == len(after) and not re.search(rb"WORLD SERIES|POSTSEASON|WILD CARD", after)
+        if path in cup.BANDS or path == cup.OSD2:
+            assert len(before) == len(after) and not re.search(rb"(?i:world series|division series|wild card series|[an]l[cd]s\b)|POSTSEASON|WILD CARD", after)
             starts = lambda d: [m.end() for m in re.finditer(rb"\0(?=[ -~])", d)]
             assert starts(before) == starts(after)  # every text still starts where its pointer says
             continue

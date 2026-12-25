@@ -13,6 +13,8 @@ import texbank
 
 HERE = Path(__file__).resolve().parent
 BANKS = {  # game file: SHA-256 of the 1.00 original
+    "PS4/UI/GAME/PRES/PRESOSDS2.LANG_EN":
+        "8818e1ca7b6de76880bbd53d2e33b1977bfb11cc46193fd741ec71b49b85ad7c",
     "PS4/UI/GAME/PRES/PRESOSDS1.LANG_EN":
         "094d752a989ff18463bb43edfce0d1b7dbc3ae26941e96d6f8434f8a630bae9f",
     "PS4/UI/GAME/THEME1.LANG_EN":
@@ -142,6 +144,18 @@ TEXTS = {
         ("AL Championship Series", "Semifinals"), ("ALCS", "SF"), ("American League Championship Series^e^", "Semifinals"),
         ("NL Championship Series", "Semifinals"), ("NLCS", "SF"), ("National League Championship Series^e^", "Semifinals"),
         ("World Series", "Final"), ("World Series^e^", "Final"),
+        ("Team made the Postseason^e^", "Reached the Tournament"),
+        ("Won Division Series", "Won Quarterfinal"), ("Won the Division Series", "Won the Quarterfinal"),
+        ("Won Championship Series", "Won Semifinal"),
+        ("Won World Series", "Won the Final"), ("Won the World Series", "Won the Final"),
+        ("World Series MVP", "MVP of the Final"), ("Won World Series MVP", "MVP of the Final"),
+        ("Postseason^e^ MVP", "Tournament MVP"), ("Won Postseason^e^ MVP", "Won Tournament MVP"),
+        ("The Postseason^e^ MVP award is given to the individual in each league who contributes the most to their team's "
+         "success during the Postseason^e^.",
+         "The Tournament MVP award is given to the player who contributes the most to their team's success."),
+        ("This award is given to the player who contributes the most to their team's success in the World Series. Only one "
+         "player in the history of the World Series has ever received the award while being on the losing team.",
+         "This award is given to the player who contributes the most to their team's success in the Final."),
     ),
     "PS4/UI/OPTIONS.PS4_EN": (
         ("Division Series Length", "Quarterfinals Length"),
@@ -152,7 +166,7 @@ TEXTS = {
         ("Set your desired World Series length.", "Set your desired Final length."),
     ),
 }
-TWICE = ("AL Wild Card", "NL Wild Card")
+TWICE = ("AL Wild Card", "NL Wild Card", "World Series MVP")
 
 
 def picture(path, name):
@@ -283,7 +297,42 @@ LIST_TEXT = """# The 12 teams of the tournament, by their number from 0 to 15.
 {}
 """.format(*(", ".join(map(str, half)) for half in (TEAMS[:6], TEAMS[6:])))
 
+# What is at stake, shown before a game. Lines about a race over a season stay: there is no season here.
+STAKES = {
+    "Win to avoid 0-3 World Series deficit!": "Win to avoid 0-3 deficit in the final!",
+    "Open Wild Card Series with a win!": "Open Round 1 with a win!",
+    "Win to avoid being swept in ALCS!": "Win to avoid a semifinal sweep!",
+    "Win to avoid being swept in NLCS!": "Win to avoid a semifinal sweep!",
+    "Sweep NLCS & Advance to World Series!": "Sweep & Advance to the Final!",
+    "Sweep ALCS & Advance to World Series!": "Sweep & Advance to the Final!",
+    "Win to remain alive in ALDS!": "Win to survive quarterfinal!",
+    "Win to remain alive in NLDS!": "Win to survive quarterfinal!",
+    "Win to remain alive in ALCS!": "Win to survive semifinal!",
+    "Win to remain alive in NLCS!": "Win to survive semifinal!",
+    "Win to even up World Series at 1-1!": "Win to even up the final at 1-1!",
+    "Win to even up the ALCS at 2-2!": "Win to even semifinal at 2-2!",
+    "Win to even up the NLCS at 2-2!": "Win to even semifinal at 2-2!",
+    "Win to force a decisive Wild Card game 3!": "Win to force a decisive game 3!",
+    "Punch your ticket to the Division Series with a win!": "Punch your ticket to the quarterfinals with a win!",
+    "Win to claim World Series Championship!": "Win to claim the championship!",
+    "Win to remain alive in Division Series!": "Win to stay alive in the quarterfinal!",
+    "Win to even Division Series at 1-1!": "Win to even quarterfinal at 1-1!",
+    "Sweep the Wild Card series and advance!": "Sweep Round 1 and advance!",
+    "Win to force World Series Game 7!": "Win to force Game 7 of the final!",
+    "Win to force World Series^n^Game 7!": "Win to force^n^Game 7!",
+    "Win to grab 2-1 edge in World Series!": "Win to grab 2-1 edge in the final!",
+    "Win to advance to ALCS!": "Win to make semifinals!",
+    "Win to advance to NLCS!": "Win to make semifinals!",
+    "Win to stay alive in the World Series!": "Win to stay alive in the final!",
+    "Win Game 1 of World Series!": "Win Game 1 of the final!",
+    "Win to take 1st game of ALCS!": "Win to take semifinal lead!",
+    "Win to take 1st game of NLCS!": "Win to take semifinal lead!",
+    "Win to take 2-0 World Series lead!": "Win to take 2-0 lead in final!",
+    "POSTSEASON PICTURE": "TOURNAMENT PICTURE", "POSTSEASON^e^ BRACKET": "TOURNAMENT BRACKET",
+    "WILD CARD": "ROUND 1", "^d0^^n^^f9^^s50^WILD CARD": "^d0^^n^^f9^^s50^ROUND 1",
+}
 # Words in the broadcast graphics: the band at the edge of the picture and what runs through it. How often each file has them.
+OSD2 = "PS4/UI/GAME/PRES/PRESOSDS2.LANG_EN"
 BANDS = {"PS4/UI/GAME/PRES/PRESOSDS1.LANG_EN": 11, "PS4/UI/GAME/THEME1.LANG_EN": 2}
 WORDS = ((b"WORLD SERIES", b"THE FINAL"), (b"POSTSEASON^e^", b"TOURNAMENT"), (b"POSTSEASON", b"TOURNAMENT"), (b"WILD CARD", b"ROUND 1"))
 
@@ -304,6 +353,20 @@ def edit_bands(path, data):
         count += 1
     if count != BANDS[path]:
         raise ValueError(f"{path}: {count} texts instead of {BANDS[path]}")
+    return bytes(out)
+
+
+def edit_stakes(data):
+    out, seen = bytearray(data), set()
+    for m in re.finditer(rb"(?<=\0)[ -~]+(?=\0)", data):
+        old = m.group().decode("ascii")
+        if old in STAKES:
+            if len(STAKES[old]) > len(old):
+                raise ValueError(f"{OSD2}: the new text does not fit")
+            out[m.start():m.end()] = STAKES[old].encode("ascii").ljust(len(old), b"\0")
+            seen.add(old)
+    if seen != set(STAKES):
+        raise ValueError(f"{OSD2}: text not found as expected")
     return bytes(out)
 
 
@@ -344,6 +407,9 @@ def build(game, outputs):
         original[path] = data
     for path, data in original.items():
         current = outputs.get(path, data)
+        if path == OSD2:
+            changed[path] = edit_stakes(current)
+            continue
         if path in BANDS:
             changed[path] = edit_bands(path, current)
             continue
