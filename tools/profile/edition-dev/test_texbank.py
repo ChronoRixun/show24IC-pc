@@ -109,7 +109,7 @@ class DiscTests(unittest.TestCase):
             self.assertTrue((copy / "originals-v1.json").is_file())
             self.assertEqual({p.name for p in copy.iterdir()} - {"originals-v1.json", "pack-size-v1.json"}, {
                 "build_overlay.py", "players.py", "ovr.py", "rosterpack.py", "texbank.py",
-                "originals.py", "menu_originals.inc", "recipe.json", "rosters-r2.json", "coaches-r1.json", "birthplaces.json", ".gitattributes", "art", "uniforms"})
+                "originals.py", "menu_originals.inc", "recipe.json", "rosters-r2.json", "coaches-r1.json", "tones-r1.json", "birthplaces.json", ".gitattributes", "art", "uniforms"})
             cwd = Path(tmp) / "launcher"
             cwd.mkdir()
             result = subprocess.run([sys.executable, "-I", "-B", str(copy / "build_overlay.py"),
