@@ -65,6 +65,9 @@ FIELDS = {
 # Picked, but then passed over: TOO_SHORT looks bald under a cap when gray, on pale skin. LIGHT_HAIR and above is
 # very fair, and by chance it would land on players everybody knows with dark hair.
 TOO_SHORT, LIGHT_HAIR = 6, 151
+# The skin tone the game gives players it knows nothing about. The other two are placeholders as well.
+DEFAULT_TONE = 127, 40
+NO_TONE = {DEFAULT_TONE, (142, 47), (0, 0)}
 HAIR_STYLES = frozenset((*range(2, 13), 14, 19, 21, 22, 26, 27, *range(38, 43), 46, 47, 48, 51, 54, 55,
                          63, 65, 66, 68, 70, 74))
 
@@ -310,6 +313,25 @@ class Roster:
         at = self._look + 236*row + 16
         return self._players[at], self._players[at+1]
 
+    def everybody(self):
+        """All players of the file by name, throwing hand, age, position and skin tone. Read before ours move in."""
+        found = []
+        for row in range(3335):
+            prof = self._players[self._prof + 299*row:self._prof + 299*(row+1)]
+            if prof[36]:
+                name = [bytes(prof[at:at+16]).split(b"\0", 1)[0].decode("latin-1") for at in (36, 52)]
+                values = [_get(prof, *FIELDS[key][:3]) for key in ("throws", "position", "age")]
+                choices = [FIELDS[key][3] for key in ("throws", "position")]
+                if values[0] < len(choices[0]) and values[1] < len(choices[1]):
+                    found.append((*name, choices[0][values[0]], choices[1][values[1]], values[2], self.skin(row)))
+        return found
+
+    def set_skin(self, row, tone):
+        """Change nothing but the two skin tone bytes of one edition player."""
+        self._rows(row)
+        at = self._look + 236*row + 16
+        self._players[at], self._players[at+1] = tone
+
     def hair_donors(self):
         """Hair, beard and brows of the game's own generic players: (skin, values). No face values."""
         found = []
@@ -322,11 +344,11 @@ class Roster:
             found.append(((look[16], look[17]), bytes(look[12:16]), bytes(look[29:35]), look[36], look[38]))
         return found
 
-    def give_hair(self, row, choose):
+    def give_hair(self, row, tone, choose):
         """Hair for one edition player. choose: donors, sorted by distance of skin tone -> one of them."""
         self._rows(row)
         at = self._look + 236*row
-        skin = self._players[at+16], self._players[at+17]
+        skin = tone or (self._players[at+16], self._players[at+17])
         ordered = sorted(self.hair_donors(), key=lambda d: (abs(d[0][0]-skin[0]) + abs(d[0][1]-skin[1]), d))
         return choose(ordered)
 

@@ -2,6 +2,7 @@
 from functools import lru_cache
 import hashlib
 import struct
+import unicodedata
 import zlib
 
 import ovr as overall
@@ -244,6 +245,42 @@ def neutral_pa(data, ids):
     return bytes(out)
 
 
+def plain(name):
+    text = unicodedata.normalize("NFD", name).encode("ascii", "ignore").decode().lower()
+    return "".join(c for c in text.replace("jr.", "") if c.isalpha())
+
+
+def known_tones(everybody, teams):
+    """The skin tone the game itself has for our players: same name, age and throwing hand. Place in the team -> tone.
+    For everybody but pitchers the same position will do instead of the hand.
+
+    Whoever isn't there gets the game's own default. No guess from a name, a country or a picture.
+    """
+    by_name = {}
+    for first, last, throws, position, age, tone in everybody:
+        by_name.setdefault(plain(first + last), []).append((throws, position, age, tone))
+    tones = {}
+    for team in teams:
+        for index, player in enumerate(team["players"]):
+            same = [p for p in by_name.get(plain(player["first"] + player["last"]), [])
+                    if (p[0] == player["throws"] or p[1] == player["pos"] != "P") and abs(p[2] - player["age"]) <= 1 and p[3] not in rp.NO_TONE]
+            if len({p[3] for p in same}) > 1:  # namesakes of the same age: the position decides
+                same = [p for p in same if p[1] == profile_position(player)]
+            found = {p[3] for p in same}
+            tones[team["id"], index] = found.pop() if len(found) == 1 else rp.DEFAULT_TONE
+    return tones
+
+
+def add_tones(roster, teams, tones):
+    for team in teams:
+        for index, (_, row) in enumerate(sorted(roster.slots(team["id"]).items())):
+            roster.set_skin(row, tones[team["id"], index])
+
+
+# His hair was chosen and seen before the skin tones were right. It stays.
+HAIR_BY_TONE = {("JPN", "Shohei Ohtani"): (104, 8)}
+
+
 def next_fitting(options, start, fits):
     """The picked one, or the first after it that fits. So a new rule changes only the people it is about."""
     for step in range(len(options)):
@@ -253,7 +290,7 @@ def next_fitting(options, start, fits):
     raise ValueError("no look fits")
 
 
-def add_hair(roster, teams, chosen):
+def add_hair(roster, teams, chosen, tones):
     """Our players sit in rows of scanned stars, whose hair is part of the scan. With the generic face it is gone.
     The others would keep the hair the game made for somebody else, a bald head included, and another one per file.
 
@@ -262,7 +299,7 @@ def add_hair(roster, teams, chosen):
     """
     for team in teams:
         slots, names = roster.slots(team["id"]), []
-        for (_, row), player in zip(sorted(slots.items()), team["players"], strict=True):
+        for index, ((_, row), player) in enumerate(zip(sorted(slots.items()), team["players"], strict=True)):
             name = player["first"] + " " + player["last"]
             if roster.player(row)["first"] + " " + roster.player(row)["last"] != name:
                 raise ValueError(f"{team['code']} is not in roster order at {name}")
@@ -270,7 +307,10 @@ def add_hair(roster, teams, chosen):
             key, names = (team["id"], name, names.count(name)), names + [name]
             if key not in chosen:
                 pick = zlib.crc32(f"{team['code']} {name}".encode("utf-8")) + key[2]
-                chosen[key] = roster.give_hair(row, lambda donors: next_fitting(
+                # With the default tone the choice goes by the stock row, or 237 people would share 40 haircuts.
+                tone = tones[team["id"], index]
+                tone = HAIR_BY_TONE.get((team["code"], name), tone if tone != rp.DEFAULT_TONE else None)
+                chosen[key] = roster.give_hair(row, tone, lambda donors: next_fitting(
                     donors[:40], pick % min(40, len(donors)), lambda d: d[4] != rp.TOO_SHORT and d[2][5] < rp.LIGHT_HAIR))
             roster.set_hair(row, chosen[key])
 
@@ -281,7 +321,7 @@ COACH_AGE = 50  # where no birth date was found
 def add_coaches(roster, teams, coaches, chosen):
     """The country's real managers and coaches by name, with the looks of the game's own invented ones.
 
-    Skin tone follows one of the team's players and the hair fits the age. Nobody gets the look a second time.
+    Skin tone follows the stock player in one of the team's places, so it is chance and no guess, and the hair fits the age. Nobody gets the look a second time.
     The name decides, so everybody looks the same in every file and every build. Returns their roster IDs.
     """
     ids, models, everybody = set(), roster.coach_models(), []
@@ -314,13 +354,16 @@ def add_coaches(roster, teams, coaches, chosen):
 
 
 def build(sources, teams, team_editor, coaches):
-    files, all_ids, staff_ids, hair, looks = {}, set(), set(), {}, {}
+    files, all_ids, staff_ids, hair, looks, tones = {}, set(), set(), {}, {}, None
     for name in ("PLAYERS.BIN", "ROSTER.DAT", "ROSTER_LIVE.DAT", "ROSTER_INJ.DAT", "ROSTER_MTO.DAT"):
         roster = rp.Roster.from_source(name, lambda key: sources[STATS+key])
+        tones = tones or known_tones(roster.everybody(), teams)
         ids, rows = populate(roster, teams)
-        add_hair(roster, teams, hair)
         all_ids.update(ids)
+        # Tones come last: a coach's look must not become a guess from his country's players.
         staff_ids |= add_coaches(roster, teams, coaches, looks)
+        add_hair(roster, teams, hair, tones)
+        add_tones(roster, teams, tones)
         roster.edit_sections(team_editor, clear_stats)
         files.update({STATS+k: v for k, v in roster.outputs().items()})
         if roster.teamfile:
