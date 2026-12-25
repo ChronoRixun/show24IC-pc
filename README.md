@@ -7,8 +7,9 @@ You need your own copy of the game. This repository contains no game files.
 ## What is in the demo
 
 - **16 teams:** Australia, Canada, Chinese Taipei, Colombia, Cuba, Dominican Republic, Israel, Italy, Japan, Korea, Mexico, Netherlands, Panama, Puerto Rico, USA and Venezuela.
-- **416 players**, 26 per team. Names, positions and other facts come from public 2023 rosters. The ratings are our own and are not taken from any game or site. Faces are generic.
+- **416 players**, 26 per team. Names, positions and other facts come from public 2023 rosters. The ratings are our own and are not taken from any game or site. Faces are generic. Skin tones are read from your own game files where the game knows the player. For 15 others a short list of tone values comes with the edition, and everyone else gets the game's default tone.
 - **Original team shields** in team select, on the score bug and on park scoreboards that use the shared artwork.
+- **80 real managers and coaches**, five per team, from public 2023 rosters. Their faces are made up.
 - **Home and away uniforms** for all 16 countries, built locally from your own game files.
 - **Offline Exhibition.** Your normal MLB The Show 24 setup, saves and mods are separate and stay as they are.
 
