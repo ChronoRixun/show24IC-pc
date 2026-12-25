@@ -1,6 +1,6 @@
 """Look of the knockout tournament: our own round logos, grass and jersey marks and result sentences.
 
-Only used with build_overlay.py --tournament. Every picture keeps its size and format in the player's own
+Every picture keeps its size and format in the player's own
 1.00 files, so the game reads them as before. All pictures in cup/ are original drawings.
 """
 import hashlib
@@ -274,6 +274,15 @@ def edit_shape(data, shape):
     return bytes(out)
 
 
+# The engine runs the tournament when this file is there. A mod pack can bring its own.
+LIST = "FRONTEND/EDITION/TOURNAMENT.TXT"
+TEAMS = (1, 3, 2, 0, 5, 7, 6, 4, 9, 14, 10, 11)
+LIST_TEXT = """# The 12 teams of the tournament, by their number from 0 to 15.
+# First six: the left half of the bracket, seeds 1 to 6. Last six: the right half. Every team once.
+{}
+{}
+""".format(*(", ".join(map(str, half)) for half in (TEAMS[:6], TEAMS[6:])))
+
 # Words in the broadcast graphics: the band at the edge of the picture and what runs through it. How often each file has them.
 BANDS = {"PS4/UI/GAME/PRES/PRESOSDS1.LANG_EN": 11, "PS4/UI/GAME/THEME1.LANG_EN": 2}
 WORDS = ((b"WORLD SERIES", b"THE FINAL"), (b"POSTSEASON^e^", b"TOURNAMENT"), (b"POSTSEASON", b"TOURNAMENT"), (b"WILD CARD", b"ROUND 1"))
@@ -353,4 +362,7 @@ def build(game, outputs):
         changed[path] = rewrite_small(current, bank, pixels) if small else rewrite(current, pixels, cache)
     if used != set(art):
         raise ValueError("tournament art: files and pictures do not match")
+    if LIST in outputs:
+        raise ValueError("tournament: the list of teams is there already")
+    changed[LIST] = LIST_TEXT.encode("ascii")
     return changed, base

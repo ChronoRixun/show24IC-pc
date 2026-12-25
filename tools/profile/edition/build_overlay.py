@@ -170,7 +170,7 @@ def load_coaches(recipe):
     return coaches
 
 
-def build(game, out, tournament=None):
+def build(game, out, tournament=True):
     with open(os.path.join(HERE, "recipe.json"), "r", encoding="utf-8") as f:
         recipe = json.load(f)
     revision = recipe.get("revision", "")
@@ -203,8 +203,8 @@ def build(game, out, tournament=None):
         raise Refused("duplicate uniform and edition paths")
     base.update(uniform_base)
     outputs.update(kits)
-    if tournament is not None:
-        changed, sources = cup.build(tournament, outputs)
+    if tournament:
+        changed, sources = cup.build(Path(game), outputs)
         outputs.update(changed)
         base.update(sources)
 
@@ -232,7 +232,7 @@ def main():
     parser = ArgumentParser()
     parser.add_argument("--game", required=True)
     parser.add_argument("--out")
-    parser.add_argument("--tournament", action="store_true", help="private test: also the look of the knockout")
+    parser.add_argument("--without-tournament", action="store_true", help="for tests: leave the knockout and its look out")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--check", action="store_true")
     modes.add_argument("--collect", action="store_true")
@@ -255,7 +255,7 @@ def main():
         out = Path(os.path.abspath(args.out))
         if args.originals is not None:
             originals.verify_build_store(game, args.originals, out)
-        build(str(args.originals or game), str(out), game if args.tournament else None)
+        build(str(args.originals or game), str(out), not args.without_tournament)
     except Exception as error:  # one line for the launcher, never a traceback
         lines = str(error).strip().splitlines()
         if isinstance(error, Refused) and lines:

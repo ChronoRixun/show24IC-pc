@@ -1,4 +1,4 @@
-"""Checks of the tournament look. test_cup.py [--game <1.00 root> --pack <built with --tournament> --normal <built without>]"""
+"""Checks of the tournament look. test_cup.py [--game <1.00 root> --pack <build> --normal <built --without-tournament>]"""
 import re
 import argparse
 import hashlib
@@ -113,8 +113,9 @@ def blocks(data):
 def real(game, pack, normal):
     art = cup.load_art()
     ours, plain = [{f["path"]: f["sha256"] for f in json.loads((p / "pack.json").read_text())["files"]} for p in (pack, normal)]
-    assert set(ours) - set(plain) == set(cup.BANKS) - set(plain) and not set(plain) - set(ours)
+    assert set(ours) - set(plain) == set(cup.BANKS) - set(plain) | {cup.LIST} and not set(plain) - set(ours)
     assert {p for p in plain if ours[p] != plain[p]} == set(cup.BANKS) & set(plain)
+    assert (pack / "files" / cup.LIST).read_bytes() == cup.LIST_TEXT.encode("ascii")
     replaced = kept = 0
     for path in cup.BANKS:
         before = ((normal / "files") if path in plain else game).joinpath(*path.split("/")).read_bytes()

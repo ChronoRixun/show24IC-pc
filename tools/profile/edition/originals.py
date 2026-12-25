@@ -7,8 +7,10 @@ import re
 import stat
 import tempfile
 
+import cup
+
 HERE = Path(__file__).resolve().parent
-TOTAL_BYTES = 368920985
+TOTAL_BYTES = 577561566
 CHUNK = 1024 * 1024
 
 
@@ -36,7 +38,12 @@ def inventory():
     ] + [
         (path, "menus", digest) for path, _, digest in menu_inventory()
     ]
-    if (len(recipe["base"]), len(uniforms["base"]) + len(banks), len(rows)) != (40, 114, 160):
+    known = {path: digest for path, _, digest in rows}
+    if any(known.get(path, digest) != digest for path, digest in cup.BANKS.items()):
+        raise ValueError("the tournament needs another version of an original")
+    # The launcher knows four groups. The tournament's files are mostly logos.
+    rows += [(path, "logos", digest) for path, digest in cup.BANKS.items() if path not in known]
+    if (len(recipe["base"]), len(uniforms["base"]) + len(banks), len(rows)) != (40, 114, 177):
         raise ValueError("unexpected originals inventory size")
     if len({path.casefold() for path, _, _ in rows}) != len(rows):
         raise ValueError("duplicate originals path")
