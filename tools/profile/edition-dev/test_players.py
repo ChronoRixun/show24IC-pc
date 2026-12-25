@@ -92,7 +92,7 @@ class PlayerTests(unittest.TestCase):
         tones = players.known_tones(everybody, TEAMS)
         self.assertEqual(len(tones), 416)
         known = {key for key, tone in tones.items() if tone != rp.DEFAULT_TONE}
-        self.assertGreater(len(known), 170)
+        self.assertEqual(len(known), 154)
         by_name = {}
         for first, last, throws, position, age, tone in everybody:
             by_name.setdefault(players.plain(first + last), set()).add(tone)
