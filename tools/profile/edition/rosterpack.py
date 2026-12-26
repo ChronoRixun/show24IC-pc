@@ -219,6 +219,32 @@ class Roster:
                 raise ValueError(f"primary team mismatch at row {row}")
         return owners
 
+    def leave_all_stars(self):
+        """The game keeps two All-Star rosters (30, 31) of its own season. Our players took over 46 of those places,
+        so a panel called them "2024 AL All-Star". Give each place to a player of the other clubs with the same
+        position and role. Call it before the players are edited. Returns the number of places."""
+        def kind(row):
+            prof = self._players[self._prof + 299*row:self._prof + 299*(row+1)]
+            position = _get(prof, *FIELDS["position"][:3])
+            return position, _get(prof, *FIELDS["role"][:3]) if POSITIONS[position] == "P" else None
+        lists = {team: self._helper + 503*team + 4 for team in (30, 31)}
+        refs = {team: list(struct.unpack_from("<95I", self._teams, at)) for team, at in lists.items()}
+        taken, spare = {ref-1 for r in refs.values() for ref in r if ref}, {}
+        for team in range(16, 30):
+            for ref in struct.unpack_from("<95I", self._teams, self._helper + 503*team + 4):
+                if ref and ref-1 not in taken:
+                    spare.setdefault(kind(ref-1), []).append(ref)
+        count = 0
+        for team, places in refs.items():
+            for slot, ref in enumerate(places):
+                if ref and ref-1 in self._owners:
+                    if not spare.get(kind(ref-1)):
+                        raise ValueError(f"no other player for All-Star place {slot} of {team}")
+                    places[slot] = spare[kind(ref-1)].pop(0)
+                    count += 1
+            struct.pack_into("<95I", self._teams, lists[team], *places)
+        return count
+
     def _rows(self, row):
         if type(row) is not int or row not in self._owners:
             raise ValueError(f"row {row!r} is outside the 416")

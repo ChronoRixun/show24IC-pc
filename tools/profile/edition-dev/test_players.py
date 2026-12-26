@@ -158,6 +158,32 @@ class PlayerTests(unittest.TestCase):
         self.assertTrue(all(looks[model] == look for model, look in chosen.values()))
 
     @unittest.skipUnless((GAME / overlay.ROSTERS).exists(), "set SHOW24_BASE for disc tests")
+    def test_all_stars(self):
+        """None of ours stands in the game's All-Star rosters. Every place keeps its position, nobody is there twice."""
+        for name in ("PLAYERS.BIN", "ROSTER.DAT", "ROSTER_LIVE.DAT", "ROSTER_INJ.DAT", "ROSTER_MTO.DAT"):
+            roster = rp.Roster.from_source(name, lambda key: (GAME / "FRONTEND/STATS" / key).read_bytes())
+            before, at = bytes(roster._teams), [roster._helper + 503*team + 4 for team in (30, 31)]
+            lists = lambda data: [struct.unpack_from("<95I", data, a) for a in at]
+            place = lambda ref: rp._get(roster._players[roster._prof + 299*(ref-1):roster._prof + 299*ref], *rp.FIELDS["position"][:3])
+            old, ours = lists(before), set(roster._owners)
+            self.assertEqual(roster.leave_all_stars(), sum(ref - 1 in ours for l in old for ref in l if ref))
+            new, everybody = lists(bytes(roster._teams)), []
+            for was, now in zip(old, new):
+                for a, b in zip(was, now):
+                    self.assertEqual(bool(a), bool(b))
+                    if a:
+                        self.assertEqual(place(a), place(b))
+                        self.assertNotIn(b - 1, ours)
+                        self.assertTrue(b == a or a - 1 in ours)
+                        everybody.append(b)
+            self.assertEqual(len(everybody), len(set(everybody)))
+            changed = {i for i, (x, y) in enumerate(zip(before, roster._teams)) if x != y}
+            self.assertTrue(all(any(a <= i < a + 380 for a in at) for i in changed))
+            self.assertEqual(roster.leave_all_stars(), 0)
+            players.populate(roster, TEAMS)
+            roster.outputs()
+
+    @unittest.skipUnless((GAME / overlay.ROSTERS).exists(), "set SHOW24_BASE for disc tests")
     def test_hair(self):
         """Nobody stays bald because the scan is off. Only hair, beard and brows change, the same in every file."""
         allowed = {*range(12, 16), *range(29, 35), 36, 38}

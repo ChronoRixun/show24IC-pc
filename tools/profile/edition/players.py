@@ -364,6 +364,7 @@ def build(sources, teams, team_editor, coaches, listed=()):
     for name in ("PLAYERS.BIN", "ROSTER.DAT", "ROSTER_LIVE.DAT", "ROSTER_INJ.DAT", "ROSTER_MTO.DAT"):
         roster = rp.Roster.from_source(name, lambda key: sources[STATS+key])
         tones = tones or known_tones(roster.everybody(), teams, listed)
+        roster.leave_all_stars()
         ids, rows = populate(roster, teams)
         all_ids.update(ids)
         # Tones come last: a coach's look must not become a guess from his country's players.
