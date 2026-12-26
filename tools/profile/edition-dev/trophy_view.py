@@ -22,10 +22,10 @@ def draw(size,yaw,pitch,scale=1.0,bg=(236,236,236),ss=3,cy=.77):
             yy,xx=np.mgrid[y0:y1,x0:x1]+.5; w0=((Y[j]-Y[k])*(xx-X[k])+(X[k]-X[j])*(yy-Y[k]))/den; w1=((Y[k]-Y[i])*(xx-X[k])+(X[i]-X[k])*(yy-Y[k]))/den; w2=1-w0-w1; z=w0*P[i,2]+w1*P[j,2]+w2*P[k,2]
             ok=(w0>=-1e-4)&(w1>=-1e-4)&(w2>=-1e-4)&(z>Z[y0:y1,x0:x1])
             if not ok.any(): continue
-            w=np.stack([w0,w1,w2],-1)[ok]; n=w@N[[i,j,k]]; n/=np.linalg.norm(n,axis=1,keepdims=True); uv=w@U[[i,j,k]]
+            w=np.stack([w0,w1,w2],-1)[ok]; n=w @ N[[i,j,k]]; n/=np.linalg.norm(n,axis=1,keepdims=True); uv=w @ U[[i,j,k]]
             base=TEX[(uv[:,1]*1023).astype(int).clip(0,1023),(uv[:,0]*1023).astype(int).clip(0,1023)]**2.2
             r=2*n[:,2:3]*n-np.array([0,0,1]); fres=(1-np.clip(n[:,2:3],0,1))**5; isball=(uv[:,1:2]>.5)|~np.isin((uv[:,0:1]*8).astype(int),(3,4))
-            metal=sky(r)*(base+(1-base)*fres*.6); dif=np.clip(n@np.array([.45,.65,.61]),0,1)[:,None]*.95+.20; matte=base*dif+.03+.28*np.clip((r*np.array([.45,.65,.61])).sum(-1,keepdims=True),0,1)**30+.10*fres*(~(uv[:,1:2]>.5))
+            metal=sky(r)*(base+(1-base)*fres*.6); dif=np.clip(n @ np.array([.45,.65,.61]),0,1)[:,None]*.95+.20; matte=base*dif+.03+.28*np.clip((r*np.array([.45,.65,.61])).sum(-1,keepdims=True),0,1)**30+.10*fres*(~(uv[:,1:2]>.5))
             c=np.where(isball,matte,metal*.85+base*dif*.22); q=img[y0:y1,x0:x1]; q[ok]=np.clip(c,0,1)**(1/2.2); Z[y0:y1,x0:x1][ok]=z[ok]
     return Image.fromarray((img*255).astype(np.uint8)).resize(size,Image.LANCZOS)
 if __name__=="__main__":

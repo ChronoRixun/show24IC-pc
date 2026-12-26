@@ -568,3 +568,93 @@ SIZE 65264da52620a07303bd92735e55d6a1a9ae14ae795a543a6bdc9b264db747ef tools/prof
 ARCHIVE 64077d745a8c374d9f56a992bf66fdb37809868c51db8ad765e3fbde17baae44 tools/profile/edition/uniforms/teams/TPE.zip # verified compressed artwork from the authored panels in designs/TPE
 ARCHIVE d78132807c929e427da071264aec84bcc432c9196d6f4a99a665bc3f62db9216 tools/profile/edition/uniforms/teams/USA.zip # verified compressed artwork from the authored panels in designs/USA
 ARCHIVE 9f1c97fe1c0d3f25788465de2a5ab432e68d2551a03e772555c5c02f10b159b8 tools/profile/edition/uniforms/teams/VEN.zip # verified compressed artwork from the authored panels in designs/VEN
+MEDIA bb472359961bd19697d7d25c13d8f3775f266000facca6d1e3a951986436524b art/tournament/background.png # original tournament artwork
+MEDIA d8295a85510c89fea4c0fe413a17c27b0c1806b3b8913ac8c300d55ad50b9ba7 art/tournament/final-small.png # original tournament artwork
+MEDIA a4420547b9bd552b2fa101e03ac7e1a1f006e37ad5aed92f78ab07a5ea8e5c54 art/tournament/final.png # original tournament artwork
+MEDIA 04ba381234f86be00cf1ddbdf3d8317c1e1521a71d4344ba4d621c801fd66847 art/tournament/grass-final.png # original tournament artwork
+MEDIA 06dc368bc4d578096889809decc31c9bfa8cef01f13b75283f8d525df5142baa art/tournament/grass-quarterfinals.png # original tournament artwork
+MEDIA ce9ef682ec90680e27f3147477f263d81a2b6d59df82c49990b8d0494b08c924 art/tournament/grass-round1.png # original tournament artwork
+MEDIA dd02cb4755324f21602e02f50f0f935e62f2c212203356f5bf727445be69ae4e art/tournament/grass-semifinals.png # original tournament artwork
+MEDIA e71bdf97f7ec08db52f5e93ed49905505faae27aa717c8ea17a832cdf8d42353 art/tournament/grass-tournament.png # original tournament artwork
+MEDIA f34764a910e8c9d98a088e6ce098ec5f01a1ea4b369e1c532540c734716eb686 art/tournament/patch.png # original tournament artwork
+MEDIA a1a797716ae3855dfa86b7aec07bfaff295a1ca530451ecd06ca5a260375a790 art/tournament/pattern.png # original tournament artwork
+MEDIA 9c9b0b412be344fb463334e26ec6b69471b772c7d60085f9c6f4f5e8c3b06882 art/tournament/quarterfinals-small.png # original tournament artwork
+MEDIA f254fb5b41d1eb18cbd2f62482ea98ac9553e75d2dcffc1532ed252df39a969a art/tournament/quarterfinals.png # original tournament artwork
+MEDIA 2155b8c706e7498a2f710b0f3fb61dc67179b9a0e026e0fbfc79dac328f12625 art/tournament/round1-small.png # original tournament artwork
+MEDIA 9bc061a1864d254236a411b5ee08b14fcacec2b2c1bab62e2af32d5a9df808ce art/tournament/round1.png # original tournament artwork
+MEDIA e314697bf50b488de3af1c62fd014739817946b3a542fb671135db14cb1a3954 art/tournament/semifinals-small.png # original tournament artwork
+MEDIA 0cf57f3587e630a2cc93cba485318dbd0c0eff792d2d8016aa9ea1d1f66d8528 art/tournament/semifinals.png # original tournament artwork
+MEDIA 2f4e30c537a23b6f5e8691c708bf8c813532ea82d18564f262838c4104cefedf art/tournament/strip-final.png # original tournament artwork
+MEDIA 21caa7c65845e1a0fab9393a9f46c567c2357f021c26d981804943623714cb55 art/tournament/strip-tournament.png # original tournament artwork
+MEDIA f34764a910e8c9d98a088e6ce098ec5f01a1ea4b369e1c532540c734716eb686 art/tournament/tournament-small.png # original tournament artwork
+MEDIA 6cd0ecf35394c393f5f210345060bf1a0af2e6bf1ac43dbc08942d97c89020a9 art/tournament/tournament.png # original tournament artwork
+MEDIA ded2e34402ed6e7d15930e7cea96fc88939f9eb267fadba4a152ef63fe8f96cf art/tournament/trophy.png # original tournament artwork
+SIZE efbf09a9313130b7d9db999c45c63b1c0689480a457a14a1ff87b8f340803f80 tools/profile/edition/cup/background_2048x1024_1.bc7 # original tournament artwork, built from art/tournament
+BINARY efbf09a9313130b7d9db999c45c63b1c0689480a457a14a1ff87b8f340803f80 tools/profile/edition/cup/background_2048x1024_1.bc7 # original tournament artwork, built from art/tournament
+BINARY fca42c488837f169dd4d4ed832ff60efce596384ff878c95aaf07de12130188c tools/profile/edition/cup/background_32x16_1.bc7 # original tournament artwork, built from art/tournament
+BINARY abd9ad74b80ee150eb227fbc3d69c7c4a3a11a2abbc37d5fa1812848fcd75fff tools/profile/edition/cup/blank_1024x1024_1.bc7 # original tournament artwork, built from art/tournament
+BINARY e6f53836fa4258d2e0d68c95d70af1ef031bbbf3e12612ced4b26bc0497d3322 tools/profile/edition/cup/blank_32x32_1.bc7 # original tournament artwork, built from art/tournament
+BINARY c285d71ddffcfe170e2a6d2bef460005e522953592bcffeb2530c8696383f3b4 tools/profile/edition/cup/cup-color_1024x1024_11.bc1 # original tournament artwork, built from art/tournament
+BINARY f7ec3dcf1585f242f7ec8d9e729b111de22e530d3bb569e35abc2ae231f36661 tools/profile/edition/cup/cup-gold_8x8_4.bc1 # original tournament artwork, built from art/tournament
+BINARY cfd576e86e04f8fd353d03272b3d4f4fbd85baf1353721928cc24c7d7bd518b0 tools/profile/edition/cup/cup-metal_8x8_4.bc1 # original tournament artwork, built from art/tournament
+BINARY a3482e8737e5707a04ceff894d18bcf01c152d2615c30c636a43623ce2e3e73b tools/profile/edition/cup/cup-rough_1024x1024_11.bc1 # original tournament artwork, built from art/tournament
+BINARY c0428c6dab10fb4d1313ff598a5f8ebbdc0688715a0eae38bd52d16ce7d3cf34 tools/profile/edition/cup/cup.shape # original cup shape
+SIZE 18de6fbf143ca24bfb6b62f0d83621a8f9ebe76092a3bc1cd6910cb86380f765 tools/profile/edition/cup/final_1024x1024_3.bc7 # original tournament artwork, built from art/tournament
+BINARY 18de6fbf143ca24bfb6b62f0d83621a8f9ebe76092a3bc1cd6910cb86380f765 tools/profile/edition/cup/final_1024x1024_3.bc7 # original tournament artwork, built from art/tournament
+BINARY 30e9ecbe9badc04a8520aa511c459dbfe7fb1f2d10a4e77ce8f57dbf79c361d1 tools/profile/edition/cup/final_128x128_1.bc7 # original tournament artwork, built from art/tournament
+BINARY 511ee62c81c4599cf3f4d1e0531c1f0a74d2d55ca02a2bb091d1adad910e5da5 tools/profile/edition/cup/final_256x256_1.bc7 # original tournament artwork, built from art/tournament
+BINARY cecca1f0ef18bf05fab8a1e9f559ffc0370d7a734ea4977353f1c6c720940ab2 tools/profile/edition/cup/final_32x32_1.bc7 # original tournament artwork, built from art/tournament
+BINARY 7f2736aa10240413cb91c1c127afdfb1000d882d470b8e297139963a386638d2 tools/profile/edition/cup/final_512x512_1.bc7 # original tournament artwork, built from art/tournament
+BINARY 9cd90f1f0a92d5fbc3b583d5ee51c61109d6683207a0ea6f97ee6d08f5e30c90 tools/profile/edition/cup/flat_1024x1024_1.bc1 # original tournament artwork, built from art/tournament
+BINARY dc55787333406515e429d94e7b7c5d0012dfd4de1bedd2f043b3337937a5c643 tools/profile/edition/cup/flat_32x32_1.bc1 # original tournament artwork, built from art/tournament
+BINARY af74be9600c8d36048e488915caec84fadbdfd01901ea5545bd9a8dcd628756d tools/profile/edition/cup/flat_512x512_1.bc1 # original tournament artwork, built from art/tournament
+BINARY 9ac7ff01e6bdb93020ae39b461c710e84faff8dbdf62fc4b8521a6e30e6e6c1c tools/profile/edition/cup/grass-final_1024x512_10.bc3 # original tournament artwork, built from art/tournament
+BINARY 423da529b4bb53a6341ea7a4c243925e884dc21eb445f4279cb69a63579d6f45 tools/profile/edition/cup/grass-quarterfinals_1024x512_10.bc3 # original tournament artwork, built from art/tournament
+BINARY 241a4efcb1ec5a2ac67a7c3e600b43f5ab2d1c7de0977791a15072c2dc451523 tools/profile/edition/cup/grass-semifinals_1024x512_10.bc3 # original tournament artwork, built from art/tournament
+BINARY 4602924d351f0a9aed96da7022be4c6650e3e2862ed3b810857a936913780dc7 tools/profile/edition/cup/grass-tournament_1024x512_10.bc3 # original tournament artwork, built from art/tournament
+BINARY 6abd6fe31ea088e8bcce163a8e1517197e6a3f764f94edc97ba7f69e700e07ff tools/profile/edition/cup/patch-flat_256x256_9.bc7 # original tournament artwork, built from art/tournament
+BINARY 53831b2974911597b98d7443f9968417ada90789628b96e2e3a04307e67fa821 tools/profile/edition/cup/patch-flat_32x32_1.bc7 # original tournament artwork, built from art/tournament
+BINARY f48f75cc0c5f43796954e24925b053f9e13cb17fc12345c8f970a4f9e1d88e09 tools/profile/edition/cup/patch_256x256_9.bc3 # original tournament artwork, built from art/tournament
+BINARY e180cf9db4fb6acc1878e200e042bc06c7c56ebb9c2b3f4c737a5f5cd3dfa7a4 tools/profile/edition/cup/patch_32x32_1.bc3 # original tournament artwork, built from art/tournament
+SIZE ee1673fd7f3eeeb853419c6a74650ed7f3064d7733e8bc2c61efc5505ca91a57 tools/profile/edition/cup/quarterfinals_1024x1024_3.bc7 # original tournament artwork, built from art/tournament
+BINARY ee1673fd7f3eeeb853419c6a74650ed7f3064d7733e8bc2c61efc5505ca91a57 tools/profile/edition/cup/quarterfinals_1024x1024_3.bc7 # original tournament artwork, built from art/tournament
+BINARY a9b93f652ec0f30b1c63d0fe6de4b32c245a2c77befe2abdc796493bb5a47cef tools/profile/edition/cup/quarterfinals_128x128_1.bc7 # original tournament artwork, built from art/tournament
+BINARY ae66cb9f132da5b5c2b87ac9e2d56a9a29e731bf32ae5cb6cac626c5a0f5e41c tools/profile/edition/cup/quarterfinals_256x256_1.bc7 # original tournament artwork, built from art/tournament
+BINARY 3d9701052c7682d85f1a1be2a28a16f1a43223d7a8428c51329b5f1949b9a752 tools/profile/edition/cup/quarterfinals_32x32_1.bc7 # original tournament artwork, built from art/tournament
+BINARY ac9db129b1aecbc93d9de50866604c303a42c1229fc8f207d24143b6ddfacb26 tools/profile/edition/cup/quarterfinals_512x512_1.bc7 # original tournament artwork, built from art/tournament
+SIZE 94bf7b690703c83ce9f9e9ee4becbd1b93d450e0445d8c639c7b7bb90fe310c2 tools/profile/edition/cup/round1_1024x1024_3.bc7 # original tournament artwork, built from art/tournament
+BINARY 94bf7b690703c83ce9f9e9ee4becbd1b93d450e0445d8c639c7b7bb90fe310c2 tools/profile/edition/cup/round1_1024x1024_3.bc7 # original tournament artwork, built from art/tournament
+BINARY 5d5d2ab960e24f74f1dd1b24237074ae261810c2272308e9e2370666b243232b tools/profile/edition/cup/round1_128x128_1.bc7 # original tournament artwork, built from art/tournament
+BINARY 9299133d5589dc59facde6b22d4a1815da104c23d63acb8397c670bff6fd18b9 tools/profile/edition/cup/round1_256x256_1.bc7 # original tournament artwork, built from art/tournament
+BINARY c6d436cf4358c7439658761a44118b02ce33ff65269b35cc7c747815e84f3ff3 tools/profile/edition/cup/round1_32x32_1.bc7 # original tournament artwork, built from art/tournament
+BINARY e31cf0b08018a3b9c63e9b6c6bb11c615343bc2ce142a47510a165baf86d0722 tools/profile/edition/cup/round1_512x512_1.bc7 # original tournament artwork, built from art/tournament
+SIZE c618394fb6f694aa3bd2239ce676950eeb12777b2a5103ce052ec598eb14aa5b tools/profile/edition/cup/semifinals_1024x1024_3.bc7 # original tournament artwork, built from art/tournament
+BINARY c618394fb6f694aa3bd2239ce676950eeb12777b2a5103ce052ec598eb14aa5b tools/profile/edition/cup/semifinals_1024x1024_3.bc7 # original tournament artwork, built from art/tournament
+BINARY 84d22e8f8374ad9090e7ea51f6f23647dfdd2c5f188c0b896c4ed629e3ddffb6 tools/profile/edition/cup/semifinals_128x128_1.bc7 # original tournament artwork, built from art/tournament
+BINARY 22a38084f6070e051c896de54ffaa451381890b2554e89e3c8ce20f5ce96ed19 tools/profile/edition/cup/semifinals_256x256_1.bc7 # original tournament artwork, built from art/tournament
+BINARY 876c167caeccac9c1e1bd43bccb725860822a7829499ef3c66d961308ef8f8c0 tools/profile/edition/cup/semifinals_32x32_1.bc7 # original tournament artwork, built from art/tournament
+BINARY c8c74f17e2c15a9f9ce5275b617ddc3d899646a05a8c4f92aaeba6c90fdddaad tools/profile/edition/cup/semifinals_512x512_1.bc7 # original tournament artwork, built from art/tournament
+BINARY 9660e0bf73d2abd288cedc1a31dbd74e127671a304b656c2a37d359614f90561 tools/profile/edition/cup/sign-ao_1024x1024_11.bc1 # original tournament artwork, built from art/tournament
+BINARY 14be456616cb0b39046464cfbd42300f54e936cf8b6e12290bad499358858513 tools/profile/edition/cup/sign-ao_256x256_9.bc1 # original tournament artwork, built from art/tournament
+SIZE 537120c1940b46ecc01f5503318fd15a854d1bd83c0e9850e8bd5d8b1ca52b22 tools/profile/edition/cup/sign-flat_1024x1024_11.bc7 # original tournament artwork, built from art/tournament
+BINARY 537120c1940b46ecc01f5503318fd15a854d1bd83c0e9850e8bd5d8b1ca52b22 tools/profile/edition/cup/sign-flat_1024x1024_11.bc7 # original tournament artwork, built from art/tournament
+SIZE 101332224ace372e2411a834dc55608cfc8fda4a7f09df7a4add23a9ecd3cae6 tools/profile/edition/cup/sign-flat_2048x2048_12.bc7 # original tournament artwork, built from art/tournament
+BINARY 101332224ace372e2411a834dc55608cfc8fda4a7f09df7a4add23a9ecd3cae6 tools/profile/edition/cup/sign-flat_2048x2048_12.bc7 # original tournament artwork, built from art/tournament
+BINARY b874c08c8a66b7f5fc4a57bf85a81c3877da49536638b374742889fac34ed5e1 tools/profile/edition/cup/sign-rough_1024x1024_11.bc1 # original tournament artwork, built from art/tournament
+BINARY 0b5bcbf850720e12aaebb90ba7fa7ed3f2db52ab0f9cbdc3d0508300878e3bc7 tools/profile/edition/cup/sign_512x512_10.bc1 # original tournament artwork, built from art/tournament
+BINARY b676bf5618ca58650531b9ba68b712b1f672782080c1c8fa7e0e2aacd1d21210 tools/profile/edition/cup/strip-final_32x8_1.bc7 # original tournament artwork, built from art/tournament
+BINARY 40d2aeb3b975e9ad5d6655459ba54022a64ea91efda7f3b670992c1eb4f15e8e tools/profile/edition/cup/strip-final_512x128_1.bc7 # original tournament artwork, built from art/tournament
+BINARY 32c9ee86ea44b4092076f2c8aea670b97e12fb487507dc0b32a4e2f6ccd0b5d7 tools/profile/edition/cup/strip-tournament_32x4_1.bc7 # original tournament artwork, built from art/tournament
+BINARY e46e1f5c4202303132b72ab047c034e8eefc7e35c1a8b0dbcc994bb6bad2866d tools/profile/edition/cup/strip-tournament_512x64_1.bc7 # original tournament artwork, built from art/tournament
+BINARY 8ad7fcd4d70d9f1b8d376f01eb30a8110cafa63df985ac98dd047a79739fec3c tools/profile/edition/cup/tournament_1024x1024_1.bc7 # original tournament artwork, built from art/tournament
+SIZE 61bdc46d92c9adbbf960acad5f3c58b62b58e5c7ae4242a03a3e3ee94647f6be tools/profile/edition/cup/tournament_1024x1024_3.bc7 # original tournament artwork, built from art/tournament
+BINARY 61bdc46d92c9adbbf960acad5f3c58b62b58e5c7ae4242a03a3e3ee94647f6be tools/profile/edition/cup/tournament_1024x1024_3.bc7 # original tournament artwork, built from art/tournament
+BINARY c4ede606d6b38c164d0b6743e45fbae4ccb1c91fd82e5dbef1d8b3c51fd02426 tools/profile/edition/cup/tournament_128x128_1.bc7 # original tournament artwork, built from art/tournament
+BINARY 8198167d316c7abb15c62c98d90846fd84329ead60c839b82f5fa2d13d7d3ecd tools/profile/edition/cup/tournament_256x128_1.bc7 # original tournament artwork, built from art/tournament
+BINARY fa565102218df69c156164ecbfe9237b31474abeb4d23d204fba5bd76d0a41f2 tools/profile/edition/cup/tournament_256x256_1.bc7 # original tournament artwork, built from art/tournament
+BINARY d78d786615ceb6f2a6efd0ffa8e1dc9d40676a89642e4320e8343330567571d1 tools/profile/edition/cup/tournament_32x16_1.bc7 # original tournament artwork, built from art/tournament
+BINARY 4f1d15e4f3278056172e9cde9a6f6029ff410cc400d8c1954f03d3eefd9df583 tools/profile/edition/cup/tournament_32x32_1.bc7 # original tournament artwork, built from art/tournament
+BINARY afdf8173e88835bfbb1783a1ef9354c39a08d5f5bf51cb6000d934cd7e9dc876 tools/profile/edition/cup/tournament_512x512_1.bc7 # original tournament artwork, built from art/tournament
+BINARY 47af92fd5bea1463aa7d38a0ada3363e8d6a567490cb56aa0d3977bf886da2f7 tools/profile/edition/cup/tournament_64x64_1.bc7 # original tournament artwork, built from art/tournament
+BINARY 218cc76a2b58e72a6126dde91093c2a54473a22e563ca7982d2c44d55821bdee tools/profile/edition/cup/trophy_16x32_1.bc7 # original tournament artwork, built from art/tournament
+BINARY e516a43a54aa78a41ab0d6568c2b5fc601afd08a65c66109c64bc9e9a1ee4163 tools/profile/edition/cup/trophy_256x512_1.bc7 # original tournament artwork, built from art/tournament

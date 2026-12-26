@@ -11,6 +11,7 @@ You need your own copy of the game. This repository contains no game files.
 - **Original team shields** in team select, on the score bug and on park scoreboards that use the shared artwork.
 - **80 real managers and coaches**, five per team, from public 2023 rosters. Their faces are made up.
 - **Home and away uniforms** for all 16 countries, built locally from your own game files.
+- **Tournament (Beta version only).** Twelve countries, one cup: first round, quarterfinals, semifinals and final, with our own logos and our own cup. It's in the main menu under Play with Friends.
 - **Offline Exhibition.** Your normal MLB The Show 24 setup, saves and mods are separate and stay as they are.
 
 ## Set up with the launcher
@@ -19,7 +20,7 @@ You need your own copy of the game. This repository contains no game files.
 2. In [The Show PC Launcher](https://github.com/ChronoRixun/show-pc-launcher) 1.9.15-beta.3 or later (Beta update channel), open the International Classic tile and select the folder containing `eboot.bin`, `PS4/`, `sce_module/` and `sce_sys/`.
 3. Press **Play**, then choose **Exhibition**.
 
-The launcher builds the edition's files on your PC from your own game folder (about 206 MB) and leaves that folder unchanged. The game shows a network error at the title screen. Press **OK**: this is expected offline.
+The launcher builds the edition's files on your PC from your own game folder (about 206 MB, about 400 MB for the version with the tournament) and leaves that folder unchanged. The game shows a network error at the title screen. Press **OK**: this is expected offline.
 
 ## Known limits
 
