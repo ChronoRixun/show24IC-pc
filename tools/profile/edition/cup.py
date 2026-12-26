@@ -128,6 +128,8 @@ TEXTS = {
         ("The %1 have defeated the %2 in the %3 World Series.", "%1 beat %2 in the %3 Final."),
         ("End of Postseason", "The Champion"),
         ("ADVANCE TO OFFSEASON", "END TOURNAMENT"),
+        ("VIEW ORGANIZATION'S GAMES", "YOUR TEAM'S GAME"),
+        ("VIEW TODAY'S GAMES", "ALL GAMES THIS DAY"),
         ("The %1 have won the %2! Do you wish to exit the mode?", "%1 won the %2! Do you wish to exit the mode?"),
         ("The %1 have won the %2!", "%1 won the %2!"),
         ("The %1 have won the %2 and will be taking on the %3 in the %4!", "%1 won the %2 and will be taking on %3 in the %4!"),
