@@ -101,7 +101,7 @@ class DiscTests(unittest.TestCase):
     def test_two_packs_with_isolated_runtime_copy(self):
         with tempfile.TemporaryDirectory() as tmp:
             a, b = Path(tmp) / "a", Path(tmp) / "b"
-            overlay.build(GAME, a)
+            overlay.build(GAME, a, tournament=False)  # what the tournament adds is checked in test_cup
             # The launcher's embedded interpreter omits the script directory
             # from sys.path. Run the detached payload from an unrelated cwd.
             copy = shutil.copytree(RUNTIME, Path(tmp) / "runtime",
@@ -113,18 +113,26 @@ class DiscTests(unittest.TestCase):
             cwd = Path(tmp) / "launcher"
             cwd.mkdir()
             result = subprocess.run([sys.executable, "-I", "-B", str(copy / "build_overlay.py"),
-                                     "--game", str(GAME.resolve()), "--out", str(b)],
+                                     "--game", str(GAME.resolve()), "--out", str(b), "--without-tournament"],
                                     cwd=cwd, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual((result.stdout, result.stderr), ("", ""))
             self.assertEqual((a / "pack.json").read_bytes(), (b / "pack.json").read_bytes())
             pack = json.loads((a / "pack.json").read_bytes())
-            # The launcher reads this size for its free-space check; its own two small files are included.
+            # The size file and the list of files belong to the whole pack, with the tournament.
+            whole = Path(tmp) / "whole"
+            overlay.build(GAME, whole)
+            full = json.loads((whole / "pack.json").read_bytes())
             size = json.loads((copy / "pack-size-v1.json").read_bytes())
-            built = sum(file["size"] for file in pack["files"]) + (a / "pack.json").stat().st_size
+            built = sum(file["size"] for file in full["files"]) + (whole / "pack.json").stat().st_size
             self.assertEqual(set(size), {"schema", "bytes"})
             self.assertEqual(size["schema"], 1)
             self.assertIn(size["bytes"] - built, range(65536))
+            self.assertEqual(full["revision"], pack["revision"])
+            plain, more = {f["path"] for f in pack["files"]}, {f["path"] for f in full["files"]}
+            self.assertLessEqual(plain, more)
+            self.assertEqual(len(more - plain), 19)
+            self.assertIn("FRONTEND/EDITION/TOURNAMENT.TXT", more - plain)
             self.assertEqual(set(pack), {"edition", "revision", "base", "files"})
             self.assertEqual(pack["revision"], "r10")
             self.assertEqual(pack["edition"], "intl-classic")
