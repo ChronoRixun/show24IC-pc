@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import sys
 from pathlib import Path
 
@@ -170,7 +171,27 @@ def load_coaches(recipe):
     return coaches
 
 
+SPARE = 200 * 10**6  # a file is written beside the old one first, and the largest has 172 MB
+
+
+def check_space(out):
+    """Before anything is written: a full drive would end the build after minutes, with a message nobody understands.
+    What an earlier build has left in the folder is written over, so it counts."""
+    whole = json.loads((Path(HERE) / "pack-size-v1.json").read_bytes())["bytes"]
+    there = sum(os.path.getsize(os.path.join(folder, name))
+                for folder, _, names in os.walk(os.path.join(out, "files")) for name in names)
+    need = max(0, whole - there) + SPARE
+    place = Path(os.path.abspath(out))
+    while not place.exists():
+        place = place.parent
+    free = shutil.disk_usage(place).free
+    if free < need:
+        raise Refused(f"Not enough free space on drive {place.drive or place}: International Classic needs "
+                      f"{need // 10**6 + 1} MB for its files, {free // 10**6} MB are free. Make room and press Play again.")
+
+
 def build(game, out, tournament=True):
+    check_space(out)
     with open(os.path.join(HERE, "recipe.json"), "r", encoding="utf-8") as f:
         recipe = json.load(f)
     revision = recipe.get("revision", "")
