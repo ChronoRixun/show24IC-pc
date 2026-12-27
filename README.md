@@ -11,6 +11,7 @@ You need your own copy of the game. This repository contains no game files.
 - **Original team shields** in team select, on the score bug and on park scoreboards that use the shared artwork.
 - **80 real managers and coaches**, five per team, from public 2023 rosters. Their faces are made up.
 - **Home and away uniforms** for all 16 countries, built locally from your own game files.
+- **Tournament (Beta version only).** Twelve countries, one cup: first round, quarterfinals, semifinals and final, with our own logos and our own cup. It's in the main menu under Play with Friends.
 - **Offline Exhibition.** Your normal MLB The Show 24 setup, saves and mods are separate and stay as they are.
 
 ## Set up with the launcher
@@ -19,7 +20,19 @@ You need your own copy of the game. This repository contains no game files.
 2. In [The Show PC Launcher](https://github.com/ChronoRixun/show-pc-launcher) 1.9.15-beta.3 or later (Beta update channel), open the International Classic tile and select the folder containing `eboot.bin`, `PS4/`, `sce_module/` and `sce_sys/`.
 3. Press **Play**, then choose **Exhibition**.
 
-The launcher builds the edition's files on your PC from your own game folder (about 206 MB) and leaves that folder unchanged. The game shows a network error at the title screen. Press **OK**: this is expected offline.
+The launcher builds the edition's files on your PC from your own game folder (about 206 MB, about 400 MB for the version with the tournament) and leaves that folder unchanged. The game shows a network error at the title screen. Press **OK**: this is expected offline.
+
+## The tournament (Beta version): how to start your first game
+
+1. In the main menu, open **Play with Friends**, choose **Tournament**, then **Start New** and **Use Current Rosters**. Tick your country in the list with **A (Cross)** and press **Menu (Options)** to go on. Press **A (Cross)** on the page with the settings, and the bracket opens.
+2. Press **A (Cross)** on the bracket. A calendar opens. Move to the **first day that shows a time**, like 7:05. That's your next game: October 2, or October 7 or 8 if your country skips the first round. If the opponent isn't known yet, it says TBD instead of showing a flag.
+   **If another team is shown, or you picked more than one country:** press **RT (R2)** in the calendar until the right team appears. **LT (L2)** goes back. The flag in the bottom right corner shows whose calendar it is.
+3. Press **A (Cross)** on that day, on **Your team's game**, on the game itself, and on **Play Game**. Then move down to **OK** and confirm. The computer plays all games before that day.
+4. Choose **Play Full Game**, move to your team's side with the D-pad, and go on with **A (Cross)**. On the page with the batting order, **Menu (Options)** takes you to the game.
+
+Later, **Continue** brings you back to your tournament, and from there it's the same way: your next game is the next day that shows a time.
+
+**Careful with "Sim Through Date" and "Sim Tournament":** with these the computer plays the games for you, your own included. "Sim Through Date" is also on **Y (Triangle)** in the calendar, and it doesn't ask first.
 
 ## Known limits
 

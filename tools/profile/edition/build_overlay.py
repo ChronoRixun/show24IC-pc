@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import sys
 from pathlib import Path
 
@@ -25,6 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 sys.dont_write_bytecode = True
 
+import cup  # noqa: E402
 import originals  # noqa: E402
 import players  # noqa: E402
 import texbank  # noqa: E402
@@ -169,7 +171,27 @@ def load_coaches(recipe):
     return coaches
 
 
-def build(game, out):
+SPARE = 200 * 10**6  # a file is written beside the old one first, and the largest has 172 MB
+
+
+def check_space(out):
+    """Before anything is written: a full drive would end the build after minutes, with a message nobody understands.
+    What an earlier build has left in the folder is written over, so it counts."""
+    whole = json.loads((Path(HERE) / "pack-size-v1.json").read_bytes())["bytes"]
+    there = sum(os.path.getsize(os.path.join(folder, name))
+                for folder, _, names in os.walk(os.path.join(out, "files")) for name in names)
+    need = max(0, whole - there) + SPARE
+    place = Path(os.path.abspath(out))
+    while not place.exists():
+        place = place.parent
+    free = shutil.disk_usage(place).free
+    if free < need:
+        raise Refused(f"Not enough free space on drive {place.drive or place}: International Classic needs "
+                      f"{need // 10**6 + 1} MB for its files, {free // 10**6} MB are free. Make room and press Play again.")
+
+
+def build(game, out, tournament=True):
+    check_space(out)
     with open(os.path.join(HERE, "recipe.json"), "r", encoding="utf-8") as f:
         recipe = json.load(f)
     revision = recipe.get("revision", "")
@@ -202,6 +224,10 @@ def build(game, out):
         raise Refused("duplicate uniform and edition paths")
     base.update(uniform_base)
     outputs.update(kits)
+    if tournament:
+        changed, sources = cup.build(Path(game), outputs)
+        outputs.update(changed)
+        base.update(sources)
 
     files = []
     for rel in sorted(outputs):
@@ -227,6 +253,7 @@ def main():
     parser = ArgumentParser()
     parser.add_argument("--game", required=True)
     parser.add_argument("--out")
+    parser.add_argument("--without-tournament", action="store_true", help="for tests: leave the knockout and its look out")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--check", action="store_true")
     modes.add_argument("--collect", action="store_true")
@@ -249,7 +276,7 @@ def main():
         out = Path(os.path.abspath(args.out))
         if args.originals is not None:
             originals.verify_build_store(game, args.originals, out)
-        build(str(args.originals or game), str(out))
+        build(str(args.originals or game), str(out), not args.without_tournament)
     except Exception as error:  # one line for the launcher, never a traceback
         lines = str(error).strip().splitlines()
         if isinstance(error, Refused) and lines:

@@ -47,14 +47,14 @@ class OriginalsTests(unittest.TestCase):
         rows = originals.inventory()
         capability = json.loads((EDITION / "originals-v1.json").read_bytes())
         self.assertEqual(capability, dict(schema=1, files=len(rows), bytes=originals.TOTAL_BYTES))
-        self.assertEqual(len(rows), 160)
+        self.assertEqual(len(rows), 178)
         base = os.environ.get("SHOW24_BASE")
         if base:
             self.assertEqual(sum((Path(base) / path).stat().st_size for path, _, _ in rows),
                              capability["bytes"])
         counts = {group: sum(row[1] == group for row in rows)
                   for group in ("rosters", "logos", "uniforms", "menus")}
-        self.assertEqual(counts, dict(rosters=11, logos=29, uniforms=114, menus=6))
+        self.assertEqual(counts, dict(rosters=11, logos=47, uniforms=114, menus=6))
         self.assertEqual({(path, digest) for path, group, digest in rows if group == "menus"},
                          {(path, digest) for path, _, digest in originals.menu_inventory()})
 

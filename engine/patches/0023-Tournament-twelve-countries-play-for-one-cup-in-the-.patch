@@ -1,0 +1,934 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ChronoRixun <174843372+ChronoRixun@users.noreply.github.com>
+Date: Sat, 26 Dec 2026 22:13:06 -0600
+Subject: [PATCH 23/26] Tournament: twelve countries play for one cup in the
+ Postseason mode
+
+It's on when the edition's package brings its list of teams. Our round names, texts and films, no
+injuries, no player moves, a signpost on days without a game. A filmed scene that doesn't start at the
+end of a final is left out, so the cup comes after a walk-off, too.
+---
+ gpu/shadps4/core/libraries/network/net.cpp |  33 ++-
+ gpu/shadps4/core/libraries/network/net.h   |   2 +-
+ src/runtime_edition.c                      | 217 +++++++++++++++++++-
+ src/runtime_edition.h                      |   6 +
+ src/runtime_edition_text.h                 | 160 +++++++++++++++
+ src/runtime_file.c                         |  36 +++-
+ tests/test_edition.c                       | 222 +++++++++++++++++++++
+ tests/test_file_mods.c                     |  41 ++++
+ 8 files changed, 709 insertions(+), 8 deletions(-)
+ create mode 100644 src/runtime_edition_text.h
+
+diff --git a/gpu/shadps4/core/libraries/network/net.cpp b/gpu/shadps4/core/libraries/network/net.cpp
+index 242479f..906f649 100644
+--- a/gpu/shadps4/core/libraries/network/net.cpp
++++ b/gpu/shadps4/core/libraries/network/net.cpp
+@@ -10,6 +10,9 @@
+ #include <arpa/inet.h>
+ #endif
+ 
++#include <atomic>
++#include <cstdio>
++#include <cstring>
+ #include <core/libraries/kernel/kernel.h>
+ #include <magic_enum/magic_enum.hpp>
+ #include "common/assert.h"
+@@ -1062,8 +1065,34 @@ int PS4_SYSV_ABI sceNetGetRouteInfo() {
+     return ORBIS_OK;
+ }
+ 
+-int PS4_SYSV_ABI sceNetGetSockInfo() {
+-    LOG_ERROR(Lib_Net, "(STUBBED) called");
++// bbport: log only. The game reads the waiting bytes at +0x2c, and nobody writes them here: it gets
++// what was left on its stack, and receives until that many bytes have come.
++static void NoteUnwrittenWaiting(OrbisNetId s, const void* info) {
++    if (!info) {
++        return;
++    }
++    u32 left{};
++    std::memcpy(&left, static_cast<const u8*>(info) + 0x2c, sizeof(left));
++    static std::atomic<u32> calls{0}, largest{0};
++    const u32 call = calls.fetch_add(1, std::memory_order_relaxed);
++    u32 before = largest.load(std::memory_order_relaxed);
++    while (left > before &&
++           !largest.compare_exchange_weak(before, left, std::memory_order_relaxed)) {
++    }
++    if (call < 5 || left > before) {
++        std::printf("Socket info: call %u, socket %d: the game reads %u waiting bytes, nobody "
++                    "wrote them\n",
++                    call + 1, s, left);
++    }
++}
++
++int PS4_SYSV_ABI sceNetGetSockInfo(OrbisNetId s, void* info, int count, int flags) {
++    NoteUnwrittenWaiting(s, info);
++    // bbport: MLB The Show 24 asks about 60 times a second in an online game (9 MB of log a match).
++    static std::atomic_flag told;
++    if (!told.test_and_set(std::memory_order_relaxed)) {
++        LOG_ERROR(Lib_Net, "(STUBBED) called, further calls are not logged");
++    }
+     return ORBIS_OK;
+ }
+ 
+diff --git a/gpu/shadps4/core/libraries/network/net.h b/gpu/shadps4/core/libraries/network/net.h
+index 1dab1bd..1e1fb29 100644
+--- a/gpu/shadps4/core/libraries/network/net.h
++++ b/gpu/shadps4/core/libraries/network/net.h
+@@ -395,7 +395,7 @@ int PS4_SYSV_ABI sceNetGetNameToIndex();
+ int PS4_SYSV_ABI sceNetGetpeername(OrbisNetId s, OrbisNetSockaddr* addr, u32* paddrlen);
+ int PS4_SYSV_ABI sceNetGetRandom();
+ int PS4_SYSV_ABI sceNetGetRouteInfo();
+-int PS4_SYSV_ABI sceNetGetSockInfo();
++int PS4_SYSV_ABI sceNetGetSockInfo(OrbisNetId s, void* info, int count, int flags);
+ int PS4_SYSV_ABI sceNetGetSockInfo6();
+ int PS4_SYSV_ABI sceNetGetsockname(OrbisNetId s, OrbisNetSockaddr* addr, u32* paddrlen);
+ int PS4_SYSV_ABI sceNetGetsockopt(OrbisNetId s, int level, int optname, void* optval, u32* optlen);
+diff --git a/src/runtime_edition.c b/src/runtime_edition.c
+index 3547e21..29b72c6 100644
+--- a/src/runtime_edition.c
++++ b/src/runtime_edition.c
+@@ -1,6 +1,8 @@
+ /* Show 24 1.00 TeamSelect. Keep the roster and the shared gameplay loader intact. */
+ #include "runtime_edition.h"
++#include "runtime_edition_text.h"
+ #include "runtime_rtts_guard.h"
++#include "runtime.h"
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+@@ -12,6 +14,32 @@
+ #endif
+ 
+ const EditionAsset *runtime_edition_ui;
++const unsigned char *runtime_edition_tournament;
++
++/* Twelve team ids, separated by spaces, commas or lines. # starts a comment. */
++int runtime_edition_read_tournament(const char *text, unsigned char teams[12], char *why, size_t capacity) {
++    unsigned seen=0; int n=0;
++    for (const char *p=text;*p;) {
++        if (*p=='#') { while (*p && *p!='\n') ++p; continue; }
++        if (*p==' ' || *p=='\t' || *p==',' || *p=='\r' || *p=='\n') { ++p; continue; }
++        unsigned id=0; int digits=0;
++        while (*p>='0' && *p<='9' && digits<3) { id=id*10+(unsigned)(*p++-'0'); ++digits; }
++        if (!digits || id>=16) { snprintf(why,capacity,"team %d of the list is not a number from 0 to 15",n+1); return 0; }
++        if (n==12) { snprintf(why,capacity,"the list has more than 12 teams"); return 0; }
++        if (seen>>id&1) { snprintf(why,capacity,"team %u is in the list twice",id); return 0; }
++        seen|=1u<<id; teams[n++]=(unsigned char)id;
++    }
++    if (n!=12) { snprintf(why,capacity,"the list has %d teams instead of 12",n); return 0; }
++    return 1;
++}
++
++/* The list of a pack, or ours if there is none or it has a mistake. 0 only for a mistake. */
++int runtime_edition_choose_tournament(const char *text, unsigned char teams[12], char *why, size_t capacity) {
++    static const unsigned char ours[12]={1,3,2,0,5,7,6,4,9,14,10,11};
++    if (*text && runtime_edition_read_tournament(text,teams,why,capacity)) return 1;
++    memcpy(teams,ours,12);
++    return !*text;
++}
+ 
+ static const struct { const char *path; size_t size; const char *hash; } assets[UI_COUNT]={
+ #define EDITION_MENU(id, path, size, hash) [UI_##id]={path,size,hash},
+@@ -106,6 +134,32 @@ static int relative(unsigned char *operand, const unsigned char *target) {
+     return 1;
+ }
+ 
++static int cup_text_matches(const unsigned char *image, uint64_t size, uint32_t *differs) {
++    for (int i=0;i<CUP_TEXTS;++i)
++        for (int k=0;k<4 && cup_texts[i].uses[k].at;++k) {
++            const uint32_t at=cup_texts[i].uses[k].at; const size_t n=strlen(cup_texts[i].uses[k].stock)+1;
++            if (at+n>size || memcmp(image+at,cup_texts[i].uses[k].stock,n)) { *differs=at; return 0; }
++        }
++    return 1;
++}
++static void cup_text_write(unsigned char *image) {
++    for (int i=0;i<CUP_TEXTS;++i)
++        for (int k=0;k<4 && cup_texts[i].uses[k].at;++k) {
++            const char *to=*cup_text_own[i] ? cup_text_own[i] : cup_texts[i].ours;
++            memset(image+cup_texts[i].uses[k].at,0,strlen(cup_texts[i].uses[k].stock));
++            memcpy(image+cup_texts[i].uses[k].at,to,strlen(to));
++        }
++}
++
++/* Called by the code at SKIP, on the game's own thread. */
++unsigned runtime_edition_left_out;
++static void __attribute__((sysv_abi)) scene_left_out(uint32_t sequence, uint32_t step, uint32_t next) {
++    const unsigned n=__atomic_add_fetch(&runtime_edition_left_out,1,__ATOMIC_RELAXED);
++    if (n<=50)
++        printf("Edition: end of the final, sequence %x (won %s): the scene of step %u did not start and is left out, on to step %u\n",
++               sequence,sequence>=0x221b4 ? "in the field" : "at bat",step,next);
++}
++
+ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *serial,
+                           const char *version, const char *sha256, EditionAlloc alloc,
+                           EditionAsset ui[UI_COUNT],
+@@ -181,7 +235,39 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+         {0x20cbba0,16,{70,0,3,0,73,0,9,0,82,0,9,0,91,0,5,0},{70,0,0,0,73,0,0,0,82,0,0,0,91,0,0,0}},
+         {0x20cbbb0,16,{96,0,6,0,102,0,2,0,104,0,5,0,109,0,10,0},{96,0,0,0,102,0,0,0,104,0,0,0,109,0,0,0}},
+     };
+-    enum { SETTINGS=0x3463038, INIT=36, RESTORE=52, RELOAD=68, ADVANCE=84, LABEL=108, FAVORITE=160 };
++    /* Postseason: any of the 16 teams in any place of either half, each once. */
++    static const Edit places[]={
++        /* Randomize: number & 15 instead of modulo 30, and no comparison of the two leagues. */
++        {0xc06b65,22,{0x48,0x98,0x48,0x69,0xd8,0x89,0x88,0x88,0x88,0x48,0xc1,0xeb,0x20,0x01,0xc3,0x89,0xd9,0xc1,0xe9,0x1f,0xc1,0xfb},
++                     {0x83,0xe0,15,0x89,0xc3,0x90,0x90,0x90,0x90,0x90,0x90,0x90,0x90,0x90,0x90,0x90,0x90,0x90,0x90,0x90,0x90,0x90}},
++        {0xc06b7b,14,{0x04,0x01,0xcb,0x89,0xd9,0xc1,0xe1,0x05,0x01,0xdb,0x29,0xcb,0x01,0xc3},
++                     {0x90,0x90,0x90,0x90,0x90,0x90,0x90,0x90,0x90,0x90,0x90,0x90,0x90,0x90}},
++        {0xc06ba9,2,{0x75,0xb5},{0x90,0x90}},
++        /* Left and right. */
++        {0xc06cc0,6,{0x41,0xbe,29,0,0,0},{0x41,0xbe,15,0,0,0}},
++        {0xc06cd4,4,{0x41,0x83,0xfc,30},{0x41,0x83,0xfc,16}},
++        {0xc06d11,2,{0x75,0xbd},{0x90,0x90}},
++        /* A won series: the game replaces injured players of the winner and swaps in every better player
++         * of its farm teams. Those are still the stock players, so the handler only returns. */
++        {0x1f07b80,4,{0x55,0x48,0x89,0xe5},{0x31,0xc0,0xc3,0x90}},
++        /* Every day: a player whose injury outlasts the series is swapped for one of the farm teams. */
++        {0x7b0ca0,4,{0x55,0x48,0x89,0xe5},{0x31,0xc0,0xc3,0x90}},
++        /* The one roll for an injury, in played and simulated games: always none. Nobody could replace the player.
++         * With the player's own Injuries option off it returns 0 as well. */
++        {0x1a581e0,4,{0x55,0x48,0x89,0xe5},{0x31,0xc0,0xc3,0x90}},
++        /* Which numbers a batter's panel shows: rounds 0 to 3 (first round) and 4 to 7 (quarterfinals) got the
++         * regular season's, with .000 because there is none. Now the tournament's, as from round 8 on. */
++        {0xf7b265,16,{0xb9,2,0,0,0,0x41,0x80,0xff,4,0x73,5,0xc6,3,1,0xeb,0x1c},
++                      {0xb9,7,0,0,0,0x41,0x80,0xff,8,0x72,0x21,0x90,0x90,0x90,0x90,0x90}},
++        /* Automatic roster fix (daily, and the Auto-Fix button): skip its moves between the club and the
++         * farm teams, continue at 0x76cfd9 with the line-ups. */
++        {0x76c3ec,5,{0x45,0x31,0xe4,0x44,0x89},{0xe9,0xe8,0x0b,0,0}},
++    };
++    static const unsigned char seeder[22]={0x55,0x48,0x89,0xe5,0x41,0x57,0x41,0x56,0x53,0x48,0x81,0xec,0x18,2,0,0,0x4c,0x8b,0x35,0x51,0x9c,0x38};
++    static const unsigned char setter[5]={0x83,0xff,0x52,0x77,0xf0};
++    const unsigned char *cup=n==16 ? runtime_edition_tournament : NULL;
++    enum { SETTINGS=0x3463038, INIT=36, RESTORE=52, RELOAD=68, ADVANCE=84, LABEL=108, FAVORITE=160,
++           NO_DRAFT=208, SEEDS=240, SKIP=288, GROUPS=SKIP+164 };
+     const struct { uint32_t site, thunk; unsigned char bytes[5]; } calls[]={
+         {0xb8135c,INIT,   {0xe8,0xaf,0x3b,0,0}},
+         {0xb813d6,RESTORE,{0xe8,0x05,0x9d,0xb0,0xff}},
+@@ -210,6 +296,37 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+             return -1;
+         }
+     }
++    if (cup) {
++        for (size_t i=0;i<sizeof(places)/sizeof(*places);++i)
++            if (memcmp(image+places[i].offset,places[i].original,places[i].length)) {
++                snprintf(why,capacity,"instruction differs at 0x%x",places[i].offset);
++                return -1;
++            }
++        static const unsigned char stop[12]={0x48,0x8b,0x03,0x48,0x89,0xdf,0xff,0x90,0xc8,4,0,0};
++        if (memcmp(image+0x19566ff,stop,sizeof(stop))) {
++            snprintf(why,capacity,"instruction differs at 0x19566ff");
++            return -1;
++        }
++        if (memcmp(image+0x760bb0,seeder,sizeof(seeder)) || memcmp(image+0x19e5ddf,setter,sizeof(setter))) {
++            snprintf(why,capacity,"Postseason setup differs");
++            return -1;
++        }
++        for (int i=0;i<CUP_MENU;++i)
++            if (memcmp(ui[UI_LANGUAGE].data+cup_menu[i].at,cup_menu[i].stock,strlen(cup_menu[i].stock)+1)) {
++                snprintf(why,capacity,"menu text differs at 0x%x",cup_menu[i].at);
++                return -1;
++            }
++        const unsigned char *menus=ui[UI_LANGUAGE].data; uint64_t shown; memcpy(&shown,menus+SIGN_POINTER,8);
++        if (shown!=SIGN_OLD || memcmp(menus+SIGN_OLD,"No Games Today",15) || memcmp(menus+SIGN_AT,sign_stock,sizeof(sign_stock)-1)) {
++            snprintf(why,capacity,"menu text differs at 0x%x",SIGN_POINTER);
++            return -1;
++        }
++        uint32_t differs;
++        if (!cup_text_matches(image,size,&differs)) {
++            snprintf(why,capacity,"text differs at 0x%x",differs);
++            return -1;
++        }
++    }
+     for (size_t i=0;i<sizeof(calls)/sizeof(*calls);++i) {
+         if (memcmp(image+calls[i].site,calls[i].bytes,5)) {
+             snprintf(why,capacity,"call differs at 0x%x",calls[i].site);
+@@ -249,8 +366,34 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+         0x80,0x78,0x10,0xff,0x74,10,            /* unset */
+         0x80,0x78,0x10,n,0x72,4,                /* valid */
+         0xc6,0x40,0x10,0,                       /* favorite = first team */
+-        0x48,0x89,0x06,0xb0,1,0xb1,1,0xc3       /* original success return */
++        0x48,0x89,0x06,0xb0,1,0xb1,1,0xc3,      /* original success return */
++        /* Tail of the shared settings writer: EDI = setting, SIL = value, RAX = settings.
++         * Setting 0x22 is the fantasy draft, which would mix the national teams. It stays 0. */
++        [NO_DRAFT]=0x83,0xff,0x52,0x77,14,0x83,0xff,0x22,0x75,2,0x31,0xf6,
++        0x89,0xf9,0x40,0x88,0x74,0x08,0x3e,0xc3,
++        [SEEDS+47]=0,
++        /* The sequence after the final: a scene that doesn't start ends everything after it, cup and team photo
++         * included. After a walk-off that is the runner who scores the winning run. In the 15 sequences with the
++         * cup leave such a scene like a finished one and go on. RBX = presentation, +0xf8 its scene, +0x104 state
++         * (7: didn't start), +0x18 sequence, +0xe8 step, +0x2b0 next step, +0x24 phase. */
++        [SKIP]=0x83,0xbb,4,1,0,0,7,0x75,60,             /* state 7, or the game's own way */
++        0x48,0x8b,0x83,0xf8,0,0,0,0x48,0x85,0xc0,0x74,48,
++        0x80,0x38,1,0x75,43,                            /* a filmed scene */
++        0x8b,0x83,0xe8,0,0,0,0x3b,0x83,0xb0,2,0,0,0x74,29, /* there is a next step */
++        0x48,0x8b,0x4b,0x18,0x8b,0x09,                  /* ecx = sequence */
++        0x48,0x8d,0x15,0,0,0,0,                         /* rdx = our list, 0 ends it */
++        0x8b,0x02,0x85,0xc0,0x74,10,0x48,0x83,0xc2,4,0x39,0xc8,0x75,0xf2,0xeb,11,
++        0x48,0x8b,0x03,0x48,0x89,0xdf,0xe9,0,0,0,0,     /* own way: the instructions this replaced */
++        0x89,0xcf,0x8b,0xb3,0xe8,0,0,0,0x8b,0x93,0xb0,2,0,0, /* write it to the log */
++        0x48,0xb8,0,0,0,0,0,0,0,0,0xff,0xd0,
++        0x48,0x8b,0x03,0x48,0x89,0xdf,0xff,0x90,0xc0,4,0,0, /* go to the next step */
++        0x48,0x8b,0x03,0x48,0x89,0xdf,0xff,0x90,0xf0,4,0,0,
++        0x8b,0xb3,0,1,0,0,0x48,0x89,0xdf,0xba,0xff,0xff,0xff,0xff,0xe8,0,0,0,0, /* clear the scene */
++        0xc7,0x43,0x24,3,0,0,0,0xe9,0,0,0,0,
++        [GROUPS+63]=0
+     };
++    static const uint32_t with_cup[16]={0x21c50,0x214d8,0x21965,0x21c4e,0x21c54,0x21c5a,0x21c6f,0x21c90, /* won at bat */
++        0xc665a,0xc665b,0xc665c,0xc665d,0xc665e,0x221b4,0xe1b5c,0}; /* won in the field */
+     unsigned char *t=alloc(sizeof(code));
+     if (!t) {
+         snprintf(why,capacity,"no executable memory near image");
+@@ -266,6 +409,23 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+         snprintf(why,capacity,"thunk out of range");
+         return -1;
+     }
++    int32_t seeds_at=0, bracket=0, draft=0, skip=0;
++    if (cup) {
++        for (int i=0;i<12;++i) { const int32_t id=cup[i]; memcpy(t+SEEDS+4*i,&id,4); }
++        const int64_t a=(int64_t)(uintptr_t)(t+SEEDS)-(int64_t)(uintptr_t)(image+0x760bb0+7);
++        const int64_t b=(int64_t)(uintptr_t)(t+NO_DRAFT)-(int64_t)(uintptr_t)(image+0x19e5ddf+5);
++        const int64_t c=(int64_t)(uintptr_t)(t+SKIP)-(int64_t)(uintptr_t)(image+0x19566ff+5);
++        memcpy(t+GROUPS,with_cup,sizeof(with_cup));
++        const uint64_t report=(uint64_t)(uintptr_t)scene_left_out;
++        memcpy(t+SKIP+96,&report,8);
++        if (a<INT32_MIN || a>INT32_MAX || b<INT32_MIN || b>INT32_MAX || c<INT32_MIN || c>INT32_MAX ||
++            !relative(t+SKIP+49,t+GROUPS) || !relative(t+SKIP+76,image+0x1956705) ||
++            !relative(t+SKIP+145,image+0x19574d0) || !relative(t+SKIP+157,image+0x19568f4)) {
++            snprintf(why,capacity,"tournament jump out of range");
++            return -1;
++        }
++        seeds_at=(int32_t)a; draft=(int32_t)b; skip=(int32_t)c; bracket=0x760de0-(0x760bb0+22);
++    }
+     int32_t jumps[sizeof(profiles)/sizeof(*profiles)];
+     for (size_t i=0;i<sizeof(profiles)/sizeof(*profiles);++i) {
+         int64_t delta=(int64_t)(uintptr_t)(t+FAVORITE)-(int64_t)(uintptr_t)(image+profiles[i]+5);
+@@ -293,10 +453,30 @@ int runtime_edition_apply(unsigned char *image, uint64_t size, const char *seria
+         memcpy(image+edits[i].offset,edits[i].replacement,edits[i].length);
+     for (size_t i=0;i<sizeof(calls)/sizeof(*calls);++i)
+         memcpy(image+calls[i].site+1,&rel[i],4);
+-    for (size_t i=0;i<sizeof(menu)/sizeof(*menu);++i) frontend[menu[i].offset]=0;
++    if (cup) {
++        for (size_t i=0;i<sizeof(places)/sizeof(*places);++i)
++            memcpy(image+places[i].offset,places[i].replacement,places[i].length);
++        /* Instead of the best six of each league: hand our twelve to the function that fills the bracket. */
++        unsigned char start[22]={0x48,0x8d,0x3d,0,0,0,0,0xbe,12,0,0,0,0xba,1,0,0,0,0xe9};
++        memcpy(start+3,&seeds_at,4); memcpy(start+18,&bracket,4); memcpy(image+0x760bb0,start,sizeof(start));
++        image[0x19e5ddf]=0xe9; memcpy(image+0x19e5ddf+1,&draft,4);
++        image[0x19566ff]=0xe9; memcpy(image+0x19566ff+1,&skip,4); image[0x19566ff+5]=0x90;
++        cup_text_write(image);
++    }
++    for (size_t i=0;i<sizeof(menu)/sizeof(*menu);++i)
++        if (!cup || menu[i].offset!=0x5435fa) frontend[menu[i].offset]=0; /* 0x5435fa: the Postseason tile */
+     for (size_t i=0;i<sizeof(presentation)/sizeof(*presentation);++i)
+         memcpy(ui[presentation[i].asset].data+presentation[i].offset,
+                presentation[i].after,presentation[i].length);
++    for (int i=0;cup && i<CUP_MENU;++i) {
++        unsigned char *text=ui[UI_LANGUAGE].data+cup_menu[i].at;
++        memset(text,0,strlen(cup_menu[i].stock));
++        memcpy(text,cup_menu[i].ours,strlen(cup_menu[i].ours));
++    }
++    if (cup) {
++        const uint64_t sign=SIGN_AT; unsigned char *menus=ui[UI_LANGUAGE].data;
++        memset(menus+SIGN_AT,0,SIGN_ROOM); memcpy(menus+SIGN_AT,sign_text,sizeof(sign_text)); memcpy(menus+SIGN_POINTER,&sign,8);
++    }
+     return n;
+ }
+ 
+@@ -310,6 +490,16 @@ static _Noreturn void refuse(void) {
+     _Exit(1);
+ }
+ 
++/* A small text file through the guest path, so mod packs count. Empty without one. */
++/* Returns 1 if the file is there, an empty one included. */
++static int read_game_text(const char *path, char *text, size_t capacity) {
++    const int fd=(int)runtime_file_open(path,0,0);
++    const int64_t got=fd>=0 ? runtime_file_read(fd,text,capacity-1) : -1;
++    if (fd>=0) runtime_file_close(fd);
++    text[got>0 ? got : 0]=0;
++    return fd>=0;
++}
++
+ void runtime_edition(unsigned char *image, uint64_t size, const char *serial,
+                      const char *version, const char *app0, EditionAlloc alloc) {
+     if (!serial || strcmp(serial,"CUSA43942")) {
+@@ -340,10 +530,31 @@ void runtime_edition(unsigned char *image, uint64_t size, const char *serial,
+             fclose(file);
+         }
+     }
++    /* The edition's package brings the tournament's look and with it the list of its teams. So the list is the
++     * switch: an older package without the look gets no tournament. It is a game file, a mod pack can bring its
++     * own. With a wrong one ours is used. BB_EDITION_TOURNAMENT=0 leaves the tournament out. */
++    static unsigned char teams[12];
++    const char *cup=getenv("BB_EDITION_TOURNAMENT");
++    char text[2048];
++    if (enabled() && !(cup && !strcmp(cup,"0")) &&
++        read_game_text("/app0/FRONTEND/EDITION/TOURNAMENT.TXT",text,sizeof(text))) {
++        if (strlen(text)+1==sizeof(text)) *text=0; /* cut off: its last number could be another team */
++        if (!runtime_edition_choose_tournament(text,teams,why,sizeof(why)))
++            printf("Edition: FRONTEND/EDITION/TOURNAMENT.TXT is not used, %s\n",why);
++        runtime_edition_tournament=teams;
++        static char words[16384];
++        read_game_text("/app0/FRONTEND/EDITION/TEXT.TXT",words,sizeof(words));
++        if (*words) printf("Edition: %d of our tournament texts replaced by FRONTEND/EDITION/TEXT.TXT\n",cup_text_read(words));
++    }
+     int n=runtime_edition_apply(image,size,serial,version,hash,alloc,ui,why,sizeof(why));
+     if (n>0) {
+         runtime_edition_ui=ui;
+         printf("Edition: intl-classic applied to 01.00 TeamSelect (%d teams), restricted main menu\n",n);
++        if (runtime_edition_tournament) {
++            printf("Edition: tournament in Postseason mode, teams");
++            for (int i=0;i<12;++i) printf("%s%d",i==6 ? " | " : " ",runtime_edition_tournament[i]);
++            printf("\n");
++        }
+     } else {
+         for (unsigned i=0;i<UI_COUNT;++i) { free(ui[i].data); free(ui[i].file); }
+         if (enabled()) {
+diff --git a/src/runtime_edition.h b/src/runtime_edition.h
+index ccde744..08add98 100644
+--- a/src/runtime_edition.h
++++ b/src/runtime_edition.h
+@@ -22,6 +22,12 @@ typedef struct {
+ } EditionAsset;
+ /* Private, verified copy for guest reads. NULL on stock or refusal. */
+ extern const EditionAsset *runtime_edition_ui;
++/* Knockout tournament in the game's own Postseason mode. NULL (normal): the mode stays closed.
++ * Else 12 different team ids below 16: seeds 1 to 6 of the first half, then of the second. */
++extern const unsigned char *runtime_edition_tournament;
++extern unsigned runtime_edition_left_out; /* scenes left out at the end of a final */
++int runtime_edition_read_tournament(const char *text, unsigned char teams[12], char *why, size_t capacity);
++int runtime_edition_choose_tournament(const char *text, unsigned char teams[12], char *why, size_t capacity);
+ 
+ typedef unsigned char *(*EditionAlloc)(size_t);
+ /* Returns the applied team count, zero when disabled or -1 on refusal.
+diff --git a/src/runtime_edition_text.h b/src/runtime_edition_text.h
+new file mode 100644
+index 0000000..ecf5f0f
+--- /dev/null
++++ b/src/runtime_edition_text.h
+@@ -0,0 +1,160 @@
++/* Texts of the knockout tournament. The game's own strings, replaced in place while the tournament is on:
++ * the new text is never longer and has the same % fields in the same order. A mod pack can bring its own
++ * wording in FRONTEND/EDITION/TEXT.TXT, one "id = text" per line, # starts a comment line.
++ * ALDS and so on also occur in file names. Those are left alone. */
++#ifndef BB_RUNTIME_EDITION_TEXT_H
++#define BB_RUNTIME_EDITION_TEXT_H
++#include <stdint.h>
++#include <stdio.h>
++#include <string.h>
++
++typedef struct { const char *id, *ours; struct { uint32_t at; const char *stock; } uses[4]; } CupText;
++static const CupText cup_texts[]={
++    /* "Wild Card" to "World Series" at 0x20d849c look like rounds, but the game compares them with an online
++     * opponent's tier, by fixed lengths. They stay. */
++    {"final.name","Final",{{0x215b14b,"World Series"}}},
++    {"quarter.short","QF",{{0x215b137,"ALDS"},{0x215b13c,"NLDS"}}},
++    {"semi.short","SF",{{0x215b141,"ALCS"},{0x215b146,"NLCS"}}},
++    /* The left and the right half of the bracket. */
++    {"half.left","BRACKET A",{{0x216b108,"AMERICAN LEAGUE"},{0x2184ef8,"AMERICAN LEAGUE"},{0x2185e89,"AMERICAN LEAGUE"},{0x2187bad,"AMERICAN LEAGUE"}}},
++    {"half.right","BRACKET B",{{0x216b118,"NATIONAL LEAGUE"},{0x2184f08,"NATIONAL LEAGUE"},{0x2185eb4,"NATIONAL LEAGUE"},{0x2187bc8,"NATIONAL LEAGUE"}}},
++    {"round1.head","FIRST ROUND",{{0x218523c,"AL WILD CARD"},{0x2185249,"NL WILD CARD"}}},
++    {"final.head","FINAL",{{0x2187ba0,"WORLD SERIES"}}},
++    {"round1.title","%sFIRST ROUND",{{0x21844bf,"%sAL WILD CARD GAME"},{0x21844d3,"%sNL WILD CARD GAME"}}},
++    {"quarter.title","%sQF",{{0x21844e7,"%sALDS"},{0x21844ee,"%sNLDS"}}},
++    {"semi.title","%sSF",{{0x21844f5,"%sALCS"},{0x21844fc,"%sNLCS"}}},
++    {"final.title","%sFINAL",{{0x21844b0,"%sWORLD SERIES"}}},
++    {"round1.game","%d FIRST ROUND (GAME %s)",{{0x2188cbc,"%d AL WILD CARD (GAME %s)"},{0x2188cd6,"%d NL WILD CARD (GAME %s)"}}},
++    {"quarter.game","%d QF (GAME %s)",{{0x2188cf0,"%d ALDS (GAME %s)"},{0x2188d02,"%d NLDS (GAME %s)"}}},
++    {"semi.game","%d SF (GAME %s)",{{0x2188d14,"%d ALCS (GAME %s)"},{0x2188d26,"%d NLCS (GAME %s)"}}},
++    {"final.game","%d FINAL (GAME %s)",{{0x2188ca2,"%d WORLD SERIES (GAME %s)"}}},
++    {"final.game.short","FINAL (GAME %s)",{{0x2188c5e,"WORLD SERIES (GAME %s)"}}},
++    /* What the winner of a series gets, in capitals and in the panel before the game. */
++    {"quarter.goal","WINNER TO QUARTERFINALS",{{0x218791c,"WINNER ADVANCES TO NLDS"},{0x2187934,"WINNER ADVANCES TO ALDS"}}},
++    {"semi.goal","WINNER TO SEMIFINALS",{{0x21878cc,"WINNER ADVANCES TO NLCS"},{0x21878e4,"WINNER ADVANCES TO ALCS"}}},
++    {"final.goal","WINNER ADVANCES TO THE FINAL",{{0x21878fc,"WINNER ADVANCES TO WORLD SERIES"}}},
++    {"title.goal","TO DECIDE THE CHAMPION",{{0x218794c,"TO DECIDE THE WORLD SERIES CHAMPION"}}},
++    {"quarter.reached","ADVANCES TO QF",{{0x2187a24,"ADVANCES TO NLDS"},{0x2187a35,"ADVANCES TO ALDS"}}},
++    {"semi.reached","ADVANCES TO SF",{{0x21879e9,"ADVANCES TO NLCS"},{0x21879fa,"ADVANCES TO ALCS"}}},
++    {"final.reached","ADVANCES TO THE FINAL",{{0x2187a0b,"ADVANCES TO WORLD SERIES"}}},
++    {"final.won","WINS THE FINAL",{{0x2187a46,"WINS WORLD SERIES"}}},
++    {"quarter.next","Winner to Quarterfinals",{{0x2187d57,"Winner Advances to ALDS"},{0x2187d8b,"Winner Advances to NLDS"}}},
++    {"semi.next","Winner to Semifinals",{{0x2187e07,"Winner Advances to the NLCS"},{0x2187e3f,"Winner Advances to the ALCS"}}},
++    {"final.next","Winner Advances to the Final",{{0x2187dbf,"Winner Advances to the World Series"}}},
++    {"quarter.faces","Winner Faces %s in the QF",{{0x2187d6f,"Winner Faces %s in the ALDS"},{0x2187da3,"Winner Faces %s in the NLDS"}}},
++    {"semi.faces","Winner Faces %s in the SF",{{0x2187e23,"Winner Faces %s in the NLCS"},{0x2187e5b,"Winner Faces %s in the ALCS"}}},
++    {"final.faces","Winner Faces %s in the Final",{{0x2187de3,"Winner Faces %s in the World Series"}}},
++    /* After a game. The team names are countries here, so no "the". */
++    {"game.result","%s beat %s %d-%d.",{{0x21229f8,"The %s have defeated the %s %d-%d."},{0x21a07cd,"The %s have defeated the %s %d-%d."}}},
++    /* Below "world champions" the game counts the club's titles. Those are not ours: %.0s prints nothing. */
++    {"title.name","%.0sInternational Classic",{{0x2162cff,"%s World Series Championship"}}},
++    /* Stats panels, awards and lists. The same words also name the mode in save files: those stay. */
++    {"stats.head","TOURNAMENT",{{0x2188c2e,"POSTSEASON"},{0x210b6e7,"POSTSEASON^e^"},{0x21217a0,"POSTSEASON^e^"},{0x212f64f,"POSTSEASON^e^"}}},
++    {"stats.name","Tournament",{{0x215a9f6,"Postseason"},{0x2185aaa,"Postseason"},{0x210b6f5,"Postseason^e^"},{0x2121816,"Postseason^e^"}}},
++    {"stats.this","This Tournament",{{0x216b0f8,"This Postseason"}}},
++    {"stats.year","%d Tournament",{{0x215b220,"%d Postseason"}}},
++    {"stats.count","Tournaments",{{0x2184e85,"Postseasons"}}},
++    {"stats.compare","TOURNAMENT COMPARISON",{{0x21852a8,"POSTSEASON COMPARISON"}}},
++    {"stats.totals","TOURNAMENT TOTALS:",{{0x210b54f,"POSTSEASON^e^ TOTALS:"}}},
++    {"stats.title","%s TOURNAMENT",{{0x2184503,"%s POSTSEASON^e^"}}},
++    {"stats.average","%s: %s AVG in Tournament",{{0x215ffe3,"%s: %s AVG in Postseason"}}},
++    {"stats.homers","%s: %d HR in Tournament",{{0x215fffc,"%s: %d HR in Postseason"}}},
++    {"stats.short","CUP: ",{{0x215b16a,"POST: "}}},
++    /* The heading of a day's games. The game puts "MLB" or a team's code in front: %.0s leaves it out. */
++    {"games.head","%.0sGames %d/%d",{{0x211b367,"%s Games - %d/%d"}}},
++    {"news.update","Tournament Update",{{0x20f821e,"Postseason^e^ Update"}}},
++    {"final.mvp","%s Final MVP",{{0x215b3d8,"%s World Series MVP"}}},
++    {"final.mvps","%dx Final MVP (%s)",{{0x215b3ec,"%dx World Series MVP (%s)"}}},
++};
++/* The same for the menus, in FRONTEND.LANG_EN: place in the file, the game's text, ours. Every text has its own address,
++ * so a shorter one just ends earlier. */
++static const struct { uint32_t at; const char *stock, *ours; } cup_menu[]={
++    /* The tile in the mode menu. */
++    {0xd66ad,"Build a Postseason^e^ bracket. Compete to win the World Series with friends or solo.",
++        "Twelve countries, one cup. Build your own bracket and play for the title."},
++    {0xc80cf,"Postseason","Tournament"},
++    {0xc2ecf,"Postseason^e^","Tournament"},
++    {0xd29bb,"POSTSEASON^e^","TOURNAMENT"},
++    {0xc12ff,"^t15^POSTSEASON","^t15^TOURNAMENT"},
++    {0xde8a7,"Next Phase: ^c44^^f7^Start of Offseason","Next Phase: ^c44^^f7^End of Tournament"},
++    {0xd6f75,"Start of Offseason","End of Tournament"},
++    {0xe416f,"Next Phase: ^c44^^f7^Postseason^e^ in ^d0^","Next Phase: ^c44^^f7^Tournament in ^d0^"},
++    {0xe66c7,"Postseason^e^ in ^d0^","Tournament in ^d0^"},
++    {0xdd7b2,"World Series Champions","Champions"},
++    {0xd6482,"World Series^r^ Champions","Champions"},
++    {0xdb4e3,"Advance To Postseason","Advance To Tournament"},
++    {0xc325d,"Sim To Postseason^e^","Sim To Tournament"},
++    {0xd4903,"Sim To Postseason^e^?","Sim To Tournament?"},
++    {0xdc4d3,"Postseason^e^ Games/Round","Tournament Games/Round"},
++    {0xdfcdd,"Postseason^e^ Teams","Tournament Teams"},
++    {0xc7c9a,"Postseason Appearances","Tournament Appearances"},
++    {0xdaa40,"Postseason^e^ Appearances","Tournament Appearances"},
++    {0xbe975,"World Series MVP","MVP of the Final"},
++    {0xc2a99,"World Series Titles","Tournament Titles"},
++    {0xc73c7,"World Series^e^ Titles","Tournament Titles"},
++    {0xd0ca3,"Are you sure you'd like to advance to the offseason? All Postseason^e^ stats will be cleared.","Are you sure you'd like to end the tournament? All its stats will be cleared."},
++};
++/* A day without a game: instead of "No Games Today" a signpost. It's longer, so it takes the place of a help text
++ * for Franchise, which can't be opened here, and the one address of the old text points to it. The game draws
++ * ^b0^, ^b1^ and ^b5^ (next team) as the buttons of the controller in use. */
++enum { SIGN_POINTER=0xf7e8, SIGN_OLD=0xd9c66, SIGN_AT=0xbf0fb, SIGN_ROOM=233 };
++static const char sign_stock[]="The Major League roster ";
++static const char sign_text[]="No game for this team on this day.^n^Press ^b1^ to go back. Wrong team? Press ^b5^.^n^Then press ^b0^ on a day that shows a time.";
++enum { CUP_MENU=sizeof(cup_menu)/sizeof(*cup_menu) };
++enum { CUP_TEXTS=sizeof(cup_texts)/sizeof(*cup_texts), CUP_TEXT_MAX=48 };
++static char cup_text_own[CUP_TEXTS][CUP_TEXT_MAX]; /* a pack's wording; empty: ours */
++
++static size_t cup_text_room(const CupText *t) {
++    size_t room=CUP_TEXT_MAX-1;
++    for (int i=0;i<4 && t->uses[i].at;++i) { const size_t n=strlen(t->uses[i].stock); if (n<room) room=n; }
++    return room;
++}
++/* The next % field. The game prints with these strings, so a foreign one would read wrong arguments. */
++static size_t cup_text_field(const char **p, const char **at) {
++    while (**p && **p!='%') ++*p;
++    *at=*p;
++    if (!**p) return 0;
++    const char *q=*p+1;
++    while (*q && strchr("0123456789.-+ #lhz",*q)) ++q;
++    if (*q) ++q;
++    const size_t n=(size_t)(q-*p); *p=q;
++    return n;
++}
++static int cup_text_same_fields(const char *a, const char *b) {
++    for (;;) {
++        const char *x,*y; const size_t n=cup_text_field(&a,&x), m=cup_text_field(&b,&y);
++        if (n!=m || memcmp(x,y,n)) return 0;
++        if (!n) return 1;
++    }
++}
++/* Reads a pack's wording. A line with a mistake is reported with its number and ours stays. Returns the lines used. */
++static int cup_text_read(const char *text) {
++    int used=0, number=0;
++    memset(cup_text_own,0,sizeof(cup_text_own));
++    while (*text) {
++        char line[160]; const size_t full=strcspn(text,"\n"); size_t n=full; const char *why=NULL;
++        ++number;
++        if (n>=sizeof(line)) { why="the line is too long"; n=sizeof(line)-1; }
++        memcpy(line,text,n); line[n]=0; text+=full+(text[full]=='\n');
++        while (n && (line[n-1]=='\r' || line[n-1]==' ' || line[n-1]=='\t')) line[--n]=0;
++        char *id=line+strspn(line," \t");
++        if (!*id || *id=='#') continue;
++        char *value=strchr(id,'='); int slot=-1;
++        if (!why && !value) why="there is no =";
++        if (!why) {
++            char *end=value; *value++=0;
++            while (end>id && (end[-1]==' ' || end[-1]=='\t')) *--end=0;
++            value+=strspn(value," \t");
++            for (int i=0;i<CUP_TEXTS;++i) if (!strcmp(id,cup_texts[i].id)) slot=i;
++            if (slot<0) why="this name is unknown";
++            else if (!*value) why="the text is empty";
++            else if (strlen(value)>cup_text_room(&cup_texts[slot])) why="the text is too long";
++            else if (!cup_text_same_fields(value,cup_texts[slot].ours)) why="the % fields must stay as they are";
++            else for (const char *c=value;*c;++c) if (*c<32 || *c>126) why="only plain letters without accents work";
++        }
++        if (why) { printf("Edition: FRONTEND/EDITION/TEXT.TXT line %d is not used, %s\n",number,why); continue; }
++        strcpy(cup_text_own[slot],value); ++used;
++    }
++    return used;
++}
++#endif
+diff --git a/src/runtime_file.c b/src/runtime_file.c
+index c1cceb7..533ad8e 100644
+--- a/src/runtime_file.c
++++ b/src/runtime_file.c
+@@ -777,6 +777,37 @@ static int edition_clip(const char *guest,const char *relative,char *neutral,siz
+     return 0;
+ }
+ 
++/* The knockout tournament runs in the game's Postseason mode, whose short films show the rounds of
++ * another league (PRESLOGOFLY_ALDS.BK2, JT_WINNER_ALCS.BK2). The game's own neutral film of the same
++ * kind stands in. The scoreboard films differ in length (JT 120 pictures instead of 240, LR 540 instead of
++ * 180), all others match. The two films with the other league's name and trophy have no version of their own:
++ * the neutral logo film stands in, 181 pictures at 30 a second, with a sound track. */
++static int edition_round_clip(const char *guest,const char *relative,char *neutral,size_t size) {
++    static const char *const kinds[]={"PRESFLIPPY","PRESLOGOFLY","TRANSREPLAYOFF","TRANSREPLAYON","BG","JT","LR"};
++    static const char *const rounds[]={"ALWC","NLWC","ALDS","NLDS","ALCS","NLCS","WS","WORLDSERIES","POSTSEASON"};
++    const char *name=strrchr(relative,'/');
++    if (!runtime_edition_tournament || !name ||
++        (strncasecmp(relative,"CROSS/MOVIES/",13) && strncasecmp(relative,"PS4/STADIUMS/COMMON/MOVIES/",27))) return 0;
++    ++name;
++    if ((!strcasecmp(name,"PRESPOSTSEASONOUTRO.BK2") || !strcasecmp(name,"PRESWSTROPHY.BK2")) &&
++        !strncasecmp(relative,"CROSS/MOVIES/PRESENTATION/",26) && name==relative+26) {
++        const size_t head=strlen(guest)-strlen(name);
++        return (size_t)snprintf(neutral,size,"%.*sTHEME1/PRESLOGOFLY_MLBTHESHOW.BK2",(int)head,guest)<size;
++    }
++    const char *bar=strchr(name,'_'), *dot=strrchr(name,'.');
++    if (!bar || !dot || dot<bar || strcasecmp(dot,".BK2")) return 0;
++    const size_t kind=(size_t)(bar-name); unsigned known=0;
++    for (unsigned i=0;i<sizeof(kinds)/sizeof(*kinds);++i) known|=strlen(kinds[i])==kind && !strncasecmp(name,kinds[i],kind);
++    const char *round=bar+1;
++    if (!strncasecmp(round,"WINNER_",7)) round+=7;
++    for (unsigned i=0;known && i<sizeof(rounds)/sizeof(*rounds);++i)
++        if (strlen(rounds[i])==(size_t)(dot-round) && !strncasecmp(round,rounds[i],(size_t)(dot-round))) {
++            const size_t head=strlen(guest)-strlen(bar+1);
++            return (size_t)snprintf(neutral,size,"%.*sMLBTHESHOW%s",(int)head,guest,dot)<size;
++        }
++    return 0;
++}
++
+ /* Highest priority ancestor supplies the backing subtree. A more recent
+  * descendant can create a virtual directory over a missing path or file. */
+ static int lookup_read_path(const char *guest,char *out,size_t size,ModView *view,int virtual_dirs) {
+@@ -792,8 +823,9 @@ static int lookup_read_path(const char *guest,char *out,size_t size,ModView *vie
+             return 0;
+         }
+         char neutral[1024], stock[1024]; HostStat s;
+-        if (edition_clip(guest,view->relative,neutral,sizeof(neutral))) {
+-            /* A pack's own animation for this team comes first, then the neutral one. */
++        if (edition_clip(guest,view->relative,neutral,sizeof(neutral)) ||
++            edition_round_clip(guest,view->relative,neutral,sizeof(neutral))) {
++            /* A pack's own animation for this team or round comes first, then the neutral one. */
+             if (!lookup_mods(guest,out,size,view,virtual_dirs) && !host_stat(out,&s) &&
+                 (translate(guest,stock,sizeof(stock)) || strcmp(out,stock))) return 0;
+             if (!lookup_mods(neutral,out,size,view,virtual_dirs) && !host_stat(out,&s)) {
+diff --git a/tests/test_edition.c b/tests/test_edition.c
+index 9af4f02..5528bd7 100644
+--- a/tests/test_edition.c
++++ b/tests/test_edition.c
+@@ -90,6 +90,22 @@ static const struct { unsigned at; const char *bytes; size_t len; } sites[]={
+     SITE(0x20cbba0,"\x46\0\x03\0\x49\0\x09\0\x52\0\x09\0\x5b\0\x05\0"),
+     SITE(0x20cbbb0,"\x60\0\x06\0\x66\0\x02\0\x68\0\x05\0\x6d\0\x0a\0")
+ };
++/* The game's own bytes at the places the tournament changes, only checked while it is on. */
++static const struct { unsigned at; const char *bytes; size_t len; } cup_sites[]={
++    SITE(0xc06b65,"\x48\x98\x48\x69\xd8\x89\x88\x88\x88\x48\xc1\xeb\x20\x01\xc3\x89\xd9\xc1\xe9\x1f\xc1\xfb"
++                  "\x04\x01\xcb\x89\xd9\xc1\xe1\x05\x01\xdb\x29\xcb\x01\xc3"),
++    SITE(0xc06ba9,"\x75\xb5"), SITE(0xc06cc0,"\x41\xbe\x1d\0\0\0"), SITE(0xc06cd4,"\x41\x83\xfc\x1e"),
++    SITE(0xc06d11,"\x75\xbd"),
++    SITE(0x760bb0,"\x55\x48\x89\xe5\x41\x57\x41\x56\x53\x48\x81\xec\x18\x02\0\0\x4c\x8b\x35\x51\x9c\x38"),
++    SITE(0x19e5ddf,"\x83\xff\x52\x77\xf0"),
++    SITE(0x1f07b80,"\x55\x48\x89\xe5"), SITE(0x76c3ec,"\x45\x31\xe4\x44\x89"),
++    SITE(0x7b0ca0,"\x55\x48\x89\xe5"), SITE(0x1a581e0,"\x55\x48\x89\xe5"),
++    SITE(0xf7b265,"\xb9\x02\x00\x00\x00\x41\x80\xff\x04\x73\x05\xc6\x03\x01\xeb\x1c"),
++    SITE(0x19566ff,"\x48\x8b\x03\x48\x89\xdf\xff\x90\xc8\x04\0\0")
++};
++int64_t runtime_file_open(const char *path,int flags,int mode) { (void)path; (void)flags; (void)mode; return -2; }
++int64_t runtime_file_read(int fd,void *buffer,uint64_t size) { (void)fd; (void)buffer; (void)size; return -1; }
++int64_t runtime_file_close(int fd) { (void)fd; return 0; }
+ static void setting(const char *key,const char *value) {
+ #ifdef _WIN32
+     assert(!_putenv_s(key,value));
+@@ -112,6 +128,208 @@ static Guest target(unsigned at) {
+     memcpy(&rel,image+at+1,4);
+     return (Guest)(image+at+5+rel);
+ }
++static void check_ui(void);
++static void check_skip(void);
++static void check_panel(void);
++#include "../src/runtime_edition_text.h"
++/* Every text fits, keeps its % fields and names no league; a pack's wording is checked the same way. */
++static void check_texts(void) {
++    for (int i=0;i<CUP_TEXTS;++i) {
++        assert(strlen(cup_texts[i].ours)<=cup_text_room(&cup_texts[i]) && cup_texts[i].uses[0].at);
++        for (int k=0;k<4 && cup_texts[i].uses[k].at;++k) assert(cup_text_same_fields(cup_texts[i].ours,cup_texts[i].uses[k].stock) ||
++                                                                                  !strcmp(cup_texts[i].id,"title.name") || !strcmp(cup_texts[i].id,"games.head"));
++        for (int j=0;j<i;++j) assert(strcmp(cup_texts[i].id,cup_texts[j].id));
++        static const char *const never[]={"World Series","WORLD SERIES","Wild Card","WILD CARD","LDS","LCS","LEAGUE"};
++        for (size_t j=0;j<sizeof(never)/sizeof(*never);++j) assert(!strstr(cup_texts[i].ours,never[j]));
++    }
++    assert(cup_text_read("# mine\r\n\r\nfinal.name = Gran Final\r\nquarter.game=%d R2 (GAME %s)\n  semi.goal\t=\tLast 4  ")==3);
++    int found=0;
++    for (int i=0;i<CUP_TEXTS;++i) {
++        if (!strcmp(cup_texts[i].id,"final.name")) assert(!strcmp(cup_text_own[i],"Gran Final")), ++found;
++        else if (!strcmp(cup_texts[i].id,"quarter.game")) assert(!strcmp(cup_text_own[i],"%d R2 (GAME %s)")), ++found;
++        else if (!strcmp(cup_texts[i].id,"semi.goal")) assert(!strcmp(cup_text_own[i],"Last 4")), ++found;
++        else assert(!*cup_text_own[i]);
++    }
++    assert(found==3);
++    static const char *const wrong[]={"final.nam = X","final.name X","final.name =","final.name = A name that is too long",
++        "final.name = %s","quarter.game = %s QF (GAME %d)","quarter.game = %d QF","quarter.game = %d QF (GAME %n)",
++        "quarter.game = %d QF %s %s","final.name = F\xc3\xafnal","final.name = F\tinal","final.name = 100%"};
++    for (size_t i=0;i<sizeof(wrong)/sizeof(*wrong);++i) {
++        assert(!cup_text_read(wrong[i]));
++        for (int k=0;k<CUP_TEXTS;++k) assert(!*cup_text_own[k]);
++    }
++    char longer[420]; memset(longer,'x',sizeof(longer)); memcpy(longer,"final.name = ",13); strcpy(longer+390,"\nsemi.short=S4");
++    assert(cup_text_read(longer)==1); /* the long line is skipped whole, the next one counts */
++    cup_text_read("");
++}
++static void check_tournament(const unsigned char *stock) {
++    check_texts();
++    static const unsigned char list[12]={1,3,2,0,5,7,6,4,9,14,10,11};
++    unsigned char teams[12]; char why[128];
++    assert(runtime_edition_read_tournament("# seeds\n1 3 2 0 5 7 # first half\r\n6,4,9,14,10,11",teams,why,sizeof(why)) &&
++           !memcmp(teams,list,12));
++    static const char *const wrong[]={"","1 2 3","1 3 2 0 5 7 6 4 9 14 10 10","1 3 2 0 5 7 6 4 9 14 10 16",
++                                      "1 3 2 0 5 7 6 4 9 14 10 11 12","1 3 2 0 5 7 6 4 9 14 10 x","1 3 2 0 5 7 6 4 9 14 10 -1"};
++    for (size_t i=0;i<sizeof(wrong)/sizeof(*wrong);++i)
++        assert(!runtime_edition_read_tournament(wrong[i],teams,why,sizeof(why)) && *why);
++    /* A pack's list counts. No list or a wrong one: ours, complete, and only the wrong one is a mistake. */
++    assert(runtime_edition_choose_tournament("0 1 2 3 4 5 6 7 8 9 10 11",teams,why,sizeof(why)) && teams[0]==0 && teams[11]==11);
++    memset(teams,99,12); assert(runtime_edition_choose_tournament("",teams,why,sizeof(why)) && !memcmp(teams,list,12));
++    for (size_t i=1;i<sizeof(wrong)/sizeof(*wrong);++i) {
++        memset(teams,99,12); assert(!runtime_edition_choose_tournament(wrong[i],teams,why,sizeof(why)) && !memcmp(teams,list,12));
++    }
++    memcpy(image,stock,IMAGE_BYTES);
++    for (size_t i=0;i<sizeof(cup_sites)/sizeof(*cup_sites);++i)
++        memcpy(image+cup_sites[i].at,cup_sites[i].bytes,cup_sites[i].len);
++    for (int i=0;i<CUP_TEXTS;++i)
++        for (int k=0;k<4 && cup_texts[i].uses[k].at;++k) strcpy((char *)image+cup_texts[i].uses[k].at,cup_texts[i].uses[k].stock);
++    /* The start of the shared settings writer with its jump table (every case the common tail),
++     * and a stand-in for the function that fills the bracket: it returns its first argument. */
++    static const unsigned char writer[]={0x48,0x8b,0x05,0x81,0xd2,0xa7,0x01,0x48,0x85,0xc0,0x74,0x18,0x8d,0x4f,0xe5,0x83,0xf9,
++        0x47,0x77,0x1b,0x48,0x8d,0x15,0xe5,0x73,0x89,0x00,0x48,0x63,0x0c,0x8a,0x48,0x01,0xd1,0xff,0xe1,0xc3};
++    memcpy(image+0x19e5db0,writer,sizeof(writer));
++    for (int i=0;i<0x48;++i) { const int32_t to=0x19e5ddf-0x227d1b0; memcpy(image+0x227d1b0+4*i,&to,4); }
++    static const unsigned char tail[]={0x89,0xf9,0x40,0x88,0x74,0x08,0x3e,0xc3}, first[]={0x48,0x89,0xf8,0xc3};
++    memcpy(image+0x19e5ddf+5,tail,sizeof(tail)); memcpy(image+0x760de0,first,sizeof(first));
++    unsigned char *before=malloc(IMAGE_BYTES); assert(before); memcpy(before,image,IMAGE_BYTES);
++    /* Off: nothing of it changes, and nothing of it is looked at. */
++    image[0xc06cc0]^=1; assert(apply(hash)==16 && menu[0x5435fa]==0 && !memcmp(image+0x760bb0,before+0x760bb0,22));
++    assert(!memcmp(image+0x1956580,before+0x1956580,0x1000)); /* the sequence after a game */
++    memcpy(image,before,IMAGE_BYTES);
++    runtime_edition_tournament=list;
++    #define FRESH() (memcpy(image,before,IMAGE_BYTES), memcpy(menu,original,EDITION_FRONTEND_SIZE), memcpy(language,saved_language,sizeof(language)), \
++        memcpy(help,saved_help,sizeof(help)), memcpy(loading,saved_loading,sizeof(loading)), memcpy(pres1,original1,sizeof(pres1)), memcpy(pres2,original2,sizeof(pres2)))
++    for (size_t i=0;i<sizeof(cup_sites)/sizeof(*cup_sites);++i)
++        for (size_t j=0;j<cup_sites[i].len;++j) {
++            FRESH(); image[cup_sites[i].at+j]^=1; assert(apply(hash)==-1); image[cup_sites[i].at+j]^=1;
++            assert(!memcmp(image,before,IMAGE_BYTES)); check_ui();
++        }
++    for (int i=0;i<CUP_TEXTS;++i)
++        for (int k=0;k<4 && cup_texts[i].uses[k].at;++k) {
++            FRESH(); image[cup_texts[i].uses[k].at]^=1; assert(apply(hash)==-1); image[cup_texts[i].uses[k].at]^=1;
++            assert(!memcmp(image,before,IMAGE_BYTES)); check_ui();
++        }
++    for (int i=0;i<CUP_MENU;++i) {
++        FRESH(); language[cup_menu[i].at]^=1; assert(apply(hash)==-1); language[cup_menu[i].at]^=1;
++        assert(!memcmp(image,before,IMAGE_BYTES)); check_ui();
++    }
++    FRESH(); assert(apply(hash)==16);
++    for (int i=0;i<CUP_MENU;++i) {
++        const char *now=(const char *)language+cup_menu[i].at; const size_t room=strlen(cup_menu[i].stock);
++        assert(!strcmp(now,cup_menu[i].ours) && strlen(now)<=room);
++        for (size_t j=strlen(now);j<=room;++j) assert(!now[j]);
++    }
++    /* A day without a game shows the signpost, and only its own place has changed. */
++    uint64_t shown; memcpy(&shown,language+SIGN_POINTER,8);
++    assert(shown==SIGN_AT && !strcmp((const char *)language+SIGN_AT,sign_text) && sizeof(sign_text)<=SIGN_ROOM+1);
++    assert(!memcmp(language+SIGN_AT+SIGN_ROOM,saved_language+SIGN_AT+SIGN_ROOM,64) && language[SIGN_AT-1]==saved_language[SIGN_AT-1]);
++    for (int k=0;k<8;++k) {
++        FRESH(); language[SIGN_POINTER+k]^=1; assert(apply(hash)==-1); language[SIGN_POINTER+k]^=1; check_ui();
++    }
++    FRESH(); assert(apply(hash)==16);
++    /* Each text is the new one, and nothing of the old one is left behind it. */
++    for (int i=0;i<CUP_TEXTS;++i)
++        for (int k=0;k<4 && cup_texts[i].uses[k].at;++k) {
++            const char *now=(const char *)image+cup_texts[i].uses[k].at; const size_t room=strlen(cup_texts[i].uses[k].stock);
++            assert(!strcmp(now,cup_texts[i].ours));
++            for (size_t j=strlen(now);j<=room;++j) assert(!now[j]);
++        }
++    /* Only the Postseason tile is back. */
++    for (size_t i=0;i<sizeof(counts)/sizeof(*counts);++i) assert(menu[counts[i]]==(counts[i]==0x5435fa ? original[counts[i]] : 0));
++    /* The bracket gets our twelve in this order, wherever the game asked for its own. */
++    const int32_t *got=((const int32_t *(__attribute__((sysv_abi)) *)(void))(void *)(image+0x760bb0))();
++    for (int i=0;i<12;++i) assert(got[i]==list[i]);
++    /* The fantasy draft stays off; every other setting is written as before. */
++    static unsigned char settings[256]; unsigned char *at=settings; memcpy(image+0x3463038,&at,8);
++    void (__attribute__((sysv_abi)) *write)(int,int)=(void (__attribute__((sysv_abi)) *)(int,int))(void *)(image+0x19e5db0);
++    for (int id=0x1f;id<=0x52;++id) { settings[id+0x3e]=0x55; write(id,1); assert(settings[id+0x3e]==(id==0x22 ? 0 : 1)); }
++    settings[0x53+0x3e]=0x55; write(0x53,1); assert(settings[0x53+0x3e]==0x55);
++    /* Randomize: any number becomes one of the 16. */
++    assert(!memcmp(image+0xc06b65,"\x83\xe0\x0f\x89\xc3\x90",6) && !memcmp(image+0xc06ba9,"\x90\x90",2) &&
++           !memcmp(image+0xc06cc0,"\x41\xbe\x0f\0\0\0",6) && !memcmp(image+0xc06cd4,"\x41\x83\xfc\x10",4) && !memcmp(image+0xc06d11,"\x90\x90",2));
++    for (int i=5;i<36;++i) assert(image[0xc06b65+i]==0x90);
++    /* A won series leaves the winner's players alone. */
++    assert(((Guest)(void *)(image+0x1f07b80))(1,2,3)==0);
++    /* Neither does a long injury. */
++    assert(((Guest)(void *)(image+0x7b0ca0))(1,2,3)==0);
++    /* No injuries at all. */
++    assert(((Guest)(void *)(image+0x1a581e0))(1,2,3)==0);
++    /* The automatic roster fix goes straight to the line-ups. */
++    assert(image[0x76c3ec]==0xe9 && (void *)target(0x76c3ec)==(void *)(image+0x76cfd9));
++    check_skip();
++    check_panel();
++    /* Without the tournament the menus keep the game's words. */
++    runtime_edition_tournament=NULL; FRESH(); assert(apply(hash)==16);
++    for (int i=0;i<CUP_MENU;++i) assert(!strcmp((const char *)language+cup_menu[i].at,cup_menu[i].stock));
++    FRESH(); memcpy(image,stock,IMAGE_BYTES); free(before);
++    puts("Edition: tournament list, 12 teams in any place, no fantasy draft, only its own tile, refusal PASS");
++}
++/* A stand-in for the presentation after a game. The game's functions it calls only note that they were called. */
++static void check_panel(void) {
++    /* The part of the function from the round to the kind of panel, run for every round: 7 or 8 = tournament. */
++    unsigned char *f=image+0xf7b256; static unsigned char season; static int kind;
++    static const unsigned char entry[]={0x53,0x41,0x54,0x41,0x56,0x41,0x57,0x48,0x89,0xfb,0x49,0x89,0xf6,0x41,0x89,0xd4,0xe9};
++    static const unsigned char leave[]={0x41,0x5f,0x41,0x5e,0x41,0x5c,0x5b,0xc3};
++    static const unsigned char rest[]={0x41,0x80,0xe4,0xfc,0xb9,8,0,0,0,0x41,0x80,0xfc,4,0x75,0x0d,0xb9,7,0,0,0,0x85,0xc0,0x0f,0x84,0xc8,1,0,0,
++        0x41,0x89,0x0e,0xeb,0x86};
++    unsigned char *start=image+0xf7b000; memcpy(start,entry,sizeof(entry)); const int32_t to=(int32_t)(f+4+4-(start+sizeof(entry)+4)); memcpy(start+sizeof(entry),&to,4);
++    memcpy(f+4,(const unsigned char[]){0x90,0x90,0x90,0x90,0x44,0x0f,0xb6,0xfa,0x31,0xc0,0x90},11); /* r15 = round, eax = 0 */
++    memcpy(image+0xf7b275,rest,sizeof(rest)); memcpy(image+0xf7b21c,leave,sizeof(leave));
++    void (__attribute__((sysv_abi)) *run)(void *,int *,int)=(void (__attribute__((sysv_abi)) *)(void *,int *,int))(void *)start;
++    for (int round=0;round<16;++round) { season=0; kind=-1; run(&season,&kind,round); assert(!season && kind==(round<8 ? 7 : 8)); }
++    puts("Edition: a batter's panel shows the tournament's numbers in every round PASS");
++}
++static void check_skip(void) {
++    static unsigned char p[0x800], scene[8]; static uint64_t table[0x100]; static uint32_t sequence;
++    unsigned char *f=image+0x1956580; /* room of the function around it: entry and two stand-ins */
++    static const unsigned char entry[]={0x53,0x48,0x89,0xfb,0xe9}; /* push rbx; mov rbx,rdi; jmp to the place */
++    static const unsigned char promote[]={0x8b,0x87,0xb0,2,0,0,0x89,0x87,0xe8,0,0,0,0xff,0x87,0,7,0,0,0xc3};
++    static const unsigned char second[]={0xff,0x87,4,7,0,0,0xc3};
++    static const unsigned char clear[]={0x89,0xb7,0x08,7,0,0,0x89,0x97,0x0c,7,0,0,0x48,0xc7,0x87,0xf8,0,0,0,0,0,0,0,
++        0xc7,0x87,0x04,1,0,0,0,0,0,0,0xc3};
++    static const unsigned char on[]={0xb8,1,0,0,0,0x5b,0xc3}, own[]={0xb8,2,0,0,0,0x5b,0xc3};
++    memcpy(f,entry,sizeof(entry)); const int32_t to=0x19566ff-(0x1956580+9); memcpy(f+5,&to,4);
++    memcpy(f+16,promote,sizeof(promote)); memcpy(f+48,second,sizeof(second));
++    memcpy(image+0x19574d0,clear,sizeof(clear)); memcpy(image+0x19568f4,on,sizeof(on)); memcpy(image+0x1956705,own,sizeof(own));
++    table[0x4c0/8]=(uint64_t)(uintptr_t)(f+16); table[0x4f0/8]=(uint64_t)(uintptr_t)(f+48);
++    int (__attribute__((sysv_abi)) *run)(void *)=(int (__attribute__((sysv_abi)) *)(void *))(void *)f;
++    static const uint32_t cup[]={0x21c50,0x214d8,0x21965,0x21c4e,0x21c54,0x21c5a,0x21c6f,0x21c90,0xc665a,0xc665b,0xc665c,0xc665d,0xc665e,0x221b4,0xe1b5c};
++    enum { ALL=sizeof(cup)/sizeof(*cup) };
++    for (int i=0;i<ALL+7;++i) {
++        /* After the 15 good ones, one thing differs each time: then the game goes its own way and nothing is touched. */
++        const int odd=i-ALL; uint32_t state=7, step=7, next=10, *q=(uint32_t *)p; void *what=scene;
++        sequence=i<ALL ? cup[i] : 0x21c6f; scene[0]=1;
++        if (odd==0) state=0;
++        if (odd==1) state=5;
++        if (odd==2) what=NULL;
++        if (odd==3) scene[0]=12;
++        if (odd==4) next=step;
++        if (odd==5) sequence=0x22aed;
++        if (odd==6) sequence=0;
++        memset(p,0,sizeof(p)); const void *t=table, *g=&sequence;
++        memcpy(p,&t,8); memcpy(p+0x18,&g,8); memcpy(p+0xf8,&what,8);
++        q[0x24/4]=4; q[0xe8/4]=step; q[0x2b0/4]=next; q[0x100/4]=9; q[0x104/4]=state;
++        static unsigned char saved[sizeof(p)]; memcpy(saved,p,sizeof(p));
++        const int way=run(p);
++        if (odd>=0) { assert(way==2 && !memcmp(p,saved,sizeof(p)) && runtime_edition_left_out==ALL); continue; }
++        assert(runtime_edition_left_out==(unsigned)i+1);
++        assert(way==1 && q[0x24/4]==3 && q[0xe8/4]==10 && q[0x700/4]==1 && q[0x704/4]==1);
++        assert(q[0x708/4]==9 && q[0x70c/4]==UINT32_MAX && !q[0xf8/4] && !q[0xfc/4] && !q[0x104/4]);
++    }
++    /* Every other sequence number there is, with a scene that didn't start: always the game's own way. */
++    unsigned others=0; scene[0]=1;
++    for (uint32_t id=0;id<0x100000;++id) {
++        int ours=0; for (int i=0;i<ALL;++i) ours|=cup[i]==id;
++        if (ours) continue;
++        uint32_t *q=(uint32_t *)p; sequence=id; const void *t=table, *g=&sequence, *what=scene;
++        memcpy(p,&t,8); memcpy(p+0x18,&g,8); memcpy(p+0xf8,&what,8);
++        q[0x24/4]=4; q[0xe8/4]=7; q[0x2b0/4]=10; q[0x100/4]=9; q[0x104/4]=7;
++        assert(run(p)==2 && q[0x24/4]==4 && q[0xe8/4]==7 && q[0x104/4]==7); ++others;
++    }
++    assert(others==0x100000-ALL && runtime_edition_left_out==ALL);
++    printf("Edition: %u other sequences keep the game's own way\n",others);
++    puts("Edition: a scene that doesn't start is left out, only in the 15 sequences with the cup PASS");
++}
+ static void exercise(int n) {
+     assert(apply(hash)==n);
+     assert(!memcmp(image+0x4f7b24,"\x90\x90\x90\x90\x90",5));
+@@ -341,6 +559,9 @@ int main(int argc,char **argv) {
+             if (pointers[i].file!=UI_FRONTEND)
+                 memcpy(ui[pointers[i].file].data+pointers[i].offset,&pointers[i].before,8);
+         memcpy(language+0xbf3f1,"CHALLENGE OF THE WEEK",22);
++        for (int i=0;i<CUP_MENU;++i) strcpy((char *)language+cup_menu[i].at,cup_menu[i].stock);
++        const uint64_t old=SIGN_OLD; memcpy(language+SIGN_POINTER,&old,8); strcpy((char *)language+SIGN_OLD,"No Games Today");
++        memset(language+SIGN_AT,'x',SIGN_ROOM); memcpy(language+SIGN_AT,sign_stock,sizeof(sign_stock)-1);
+     }
+     memcpy(saved_language,language,sizeof(language));
+     memcpy(saved_help,help,sizeof(help));
+@@ -424,6 +645,7 @@ int main(int argc,char **argv) {
+     setting("BB_EDITION_TEAMS",""); exercise(16);
+     memcpy(image,stock,IMAGE_BYTES);
+     setting("BB_EDITION_TEAMS","3"); exercise(16);
++    check_tournament(stock);
+     free(original); free(menu); free(stock);
+     printf("Edition: 30 image sites, 32 menu events, 32 presentation sites, refusal, defaults and guest thunks passed (%s)\n",argc>1?"1.00":"synthetic");
+     return 0;
+diff --git a/tests/test_file_mods.c b/tests/test_file_mods.c
+index dd65202..babc1c7 100644
+--- a/tests/test_file_mods.c
++++ b/tests/test_file_mods.c
+@@ -2,6 +2,7 @@
+ #include "../src/runtime_file.c"
+ #include <assert.h>
+ const EditionAsset *runtime_edition_ui;
++const unsigned char *runtime_edition_tournament;
+ static int32_t guest_errno;
+ int32_t *runtime_errno(void) { return &guest_errno; }
+ int32_t runtime_guest_errno(int e) { return e; }
+@@ -760,6 +761,46 @@ int main(int argc,char **argv) {
+     expect_file("/app0/CROSS/MOVIES/T/WIPE_BAL.BK2","orioles");
+     manifest("BBMODS1\nF\tCROSS/MOVIES/T/WIPE_CUB.BK2\tClips/gone.bk2\n");
+     expect_file("/app0/CROSS/MOVIES/T/WIPE_CUB.BK2","neutral");
++    /* Films of another league's rounds: neutral ones, but only in the tournament. */
++    assert(!mkdir("game/PS4/STADIUMS",0755) || errno==EEXIST);
++    assert(!mkdir("game/PS4/STADIUMS/COMMON",0755) || errno==EEXIST);
++    assert(!mkdir("game/PS4/STADIUMS/COMMON/MOVIES",0755) || errno==EEXIST);
++    write_file("game/CROSS/MOVIES/T/PRESLOGOFLY_MLBTHESHOW.BK2","neutral fly");
++    write_file("game/CROSS/MOVIES/T/PRESLOGOFLY_ALDS.BK2","alds");
++    write_file("game/CROSS/MOVIES/T/PRESLOGOFLY_GOTW.BK2","game of the week");
++    write_file("game/CROSS/MOVIES/T/TRANSREPLAYON_WS.BK2","no neutral one here");
++    write_file("game/CROSS/MOVIES/T/WIPE_ALDS.BK2","another kind");
++    write_file("game/CROSS/MOVIES/T/PRESWSTROPHY.BK2","trophy");
++    write_file("game/PS4/STADIUMS/COMMON/MOVIES/JT_MLBTHESHOW.BK2","neutral board");
++    write_file("game/PS4/STADIUMS/COMMON/MOVIES/JT_WINNER_ALCS.BK2","alcs winner");
++    write_file("game/PS4/STADIUMS/COMMON/MOVIES/JT_WINNER.BK2","any winner");
++    write_file("mods/Clips/round.bk2","my quarterfinal");
++    assert(!mkdir("game/CROSS/MOVIES/PRESENTATION",0755) || errno==EEXIST);
++    assert(!mkdir("game/CROSS/MOVIES/PRESENTATION/THEME1",0755) || errno==EEXIST);
++    write_file("game/CROSS/MOVIES/PRESENTATION/THEME1/PRESLOGOFLY_MLBTHESHOW.BK2","neutral logo");
++    write_file("game/CROSS/MOVIES/PRESENTATION/PRESPOSTSEASONOUTRO.BK2","another league");
++    write_file("game/CROSS/MOVIES/PRESENTATION/PRESWSTROPHY.BK2","another trophy");
++    static const unsigned char teams[12]={1,3,2,0,5,7,6,4,9,14,10,11};
++    manifest("BBMODS1\nF\tCROSS/MOVIES/T/UNRELATED.BK2\tClips/round.bk2\n");
++    for (int on=0;on<2;++on) {
++        runtime_edition_tournament=on ? teams : NULL;
++        expect_file("/app0/CROSS/MOVIES/T/PRESLOGOFLY_ALDS.BK2",on ? "neutral fly" : "alds");
++        expect_file("/app0/cross/movies/t/preslogofly_alds.bk2",on ? "neutral fly" : "alds");
++        expect_file("/app0/PS4/STADIUMS/COMMON/MOVIES/JT_WINNER_ALCS.BK2",on ? "neutral board" : "alcs winner");
++        expect_file("/app0/PS4/STADIUMS/COMMON/MOVIES/JT_WINNER.BK2","any winner");
++        expect_file("/app0/CROSS/MOVIES/T/PRESLOGOFLY_GOTW.BK2","game of the week");
++        expect_file("/app0/CROSS/MOVIES/T/TRANSREPLAYON_WS.BK2","no neutral one here");
++        expect_file("/app0/CROSS/MOVIES/T/WIPE_ALDS.BK2","another kind");
++        expect_file("/app0/CROSS/MOVIES/T/PRESWSTROPHY.BK2","trophy");
++        expect_file("/app0/CROSS/MOVIES/PRESENTATION/PRESPOSTSEASONOUTRO.BK2",on ? "neutral logo" : "another league");
++        expect_file("/app0/cross/movies/presentation/preswstrophy.bk2",on ? "neutral logo" : "another trophy");
++        expect_file("/app0/CROSS/MOVIES/T/WIPE_CUB.BK2","neutral");
++    }
++    manifest("BBMODS1\nF\tCROSS/MOVIES/T/PRESLOGOFLY_ALDS.BK2\tClips/round.bk2\n");
++    expect_file("/app0/CROSS/MOVIES/T/PRESLOGOFLY_ALDS.BK2","my quarterfinal");
++    manifest("BBMODS1\nF\tCROSS/MOVIES/PRESENTATION/PRESWSTROPHY.BK2\tClips/round.bk2\n");
++    expect_file("/app0/CROSS/MOVIES/PRESENTATION/PRESWSTROPHY.BK2","my quarterfinal");
++    runtime_edition_tournament=NULL;
+     /* A pack with its own teams: their codes count, ours don't any more. A broken table: ours again. */
+     for (int broken=0;broken<=1;++broken) {
+         static unsigned char table[0x1718+17*95];

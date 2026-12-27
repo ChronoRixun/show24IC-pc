@@ -219,6 +219,32 @@ class Roster:
                 raise ValueError(f"primary team mismatch at row {row}")
         return owners
 
+    def leave_all_stars(self):
+        """The game keeps two All-Star rosters (30, 31) of its own season. Our players took over 46 of those places,
+        so a panel called them "2024 AL All-Star". Give each place to a player of the other clubs with the same
+        position and role. Call it before the players are edited. Returns the number of places."""
+        def kind(row):
+            prof = self._players[self._prof + 299*row:self._prof + 299*(row+1)]
+            position = _get(prof, *FIELDS["position"][:3])
+            return position, _get(prof, *FIELDS["role"][:3]) if POSITIONS[position] == "P" else None
+        lists = {team: self._helper + 503*team + 4 for team in (30, 31)}
+        refs = {team: list(struct.unpack_from("<95I", self._teams, at)) for team, at in lists.items()}
+        taken, spare = {ref-1 for r in refs.values() for ref in r if ref}, {}
+        for team in range(16, 30):
+            for ref in struct.unpack_from("<95I", self._teams, self._helper + 503*team + 4):
+                if ref and ref-1 not in taken:
+                    spare.setdefault(kind(ref-1), []).append(ref)
+        count = 0
+        for team, places in refs.items():
+            for slot, ref in enumerate(places):
+                if ref and ref-1 in self._owners:
+                    if not spare.get(kind(ref-1)):
+                        raise ValueError(f"no other player for All-Star place {slot} of {team}")
+                    places[slot] = spare[kind(ref-1)].pop(0)
+                    count += 1
+            struct.pack_into("<95I", self._teams, lists[team], *places)
+        return count
+
     def _rows(self, row):
         if type(row) is not int or row not in self._owners:
             raise ValueError(f"row {row!r} is outside the 416")
@@ -356,12 +382,14 @@ class Roster:
         return choose(ordered)
 
     def set_hair(self, row, hair):
-        """Change nothing but hair, beard and brow bytes of one edition player."""
+        """Change nothing but hair, beard and brow bytes of one edition player.
+
+        The game deals out beard colors by chance, a red beard under black hair included. Ours match the hair."""
         self._rows(row)
         at = self._look + 236*row
         _, beard, colors, roughness, style = hair
         self._players[at+12:at+16] = beard
-        self._players[at+29:at+35] = colors
+        self._players[at+29:at+35] = colors[:2] + colors[4:] + colors[4:]
         self._players[at+36] = roughness
         self._players[at+38] = style
 
@@ -403,6 +431,7 @@ class Roster:
         raw[49], raw[50] = _integer("number", number, 0, 99), 1  # 1: marked as invented
         raw[51:59] = bytes(8)  # wins, losses, playoffs, titles
         raw[46:49], raw[111:197], raw[217:453] = look
+        raw[248:250] = raw[250:252]  # the beard has the color of the hair
         self._players[at:at+453] = raw
 
     def set_club(self, team, slots, lineups):
