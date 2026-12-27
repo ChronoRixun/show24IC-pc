@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: ChronoRixun <174843372+ChronoRixun@users.noreply.github.com>
+Date: Sat, 26 Dec 2026 22:13:06 -0600
+Subject: [PATCH 24/26] Keep text typed in the game out of the log
+
+---
+ src/runtime_services.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/src/runtime_services.c b/src/runtime_services.c
+index ff59c27..7dbcc6d 100644
+--- a/src/runtime_services.c
++++ b/src/runtime_services.c
+@@ -380,7 +380,8 @@ static void utf8_to_utf16(const char *in, uint16_t *out, uint32_t max) {
+ static void ime_complete(int end_status, const char *text) {
+     if (!end_status && ime.buffer && ime.max_length) utf8_to_utf16(text,ime.buffer,ime.max_length);
+     ime.end_status=end_status; ime.finished=1; ime.running=0;
+-    printf("Runtime: ImeDialog %s%s%s\n",end_status ? "cancelled" : "text: ",end_status ? "" : text,"");
++    /* Never the text itself: players share this log, and it can be a name. */
++    printf("Runtime: ImeDialog %s\n",end_status ? "cancelled" : "accepted");
+ }
+ static ABI int32_t ime_init(const ImeParam *param, const void *extended) {
+     (void)extended;
